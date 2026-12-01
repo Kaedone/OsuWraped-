@@ -21,7 +21,7 @@ type WrappedSearchParams = { ruleset?: string | string[] };
  * Итог года вошедшего игрока. Пока сервер собирает данные (~5–8 с), показываем экран загрузки;
  * без входа ведём на главную (/?auth=expired), если osu! не ответил, показываем ошибку.
  */
-export default function WrappedPage({ searchParams }: PageProps<"/wrapped">) {
+export default function YearPage({ searchParams }: PageProps<"/year">) {
   return (
     <main className="flex flex-1 flex-col items-center justify-center">
       <Suspense
