@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { formatNumber } from "@/i18n";
 import { accuracyValue } from "../format";
-import { archetypeName } from "./archetype";
+import { archetypeName } from "../archetype-name";
+import { ShareButton } from "./share-button";
 import type { SlideProps } from "./types";
 import { Avatar, Headline, Lead, SlideFrame } from "./ui";
 
@@ -14,7 +15,7 @@ function Stat({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-export function SummarySlide({ data, dict, locale, ui, onRestart }: SlideProps) {
+export function SummarySlide({ data, dict, locale, ui, onRestart, cardUrl }: SlideProps) {
   const { user, plays, hours, topPlays, rank, medals, archetype } = data;
   const s = ui.stats;
   return (
@@ -43,6 +44,7 @@ export function SummarySlide({ data, dict, locale, ui, onRestart }: SlideProps) 
           {dict.slides.short.title} {dict.slides.short.body}
         </Lead>
       )}
+      {cardUrl && <ShareButton cardUrl={cardUrl} locale={locale} dict={dict} year={data.year} />}
       {onRestart && (
         <button
           type="button"

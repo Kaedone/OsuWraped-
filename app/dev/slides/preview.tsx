@@ -62,7 +62,12 @@ export function SlidesPreview() {
           ))}
         </select>
       </div>
-      <StoryPlayer key={`${name}-${locale}`} data={withRealMaps(allMocks[name])} locale={locale} />
+      <StoryPlayer
+        key={`${name}-${locale}`}
+        data={withRealMaps(allMocks[name])}
+        locale={locale}
+        cardUrl={`/api/card?mock=${name}`}
+      />
     </main>
   );
 }

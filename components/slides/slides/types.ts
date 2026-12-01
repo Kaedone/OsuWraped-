@@ -7,6 +7,8 @@ export interface SlideProps {
   locale: Locale;
   dict: Dictionary;
   ui: PlayerStrings;
+  /** Адрес картинки для шеринга (/api/card…). Без него кнопки «Поделиться» нет. */
+  cardUrl?: string;
   /** Начать историю сначала (кнопка на последнем слайде). */
   onRestart?: () => void;
 }
