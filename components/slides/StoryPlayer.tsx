@@ -6,6 +6,10 @@
  * Управление: тап справа (2/3 ширины) дальше, слева назад, удержание пауза;
  * клавиши ←/→, пробел пауза, M звук. До первого тапа стоим на интро: браузеры
  * запускают звук только после действия пользователя.
+ *
+ * На экранах от 1024 px — раскладка «Лента» (design/desktop/PLAN-lenta.md): вокруг живого
+ * плеера неинтерактивные превью соседних слайдов, фон страницы цветом слайда, точки снизу.
+ * Живой слайд один: таймер, звук, тапы и клавиши только у него.
  */
 
 import {
@@ -56,7 +60,13 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
   const ui = playerStrings(locale);
   const slides = data.slides;
   const [state, rawDispatch] = useReducer(playerReducer, slides.length, initialPlayerState);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useMedia(REDUCED);
+  const ribbon = useMedia(RIBBON);
+  // Куда листали в последний раз: превью соседей въезжают с этой стороны.
+  const [seen, setSeen] = useState({ index: state.index, dir: 1 });
+  if (seen.index !== state.index)
+    setSeen({ index: state.index, dir: state.index > seen.index ? 1 : -1 });
+  const dir = seen.dir;
   // При prefers-reduced-motion автопрокрутка стоит на паузе (design/STYLE.md).
   const dispatch = (a: PlayerAction) =>
     rawDispatch(a.type === "start" ? { ...a, autoplay: !reducedMotion } : a);
@@ -157,15 +167,23 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
   };
 
   const Slide = def.Component;
+  const slideProps = {
+    data,
+    locale,
+    dict,
+    ui,
+    cardUrl,
+    onRestart: () => dispatch({ type: "restart" }),
+  };
 
-  return (
+  const player = (
     <div
       ref={root}
       role="region"
       aria-roledescription="stories"
       aria-label={fill(ui.region, { year: String(data.year) }, locale)}
       style={slideVars(slideId) as CSSProperties}
-      className={`${styles.player} relative isolate flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg)] font-sans text-[var(--ink)] transition-colors duration-300 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-[22px] sm:shadow-2xl`}
+      className={`${styles.player} relative isolate flex h-dvh w-full shrink-0 flex-col overflow-hidden bg-[var(--bg)] font-sans text-[var(--ink)] transition-colors duration-300 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-[22px] sm:shadow-2xl lg:h-[var(--ra-h,min(calc(100dvh-3rem),56rem))]`}
       onPointerDown={onPointerDown}
       onPointerUp={(e) => endPress(e, false)}
       onPointerCancel={(e) => endPress(e, true)}
@@ -228,14 +246,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
             locale,
           )}
         </span>
-        <Slide
-          data={data}
-          locale={locale}
-          dict={dict}
-          ui={ui}
-          cardUrl={cardUrl}
-          onRestart={() => dispatch({ type: "restart" })}
-        />
+        <Slide {...slideProps} />
       </div>
 
       {/* Подписи внизу: трек и подсказка */}
@@ -256,6 +267,55 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
         <button type="button" onClick={() => dispatch({ type: "next" })}>
           {ui.next}
         </button>
+      </div>
+    </div>
+  );
+
+  if (!ribbon) return player;
+
+  const peek = (offset: -1 | 1) => {
+    const i = state.index + offset;
+    const id = slides[i];
+    if (!id) return <div className={styles.peek} style={{ visibility: "hidden" }} aria-hidden />;
+    const Peek = SLIDES[id].Component;
+    return (
+      <div
+        key={`${id}-${state.epoch}`}
+        className={`${styles.peek} ${styles.peekIn}`}
+        style={{ ...(slideVars(id) as CSSProperties), "--dir": dir } as CSSProperties}
+        onClick={() => {
+          unlockAudio();
+          dispatch({ type: offset < 0 ? "prev" : "next" });
+        }}
+        title={ui.labels[id]}
+      >
+        <div inert aria-hidden className="h-full">
+          <Peek {...slideProps} />
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className={styles.stage} style={slideVars(slideId) as CSSProperties}>
+      <div className={styles.ribbon}>
+        {peek(-1)}
+        {player}
+        {peek(1)}
+      </div>
+      <div className={styles.dots} aria-hidden>
+        {slides.map((id, i) => (
+          <button
+            key={id}
+            type="button"
+            tabIndex={-1}
+            className={i === state.index ? styles.dotOn : styles.dot}
+            onClick={() => {
+              unlockAudio();
+              dispatch({ type: "goto", index: i });
+            }}
+          />
+        ))}
       </div>
     </div>
   );
@@ -324,16 +384,18 @@ function MutedIcon() {
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
+/** «Лента» только на широких экранах; на телефонах и планшетах плеер как был. */
+const RIBBON = "(min-width: 1024px)";
 
-/** prefers-reduced-motion с подпиской на изменения; на сервере false. */
-function useReducedMotion(): boolean {
+/** matchMedia с подпиской на изменения; на сервере false. */
+function useMedia(query: string): boolean {
   return useSyncExternalStore(
     (cb) => {
-      const mq = window.matchMedia(REDUCED);
+      const mq = window.matchMedia(query);
       mq.addEventListener("change", cb);
       return () => mq.removeEventListener("change", cb);
     },
-    () => window.matchMedia(REDUCED).matches,
+    () => window.matchMedia(query).matches,
     () => false,
   );
 }
