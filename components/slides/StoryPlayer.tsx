@@ -24,7 +24,7 @@ import {
   type ReactNode,
 } from "react";
 import { fill, getDictionary, type Locale } from "@/i18n";
-import type { WrappedData } from "@/types";
+import type { SlideId, WrappedData } from "@/types";
 import { LoopPlayer, type AudioStatus } from "./audio/loop-player";
 import { trackForSlide } from "./audio/tracks";
 import { cls } from "./cls";
@@ -94,6 +94,16 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
 
   useEffect(() => audio.current?.setMuted(muted), [muted]);
   useEffect(() => audio.current?.setTrack(track?.previewUrl ?? null), [track?.previewUrl]);
+  // Превью двух следующих слайдов грузим заранее: при перелистывании музыка меняется сразу.
+  const upcoming = [1, 2]
+    .map((d) => slides[state.index + d])
+    .filter((id): id is SlideId => !!id)
+    .map((id) => trackForSlide(id, data)?.previewUrl)
+    .filter((u): u is string => !!u && u !== track?.previewUrl)
+    .join(" ");
+  useEffect(() => {
+    if (upcoming) audio.current?.prefetch(upcoming.split(" "));
+  }, [upcoming]);
   useEffect(() => {
     if (musicOn) audio.current?.play();
     else audio.current?.pause();
