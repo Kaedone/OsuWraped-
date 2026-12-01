@@ -243,7 +243,7 @@ function StoryCard({ data, locale, avatar, site }: Omit<ShareCardProps, "format"
           })}
         >
           <Slider
-            shape={{ d: "M64 30 C72 30 72 12 80 12 C86 12 88 18 90 22", head: [90, 22] }}
+            shape={{ d: "M64 24 C72 24 72 9 80 9 C86 9 88 14 90 18", head: [90, 18] }}
             w={100}
             h={34}
             r={6}
