@@ -9,7 +9,7 @@ import { AccountActions } from "@/app/_components/AccountActions";
 import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
 
 /** Страница итогов (T9). */
-const YEAR_PATH = "/wrapped";
+const YEAR_PATH = "/year";
 
 type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] };
 

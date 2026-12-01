@@ -53,14 +53,14 @@ osu!standard, но остальные режимы должны подключа
 - `POST /api/auth/logout`: выход (токен отзывается на osu!).
 - `POST /api/auth/delete`: «удалить мои данные», стирает всё про игрока и ведёт на `/?deleted=1`.
 - `GET /api/auth/me`: `{ signedIn, userId, username }`.
-- После входа игрок попадает на `/wrapped`, ошибки входа ведут на `/?auth=cancelled|expired|unavailable|invalid`.
+- После входа игрок попадает на `/year`, ошибки входа ведут на `/?auth=cancelled|expired|unavailable|invalid`.
 
 ## Итоги игрока
 
-`/wrapped` и `GET /api/wrapped?ruleset=osu` собирают итог вошедшего игрока (`lib/wrapped`):
+`/year` и `GET /api/year?ruleset=osu` собирают итог вошедшего игрока (`lib/wrapped`):
 кэш `wrapped_cache` → osu! API (5–6 запросов) → `lib/stats` → сравнения из `visitor_metrics` →
 кэш. Заодно игрок попадает в `tracked_users`, и пишется первый снимок статистики из `/me`.
-Без входа `/wrapped` ведёт на `/?auth=expired`, API отвечает 401.
+Без входа `/year` ведёт на `/?auth=expired`, API отвечает 401.
 
 В серверном коде: `getCurrentUser()` (id и ник для UI), `getCurrentSession()` и
 `getCurrentUserClient()` из `@/lib/auth/server`.
