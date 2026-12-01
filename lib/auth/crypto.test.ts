@@ -15,9 +15,9 @@ describe("шифрование токенов", () => {
     const sealed = encrypt("t", keys.enc);
     const parts = sealed.split(".");
     // Портим каждый байт шифротекста (XOR 0xff), чтобы подмена гарантированно отличалась.
-    parts[3] = Buffer.from(parts[3], "base64url")
-      .map((b) => b ^ 0xff)
-      .toString("base64url");
+    parts[3] = Buffer.from(Buffer.from(parts[3], "base64url").map((b) => b ^ 0xff)).toString(
+      "base64url",
+    );
     expect(() => decrypt(parts.join("."), keys.enc)).toThrow();
     expect(() => decrypt(sealed, deriveKeys("y".repeat(40)).enc)).toThrow();
   });
