@@ -77,7 +77,7 @@ export function slideVars(id: SlideId): Record<string, string> {
     "--ink": v(c.ink),
     "--acc": v(c.acc),
     "--acc2": v(c.acc2),
-    ...(c.ar ? { "--ar": v(c.ar) } : {}),
+    "--ar": v(c.ar ?? c.ink),
   };
 }
 

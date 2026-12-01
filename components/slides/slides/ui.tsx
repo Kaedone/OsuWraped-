@@ -7,9 +7,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { comparisonLine, type Dictionary, type Locale } from "@/i18n";
 import type { Comparison, Reliability } from "@/types";
 import { percentParts } from "../format";
+import { Mark as MotifMark, SliderMotif } from "@/app/_components/Motif";
+import { cls } from "../cls";
 import { arrowPath, SLIDE_VIEWBOX, type SliderShape } from "../slider";
-import s from "./slides.module.css";
+import "./slides.css";
 
+const s = cls("ra-s-");
 export { s as css };
 
 /** Класс появления с задержкой: rise(2) → «rise d2». */
@@ -20,7 +23,10 @@ export function Slide({ children }: { children: ReactNode }) {
   return <article className={s.slide}>{children}</article>;
 }
 
-/** Толстый слайдер с обратной стрелкой. Рисуется под текстом, в пустой зоне. */
+/**
+ * Толстый слайдер с обратной стрелкой (мотив из app/_components/Motif.tsx).
+ * Рисуется под текстом, в пустой зоне. Для другой сетки (шапка карточки) — свой viewBox.
+ */
 export function Slider({
   shape,
   viewBox = SLIDE_VIEWBOX,
@@ -30,16 +36,17 @@ export function Slider({
   viewBox?: { w: number; h: number };
   r?: number;
 }) {
+  if (viewBox === SLIDE_VIEWBOX && r === 7.4) return <SliderMotif d={shape.d} head={shape.head} />;
   return (
     <svg
-      className={s.sl}
+      className="ra-slider"
       viewBox={`0 0 ${viewBox.w} ${viewBox.h}`}
       preserveAspectRatio="none"
       aria-hidden
     >
-      <path className={s.edge} d={shape.d} />
-      <path className={s.body} d={shape.d} />
-      <g className={s.head}>
+      <path className="ra-slider-edge" d={shape.d} />
+      <path className="ra-slider-body" d={shape.d} />
+      <g className="ra-slider-head">
         <circle cx={shape.head[0]} cy={shape.head[1]} r={r} />
         <path d={arrowPath(shape.head, r)} />
       </g>
@@ -47,14 +54,9 @@ export function Slider({
   );
 }
 
-/** Знак Reverse Arrow: круг с обратной стрелкой. */
+/** Знак Reverse Arrow (из app/_components/Motif.tsx) по размеру текста. */
 export function Mark() {
-  return (
-    <svg className={s.mark} viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="11" />
-      <path d="M17.5 12H7.5M11.5 7.5 7 12l4.5 4.5" />
-    </svg>
-  );
+  return <MotifMark className={s.mark} />;
 }
 
 /** Фраза с процентами, выделенными акцентом. */

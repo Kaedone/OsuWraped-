@@ -62,3 +62,12 @@ export function percentParts(text: string): { text: string; strong: boolean }[] 
     .filter(Boolean)
     .map((part) => ({ text: part, strong: /\d\s?%$/.test(part) }));
 }
+
+/**
+ * Размер шрифта (в cqw) для крупной строки Dela Gothic One, чтобы она влезла в ширину слайда.
+ * Средняя ширина знака шрифта около 0.78 em; не меньше min, дальше пусть переносится.
+ */
+export function fitSize(text: string, max: number, min = 7, width = 86): string {
+  const size = width / (Math.max(1, [...text].length) * 0.78);
+  return `${Math.max(min, Math.min(max, Math.floor(size * 10) / 10))}cqw`;
+}

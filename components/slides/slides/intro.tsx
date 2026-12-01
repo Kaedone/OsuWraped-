@@ -1,4 +1,5 @@
 import { fill } from "@/i18n";
+import { fitSize } from "../format";
 import { initials } from "../summary-stats";
 import type { SlideProps } from "./types";
 import { Avatar, css, Mark, rise, Slide, Slider } from "./ui";
@@ -14,7 +15,10 @@ export function IntroSlide({ data, dict, locale }: SlideProps) {
       </p>
       <Avatar url={user.avatarUrl} fallback={initials(user.username)} className={css.introAv} />
       <div className={css.bottom}>
-        <p className={`${css.big} ${css.bigWrap} ${rise(2)}`} style={{ fontSize: "9.8cqw" }}>
+        <p
+          className={`${css.big} ${css.bigWrap} ${rise(2)}`}
+          style={{ fontSize: fitSize(`${user.username},`, 9.8, 6) }}
+        >
           {fill(dict.slides.intro.title, { name: user.username }, locale)}
         </p>
         <p className={`${css.t} ${rise(3)}`}>

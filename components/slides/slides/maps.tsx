@@ -1,5 +1,5 @@
 import { count, fill, formatNumber } from "@/i18n";
-import { splitTemplate } from "../format";
+import { fitSize, splitTemplate } from "../format";
 import type { SlideProps } from "./types";
 import { Cover, css, ReliabilityNote, rise, Slide, Slider } from "./ui";
 
@@ -46,7 +46,10 @@ export function FavouritesSlide({ data, dict, locale, ui }: SlideProps) {
       {f.mapper ? (
         <>
           <p className={`${css.k} ${rise()}`}>{before}</p>
-          <p className={`${css.big} ${css.bigWrap} ${rise(2)}`} style={{ fontSize: "12cqw" }}>
+          <p
+            className={`${css.big} ${css.bigWrap} ${rise(2)}`}
+            style={{ fontSize: fitSize(f.mapper.name, 12) }}
+          >
             {f.mapper.name}
             {after}
           </p>

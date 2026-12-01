@@ -5,7 +5,7 @@
  * переменными --bg/--ink/--acc/--acc2 (components/slides/palette.ts).
  */
 
-.slide {
+.ra-s-slide {
   position: absolute;
   inset: 0;
   display: flex;
@@ -16,7 +16,7 @@
   font-family: var(--ra-font-text);
   overflow: hidden;
 }
-.slide::after {
+.ra-s-slide::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -24,58 +24,64 @@
   opacity: var(--ra-grain-opacity);
   background-image: var(--ra-grain);
 }
-.slide > * {
+.ra-s-slide > * {
   position: relative;
   z-index: 1;
 }
+/* Слайдер (app/_components/Motif.tsx, стили .ra-slider в globals.css) лежит под текстом. */
+.ra-s-slide > .ra-slider,
+.ra-s-hd > .ra-slider {
+  position: absolute;
+  z-index: 0;
+}
 
-.k {
+.ra-s-k {
   font: 600 4.2cqw/1.2 var(--ra-font-text);
   margin: 0;
 }
-.big {
+.ra-s-big {
   font: 400 21cqw/0.92 var(--ra-font-display);
   letter-spacing: -0.02em;
   margin: 1.5cqw 0 0;
   white-space: nowrap;
 }
-.bigWrap {
+.ra-s-bigWrap {
   white-space: normal;
   line-height: 1.02;
   overflow-wrap: anywhere;
 }
-.mid {
+.ra-s-mid {
   font: 400 7.4cqw/1.05 var(--ra-font-display);
   margin: 0;
   overflow-wrap: anywhere;
 }
-.t {
+.ra-s-t {
   font: 400 4.5cqw/1.35 var(--ra-font-text);
   margin: 2cqw 0 0;
 }
-.note2 {
+.ra-s-note2 {
   font: 600 3.8cqw/1.3 var(--ra-font-text);
   margin: 2.4cqw 0 0;
   display: flex;
   align-items: center;
   gap: 2cqw;
 }
-.note2::before {
+.ra-s-note2::before {
   content: "";
   flex: none;
   width: 5cqw;
   height: 0.6cqw;
   background: var(--acc);
 }
-.cmp {
+.ra-s-cmp {
   font: 800 5cqw/1.2 var(--ra-font-text);
   margin: 3cqw 0 0;
 }
-.cmp b {
+.ra-s-cmp b {
   color: var(--acc);
   font-weight: 800;
 }
-.tag {
+.ra-s-tag {
   align-self: flex-start;
   font: 600 3cqw/1 var(--ra-font-text);
   padding: 1.2cqw 2cqw;
@@ -83,89 +89,52 @@
   border: 0.3cqw solid color-mix(in srgb, var(--ink) 45%, transparent);
   margin-top: 3cqw;
 }
-.bottom {
+.ra-s-bottom {
   margin-top: auto;
 }
 
-/* Слайдер в единицах слайда 0 0 100 177.8 */
-.sl {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-.sl .edge {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 13;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.9;
-}
-.sl .body {
-  fill: none;
-  stroke: var(--acc);
-  stroke-width: 10.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sl .head circle {
-  fill: var(--acc);
-  stroke: var(--ink);
-  stroke-width: 1.3;
-}
-.sl .head path {
-  fill: none;
-  stroke: var(--ar, var(--ink));
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* Сравнения */
-.dots {
+.ra-s-dots {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 1.7cqw;
   margin-top: auto;
 }
-.dots i {
+.ra-s-dots i {
   aspect-ratio: 1;
   border-radius: 50%;
 }
-.dots .lo {
+.ra-s-dots .ra-s-lo {
   background: var(--ink);
 }
-.dots .hi {
+.ra-s-dots .ra-s-hi {
   background: color-mix(in srgb, var(--ink) 22%, transparent);
 }
-.dots .me {
+.ra-s-dots .ra-s-me {
   background: var(--bg);
   box-shadow:
     0 0 0 0.9cqw var(--ink),
     0 0 0 2.2cqw color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
-.scale {
+.ra-s-scale {
   margin-top: auto;
   position: relative;
   padding-top: 11cqw;
 }
-.bar {
+.ra-s-bar {
   position: relative;
   height: 4.4cqw;
   border-radius: 9px;
   background: color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.bar i {
+.ra-s-bar i {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 9px;
   background: var(--ink);
 }
-.pin {
+.ra-s-pin {
   position: absolute;
   top: 0;
   translate: -50% 0;
@@ -176,7 +145,7 @@
   border-radius: 1cqw;
   white-space: nowrap;
 }
-.pin::after {
+.ra-s-pin::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -185,7 +154,7 @@
   border: 1cqw solid transparent;
   border-top-color: var(--ink);
 }
-.ax {
+.ra-s-ax {
   display: flex;
   justify-content: space-between;
   font: 600 3.1cqw/1 var(--ra-font-text);
@@ -194,7 +163,7 @@
 }
 
 /* Обложка, наклейки модов */
-.cover {
+.ra-s-cover {
   width: 100%;
   aspect-ratio: 16/9;
   border-radius: 3cqw;
@@ -205,46 +174,46 @@
   background: repeating-linear-gradient(115deg, var(--acc) 0 5cqw, var(--acc2) 5cqw 10cqw);
   box-shadow: 0 0 0 0.6cqw var(--ink);
 }
-.cover div {
+.ra-s-cover div {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
 }
-.stk {
+.ra-s-stk {
   display: flex;
   flex-wrap: wrap;
   gap: 2.4cqw;
   align-items: center;
 }
-.stk span {
+.ra-s-stk span {
   font: 400 5cqw/1 var(--ra-font-display);
   padding: 2cqw 3cqw;
   background: var(--ink);
   color: var(--bg);
   border-radius: 1.4cqw;
 }
-.stk span:nth-of-type(odd) {
+.ra-s-stk span:nth-of-type(odd) {
   transform: rotate(-5deg);
 }
-.stk span:nth-of-type(even) {
+.ra-s-stk span:nth-of-type(even) {
   transform: rotate(4deg);
   background: var(--acc);
   color: var(--ink);
 }
-.stk em {
+.ra-s-stk em {
   font: 600 3.8cqw/1.3 var(--ra-font-text);
   font-style: normal;
   margin-left: 1cqw;
 }
 
 /* Строки-таблица (медали, моды) */
-.lb {
+.ra-s-lb {
   margin-top: auto;
   display: grid;
   gap: 1.4cqw;
 }
-.lb > div {
+.ra-s-lb > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -254,15 +223,15 @@
   background: color-mix(in srgb, var(--ink) 9%, transparent);
   font: 600 3.8cqw/1.15 var(--ra-font-text);
 }
-.lb span {
+.ra-s-lb span {
   font: 400 4.2cqw/1 var(--ra-font-display);
   white-space: nowrap;
 }
-.lb .me {
+.ra-s-lb .ra-s-me {
   background: var(--acc);
   color: var(--bg);
 }
-.lb img {
+.ra-s-lb img {
   width: 9cqw;
   height: 9cqw;
   object-fit: contain;
@@ -270,71 +239,71 @@
 }
 
 /* Полоски долей (моды) */
-.stats {
+.ra-s-stats {
   margin-top: auto;
   display: grid;
   gap: 3.6cqw;
 }
-.stats > div {
+.ra-s-stats > div {
   display: grid;
   grid-template-columns: 22cqw 1fr 12cqw;
   align-items: center;
   gap: 2cqw;
   font: 600 3.8cqw/1 var(--ra-font-text);
 }
-.stats i {
+.ra-s-stats i {
   height: 5.4cqw;
   border-radius: 99px;
   background: color-mix(in srgb, var(--ink) 12%, transparent);
   position: relative;
 }
-.stats i b {
+.ra-s-stats i b {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 99px;
   background: var(--acc);
   box-shadow: inset 0 0 0 0.7cqw color-mix(in srgb, var(--ink) 70%, transparent);
 }
-.stats span:last-child {
+.ra-s-stats span:last-child {
   text-align: right;
 }
 
 /* Столбики по месяцам */
-.months {
+.ra-s-months {
   margin-top: auto;
   display: flex;
   gap: 1.2cqw;
   height: 46cqw;
 }
-.months > div {
+.ra-s-months > div {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.4cqw;
 }
-.months > div > div {
+.ra-s-months > div > div {
   flex: 1;
   width: 100%;
   display: flex;
   align-items: flex-end;
 }
-.months i {
+.ra-s-months i {
   width: 100%;
   border-radius: 99px;
   background: color-mix(in srgb, var(--ink) 22%, transparent);
 }
-.months i.peak {
+.ra-s-months i.ra-s-peak {
   background: var(--acc);
   box-shadow: 0 0 0 0.6cqw var(--ink);
 }
-.months span {
+.ra-s-months span {
   font: 600 2.6cqw/1 var(--ra-font-text);
   opacity: 0.75;
 }
 
 /* Аватар, логотип */
-.av {
+.ra-s-av {
   position: relative;
   overflow: hidden;
   width: 30cqw;
@@ -349,36 +318,26 @@
     0 0 0 1.2cqw var(--bg),
     0 0 0 2cqw var(--ink);
 }
-.introAv {
+.ra-s-introAv {
   position: absolute;
   left: 56%;
   top: 40cqw;
 }
-.logo {
+.ra-s-logo {
   display: flex;
   align-items: center;
   gap: 2cqw;
   font: 400 4.4cqw/1 var(--ra-font-display);
   margin: 0;
 }
-.mark {
+.ra-s-mark {
   width: 1.4em;
   height: 1.4em;
   flex: none;
 }
-.mark circle {
-  fill: var(--acc);
-}
-.mark path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 /* Итоговая карточка */
-.card {
+.ra-s-card {
   border-radius: 4cqw;
   background: var(--ra-card);
   overflow: hidden;
@@ -388,7 +347,7 @@
   position: relative;
   box-shadow: 0 0 0 0.5cqw color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.hd {
+.ra-s-hd {
   position: relative;
   height: 30cqw;
   flex: none;
@@ -397,7 +356,7 @@
   align-items: flex-start;
   gap: 3cqw;
 }
-.hd .av {
+.ra-s-hd .ra-s-av {
   width: 12cqw;
   font-size: 4.2cqw;
   box-shadow: none;
@@ -405,56 +364,55 @@
   z-index: 1;
   flex: none;
 }
-.hd b {
+.ra-s-hd b {
   font: 400 5.4cqw/1 var(--ra-font-display);
   display: block;
 }
-.hd small {
+.ra-s-hd small {
   font: 600 3.2cqw/1.4 var(--ra-font-text);
   opacity: 0.75;
 }
-.hd > div {
+.ra-s-hd > div {
   position: relative;
   z-index: 1;
 }
-.grid {
+.ra-s-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3.2cqw 3cqw;
   padding: 0 5cqw 4cqw;
   align-content: start;
 }
-.grid > div {
+.ra-s-grid > div {
+  min-width: 0;
   font: 600 3.1cqw/1.2 var(--ra-font-text);
 }
-.grid > div span {
+.ra-s-grid > div span {
   opacity: 0.65;
 }
-.grid b {
+.ra-s-grid b {
   display: block;
   font: 400 6cqw/1.05 var(--ra-font-display);
   margin-top: 1cqw;
 }
-.grid b.sm {
+.ra-s-grid b.ra-s-sm {
   font-size: 4cqw;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
-.grid .wide {
+.ra-s-grid .ra-s-wide {
   grid-column: 1/-1;
   background: var(--acc);
   color: var(--bg);
   border-radius: 2cqw;
   padding: 3cqw 4cqw;
 }
-.grid .wide span {
+.ra-s-grid .ra-s-wide span {
   opacity: 0.8;
 }
-.grid .wide b {
+.ra-s-grid .ra-s-wide b {
   font-size: 6.4cqw;
 }
-.ft {
+.ra-s-ft {
   margin-top: auto;
   display: flex;
   align-items: center;
@@ -463,19 +421,19 @@
   border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
   font: 600 3.2cqw/1 var(--ra-font-text);
 }
-.ft b {
+.ra-s-ft b {
   font: 400 3.4cqw/1 var(--ra-font-display);
 }
-.ft > span {
+.ra-s-ft > span {
   margin-left: auto;
   color: var(--acc);
 }
-.btns {
+.ra-s-btns {
   display: flex;
   gap: 2.4cqw;
   margin-top: 4cqw;
 }
-.btns button {
+.ra-s-btns button {
   flex: 1;
   border: 0;
   border-radius: 2cqw;
@@ -483,81 +441,66 @@
   font: 800 3.8cqw/1 var(--ra-font-text);
   cursor: pointer;
 }
-.btns button:disabled {
+.ra-s-btns button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
-.btns .a {
+.ra-s-btns .ra-s-a {
   background: var(--acc);
   color: var(--bg);
 }
-.btns .b {
+.ra-s-btns .ra-s-b {
   background: color-mix(in srgb, var(--ink) 14%, transparent);
   color: var(--ink);
 }
 
 /* Движение: только без prefers-reduced-motion */
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  .ra-s-rise {
+    animation: ra-s-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .d2 {
+  .ra-s-d2 {
     animation-delay: 0.15s;
   }
-  .d3 {
+  .ra-s-d3 {
     animation-delay: 0.3s;
   }
-  .d4 {
+  .ra-s-d4 {
     animation-delay: 0.45s;
   }
-  .sl .body,
-  .sl .edge {
-    stroke-dasharray: 300;
-    animation: draw 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) both;
-  }
-  .sl .head {
-    animation: pop 0.4s 1s both;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .dots i {
-    animation: pop 0.35s both;
+  .ra-s-dots i {
+    animation: ra-s-pop 0.35s both;
     animation-delay: calc(var(--k) * 7ms);
   }
-  .bar i,
-  .stats i b {
-    animation: grow 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  .ra-s-bar i,
+  .ra-s-stats i b {
+    animation: ra-s-grow 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  .lb > div {
-    animation: rise 0.5s both;
+  .ra-s-lb > div {
+    animation: ra-s-rise 0.5s both;
     animation-delay: calc(0.4s + var(--k, 0) * 0.1s);
   }
-  .cover {
-    animation: slidein 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  .ra-s-cover {
+    animation: ra-s-slidein 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
-@keyframes rise {
+@keyframes ra-s-rise {
   from {
     opacity: 0;
     transform: translateY(6cqw);
   }
 }
-@keyframes draw {
-  from {
-    stroke-dashoffset: 300;
-  }
-}
-@keyframes pop {
+@keyframes ra-s-pop {
   from {
     transform: scale(0);
   }
 }
-@keyframes grow {
+@keyframes ra-s-grow {
   from {
     width: 0;
   }
 }
-@keyframes slidein {
+@keyframes ra-s-slidein {
   from {
     transform: translateX(-110%) rotate(-4deg);
   }

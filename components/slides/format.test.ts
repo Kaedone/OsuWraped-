@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   accuracyValue,
   capitalize,
+  fitSize,
   monthShort,
   percentParts,
   percentValue,
@@ -47,5 +48,13 @@ describe("шаблоны и выделение", () => {
     expect(percentParts("More than 72% of players.").filter((p) => p.strong)).toEqual([
       { text: "72%", strong: true },
     ]);
+  });
+});
+
+describe("fitSize", () => {
+  it("keeps short text at max and shrinks long text", () => {
+    expect(fitSize("14", 34)).toBe("34cqw");
+    expect(fitSize("0,06%", 34)).toBe("22cqw");
+    expect(fitSize("AVeryLongMapperNameHere", 12)).toBe("7cqw");
   });
 });

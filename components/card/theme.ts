@@ -1,14 +1,21 @@
 /**
- * Цвета и шрифт карточек. Временные, нейтральные, как в плеере: после выбора дизайна
- * меняются здесь (и шрифты в fonts/).
+ * Карточки в стиле «Пульс 2», палитра «Закат мягкий». Цвета из той же палитры, что слайды
+ * (components/slides/palette.ts, сверены с --ra-* в app/globals.css): Satori не понимает
+ * CSS-переменных, поэтому здесь hex.
  */
+import { RA_HEX, slideHex } from "@/components/slides/palette";
+
+const summary = slideHex("summary");
+
 export const CARD_THEME = {
-  background: "#09090b", // zinc-950
-  panel: "rgba(255,255,255,0.06)",
-  text: "#fafafa",
-  muted: "#a1a1aa", // zinc-400
-  accent: "#f472b6", // pink-400
-  font: "Inter",
+  background: RA_HEX.wine,
+  panel: RA_HEX.card,
+  ink: summary.ink,
+  acc: summary.acc,
+  acc2: summary.acc2,
+  orange: RA_HEX.orange,
+  display: "Dela Gothic One",
+  text: "Onest",
 } as const;
 
 export const CARD_SIZES = {

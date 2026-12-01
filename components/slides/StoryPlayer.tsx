@@ -23,7 +23,8 @@ import { fill, getDictionary, type Locale } from "@/i18n";
 import type { WrappedData } from "@/types";
 import { LoopPlayer, type AudioStatus } from "./audio/loop-player";
 import { trackForSlide } from "./audio/tracks";
-import styles from "./player/player.module.css";
+import { cls } from "./cls";
+import "./player/player.css";
 import {
   HOLD_MS,
   initialPlayerState,
@@ -35,6 +36,8 @@ import {
 import { slideVars } from "./palette";
 import { SLIDES } from "./registry";
 import { playerStrings } from "./strings";
+
+const styles = cls("ra-p-");
 
 export interface StoryPlayerProps {
   data: WrappedData;

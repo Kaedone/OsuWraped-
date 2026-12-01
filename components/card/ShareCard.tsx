@@ -1,218 +1,337 @@
 /**
- * Карточка итога для шеринга: JSX для next/og (Satori). Только flex и инлайн-стили:
- * grid, классы Tailwind и CSS-переменные Satori не понимает.
+ * Карточка итога для шеринга в стиле «Пульс 2»: JSX для next/og (Satori).
+ * Сторис 1080×1920 повторяет слайд «Итог» без кнопок, превью 1200×630 — макет из
+ * design/osu-wrapped-puls-2.html. Только flex и инлайн-стили: grid, классы и CSS-переменные
+ * Satori не понимает. Размеры считаем в «cqw» карточки: u(1) = 1% ширины.
  */
 
 import type { CSSProperties } from "react";
-import { fill, formatNumber, getDictionary, type Locale } from "@/i18n";
+import { getDictionary, type Locale } from "@/i18n";
 import type { WrappedData } from "@/types";
-import { percentValue, splitMods } from "@/components/slides/format";
-import { archetypeName } from "@/components/slides/archetype-name";
-import { playerStrings } from "@/components/slides/strings";
-import { CARD_THEME as T, type CardFormat } from "./theme";
-
-export interface CardImages {
-  avatar: string | null; // data: URL
-  cover: string | null; // data: URL обложки топ-карты (или профиля)
-}
+import { capitalize } from "@/components/slides/format";
+import { arrowPath, type SliderShape } from "@/components/slides/slider";
+import { initials, summaryStats, type Stat } from "@/components/slides/summary-stats";
+import { CARD_SIZES, CARD_THEME as T, type CardFormat } from "./theme";
 
 export interface ShareCardProps {
   data: WrappedData;
   locale: Locale;
   format: CardFormat;
-  images: CardImages;
+  /** data: URL аватара или null (тогда круг с инициалами). */
+  avatar: string | null;
   /** Адрес сайта в подвале, например «reversearrow.app». */
   site: string;
 }
 
-export interface Stat {
-  id: "plays" | "hours" | "topPlay" | "rank" | "mods" | "medals" | "archetype";
-  label: string;
-  value: string;
-  sub?: string;
-}
-
-/** Что показать на карточке: только блоки, для которых есть данные (нули не рисуем). */
-export function cardStats(data: WrappedData, locale: Locale): Stat[] {
-  const dict = getDictionary(locale);
-  const s = playerStrings(locale).stats;
-  const out: Stat[] = [];
-  if (data.plays && data.plays.total > 0)
-    out.push({ id: "plays", label: s.plays, value: formatNumber(data.plays.total, locale) });
-  if (data.hours && data.hours.value > 0)
-    out.push({ id: "hours", label: s.hours, value: `≈ ${formatNumber(data.hours.value, locale)}` });
-  if (data.topPlays) {
-    const b = data.topPlays.best;
-    out.push({
-      id: "topPlay",
-      label: s.topPlay,
-      value: `${formatNumber(b.pp, locale)}pp`,
-      sub: `${b.map.artist} — ${b.map.title}`,
-    });
-  }
-  if (data.rank?.current != null)
-    out.push({
-      id: "rank",
-      label: s.rank,
-      value: `#${formatNumber(data.rank.current, locale)}`,
-      sub:
-        data.rank.topPercent != null
-          ? fill(dict.slides.rank.topAll, {
-              y: percentValue(data.rank.topPercent, locale),
-              mode: dict.rulesets[data.ruleset],
-            }).replace(/\.$/, "")
-          : undefined,
-    });
-  const mods = data.topPlays?.favouriteMods[0];
-  if (mods) {
-    out.push({
-      id: "mods",
-      label: playerStrings(locale).labels.mods,
-      value: splitMods(mods.combo).join("+") || dict.slides.noMods,
-    });
-  }
-  if (data.medals && data.medals.countInYear > 0)
-    out.push({
-      id: "medals",
-      label: s.medals,
-      value: formatNumber(data.medals.countInYear, locale),
-    });
-  if (data.archetype)
-    out.push({
-      id: "archetype",
-      label: s.archetype,
-      value: archetypeName(data.archetype.id, dict),
-    });
-  return out;
-}
-
 const flex = (style: CSSProperties = {}): CSSProperties => ({ display: "flex", ...style });
 
-function Panel({ stat, scale, wide }: { stat: Stat; scale: number; wide?: boolean }) {
+function Slider({
+  shape,
+  w,
+  h,
+  r,
+  edge,
+  body,
+  style,
+}: {
+  shape: SliderShape;
+  w: number;
+  h: number;
+  r: number;
+  edge: number;
+  body: number;
+  style: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ position: "absolute", ...style }}
+    >
+      <path
+        d={shape.d}
+        fill="none"
+        stroke={T.ink}
+        strokeOpacity={0.9}
+        strokeWidth={edge}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={shape.d}
+        fill="none"
+        stroke={T.acc}
+        strokeWidth={body}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx={shape.head[0]}
+        cy={shape.head[1]}
+        r={r}
+        fill={T.acc}
+        stroke={T.ink}
+        strokeWidth={r * 0.18}
+      />
+      <path
+        d={arrowPath(shape.head, r)}
+        fill="none"
+        stroke={T.ink}
+        strokeWidth={r * 0.24}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Mark({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill={T.acc} />
+      <path
+        d="M17.5 12H7.5M11.5 7.5 7 12l4.5 4.5"
+        fill="none"
+        stroke={T.background}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Avatar({ src, name, size }: { src: string | null; name: string; size: number }) {
+  const style: CSSProperties = { width: size, height: size, borderRadius: size / 2, flexShrink: 0 };
+  if (src) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- Satori понимает только <img>
+      <img src={src} alt="" width={size} height={size} style={{ ...style, objectFit: "cover" }} />
+    );
+  }
   return (
     <div
       style={flex({
-        flexDirection: "column",
-        width: wide ? "100%" : "48.5%",
-        padding: 28 * scale,
-        borderRadius: 28 * scale,
-        background: T.panel,
-        marginBottom: 20 * scale,
+        ...style,
+        background: T.acc2,
+        color: T.background,
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: T.display,
+        fontSize: size * 0.35,
       })}
     >
-      <div style={{ fontSize: 30 * scale, color: T.muted }}>{stat.label}</div>
-      <div style={{ fontSize: 64 * scale, fontWeight: 800, lineHeight: 1.1 }}>{stat.value}</div>
-      {stat.sub && (
-        <div style={{ fontSize: 28 * scale, color: T.muted, marginTop: 6 * scale, lineClamp: 2 }}>
-          {stat.sub}
-        </div>
-      )}
+      {initials(name)}
     </div>
   );
 }
 
-function Backdrop({ cover }: { cover: string | null }) {
-  return (
-    <div style={flex({ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 })}>
-      {cover && (
-        // eslint-disable-next-line @next/next/no-img-element -- Satori понимает только <img>
-        <img
-          src={cover}
-          alt=""
-          style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }}
-        />
-      )}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundImage: `linear-gradient(180deg, rgba(9,9,11,0.55) 0%, rgba(9,9,11,0.85) 45%, ${T.background} 100%)`,
-        }}
-      />
-    </div>
-  );
+function value(st: Stat): string {
+  return st.id === "archetype" ? capitalize(st.value) : st.value;
 }
 
-function Avatar({ src, size }: { src: string | null; size: number }) {
-  const style: CSSProperties = { width: size, height: size, borderRadius: size * 0.22 };
-  if (!src) return <div style={{ ...style, background: T.panel }} />;
-  // eslint-disable-next-line @next/next/no-img-element -- Satori понимает только <img>
-  return <img src={src} alt="" width={size} height={size} style={style} />;
-}
-
-export function ShareCard({ data, locale, format, images, site }: ShareCardProps) {
-  const dict = getDictionary(locale);
-  const stats = cardStats(data, locale);
-  const title = dict.slides.summary.title.replace(/\d{4}/, String(data.year));
-  const name = data.user.username;
-
-  if (format === "og") {
-    const s = 0.62;
+function StatCell({ st, u, og }: { st: Stat; u: (n: number) => number; og?: boolean }) {
+  const label = og ? st.label.toLowerCase() : st.label;
+  if (st.wide) {
     return (
       <div
         style={flex({
-          position: "relative",
+          flexDirection: "column",
           width: "100%",
-          height: "100%",
-          background: T.background,
-          color: T.text,
-          fontFamily: T.font,
+          background: T.acc,
+          color: T.background,
+          borderRadius: u(og ? 1.4 : 2),
+          padding: og ? `${u(1.6)}px ${u(2.4)}px` : `${u(3)}px ${u(4)}px`,
+          marginBottom: u(og ? 0 : 3.2),
         })}
       >
-        <Backdrop cover={images.cover} />
-        <div style={flex({ position: "relative", width: "100%", height: "100%", padding: 56 })}>
-          <div
-            style={flex({
-              flexDirection: "column",
-              width: "42%",
-              justifyContent: "space-between",
-              paddingRight: 32,
-            })}
-          >
-            <div
-              style={{
-                fontSize: 26,
-                color: T.accent,
-                fontWeight: 800,
-                letterSpacing: 2,
-                textTransform: "uppercase",
-              }}
-            >
-              {dict.brand.name}
-            </div>
-            <div style={flex({ flexDirection: "column" })}>
-              <Avatar src={images.avatar} size={128} />
-              <div style={{ fontSize: 48, fontWeight: 800, marginTop: 20 }}>{name}</div>
-              <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.1, marginTop: 8 }}>
-                {title}
-              </div>
-            </div>
-            <div style={{ fontSize: 22, color: T.muted }}>{site}</div>
+        {!og && (
+          <div style={{ fontFamily: T.text, fontWeight: 600, fontSize: u(3.1), opacity: 0.8 }}>
+            {label}
           </div>
-          <div
-            style={flex({
-              flexWrap: "wrap",
-              width: "58%",
-              alignContent: "center",
-              justifyContent: "space-between",
-            })}
-          >
-            {stats.slice(0, 6).map((st) => (
-              <Panel key={st.id} stat={{ ...st, sub: undefined }} scale={s} />
-            ))}
-          </div>
+        )}
+        <div
+          style={{
+            fontFamily: T.display,
+            fontSize: u(og ? 3.4 : 6.4),
+            lineHeight: 1.05,
+            marginTop: og ? 0 : u(1),
+          }}
+        >
+          {value(st)}
         </div>
       </div>
     );
   }
+  return (
+    <div style={flex({ flexDirection: "column", width: "48%", marginBottom: u(og ? 2.2 : 3.2) })}>
+      <div
+        style={{ fontFamily: T.text, fontWeight: 600, fontSize: u(og ? 1.9 : 3.1), opacity: 0.65 }}
+      >
+        {label}
+      </div>
+      <div
+        style={{
+          fontFamily: T.display,
+          fontSize: u(
+            (og ? 4.4 : st.small ? 4 : 6) * (st.value.length > 7 ? (og ? 0.66 : 0.78) : 1),
+          ),
+          lineHeight: 1.05,
+          marginTop: u(og ? 0.4 : 1),
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+      >
+        {value(st)}
+      </div>
+    </div>
+  );
+}
 
-  // Лучший скор во всю ширину: у него длинная подпись с названием карты.
-  const best = stats.find((x) => x.id === "topPlay");
-  const rest = stats.filter((x) => x.id !== "topPlay");
+/**
+ * Слайдер между цифрами и слоганом. Высоту свободного места Satori заранее не скажет,
+ * поэтому оцениваем её по числу строк (в u, 1% ширины): мало места — слайдера нет.
+ */
+function tailSlider(stats: Stat[]): { shape: SliderShape; h: number } | null {
+  const cells = stats.filter((s) => !s.wide);
+  const rows = Math.ceil(cells.length / 2);
+  const wide = stats.find((s) => s.wide);
+  const wideH = !wide ? 0 : wide.value.length > 14 ? 26 : 18;
+  const free = 98 - rows * 14.5 - wideH;
+  if (free >= 60)
+    return { shape: { d: "M10 48 C26 18 48 58 66 28 C74 14 82 16 88 22", head: [88, 22] }, h: 60 };
+  if (free >= 32)
+    return { shape: { d: "M8 21 C24 7 46 27 64 13 C74 5 82 7 90 11", head: [90, 11] }, h: 30 };
+  return null;
+}
 
+function StoryCard({ data, locale, avatar, site }: Omit<ShareCardProps, "format">) {
+  const dict = getDictionary(locale);
+  const W = CARD_SIZES.story.width;
+  const u = (n: number) => (n * W) / 100;
+  const stats = summaryStats(data, locale);
+  const tail = tailSlider(stats);
+  return (
+    <div
+      style={flex({
+        width: "100%",
+        height: "100%",
+        background: T.background,
+        color: T.ink,
+        padding: `${u(9)}px ${u(7)}px ${u(7)}px`,
+        fontFamily: T.text,
+      })}
+    >
+      <div
+        style={flex({
+          position: "relative",
+          flexDirection: "column",
+          width: "100%",
+          height: "100%",
+          background: T.panel,
+          borderRadius: u(4),
+          overflow: "hidden",
+        })}
+      >
+        <div
+          style={flex({
+            position: "relative",
+            height: u(30),
+            padding: `${u(4.6)}px ${u(5)}px`,
+            alignItems: "flex-start",
+          })}
+        >
+          <Slider
+            shape={{ d: "M64 30 C72 30 72 12 80 12 C86 12 88 18 90 22", head: [90, 22] }}
+            w={100}
+            h={34}
+            r={6}
+            edge={13}
+            body={10.4}
+            style={{ left: 0, top: 0, width: u(86), height: u(30) }}
+          />
+          <Avatar src={avatar} name={data.user.username} size={u(12)} />
+          <div style={flex({ flexDirection: "column", marginLeft: u(3) })}>
+            <div
+              style={{
+                fontFamily: T.display,
+                fontSize: u(5.4),
+                lineHeight: 1.1,
+                maxWidth: u(46),
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {data.user.username}
+            </div>
+            <div style={{ fontWeight: 600, fontSize: u(3.2), opacity: 0.75, marginTop: u(1) }}>
+              {dict.brand.tagline}
+            </div>
+          </div>
+        </div>
+        <div
+          style={flex({
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            padding: `0 ${u(5)}px`,
+          })}
+        >
+          {stats.map((st) => (
+            <StatCell key={st.id} st={st} u={u} />
+          ))}
+        </div>
+        <div style={flex({ position: "relative", flexGrow: 1 })}>
+          {tail && (
+            <Slider
+              shape={tail.shape}
+              w={100}
+              h={tail.h}
+              r={7.4}
+              edge={13}
+              body={10.4}
+              style={{ left: u(3), bottom: 0, width: u(80), height: u(0.8 * tail.h) }}
+            />
+          )}
+        </div>
+        <div
+          style={{
+            fontFamily: T.display,
+            fontSize: u(7.4),
+            lineHeight: 1.05,
+            padding: `${u(2)}px ${u(5)}px ${u(4)}px`,
+          }}
+        >
+          {dict.brand.slogan}
+        </div>
+        <div
+          style={flex({
+            alignItems: "center",
+            padding: `${u(3.4)}px ${u(5)}px`,
+            borderTop: `2px solid rgba(246,231,216,0.15)`,
+            fontWeight: 600,
+            fontSize: u(3.2),
+          })}
+        >
+          <Mark size={u(4.6)} />
+          <div style={{ fontFamily: T.display, fontSize: u(3.4), marginLeft: u(2) }}>
+            {dict.brand.name}
+          </div>
+          <div style={{ marginLeft: "auto", color: T.acc }}>{site}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OgCard({ data, locale, avatar, site }: Omit<ShareCardProps, "format">) {
+  const dict = getDictionary(locale);
+  const W = CARD_SIZES.og.width;
+  const u = (n: number) => (n * W) / 100;
+  const stats = summaryStats(data, locale);
+  const nums = stats.filter((s) => !s.wide && !s.small).slice(0, 4);
+  const wide = stats.find((s) => s.wide);
   return (
     <div
       style={flex({
@@ -220,64 +339,54 @@ export function ShareCard({ data, locale, format, images, site }: ShareCardProps
         width: "100%",
         height: "100%",
         background: T.background,
-        color: T.text,
-        fontFamily: T.font,
+        color: T.ink,
+        fontFamily: T.text,
+        padding: `${u(5)}px ${u(5.5)}px`,
       })}
     >
-      <Backdrop cover={images.cover} />
+      <Slider
+        shape={{ d: "M62 46 C68 46 70 38 77 38 C84 38 86 44 91 44", head: [91, 44] }}
+        w={100}
+        h={52.5}
+        r={4.4}
+        edge={9}
+        body={7}
+        style={{ left: 0, top: 0, width: W, height: CARD_SIZES.og.height }}
+      />
       <div
         style={flex({
-          position: "relative",
           flexDirection: "column",
-          width: "100%",
-          height: "100%",
-          padding: 88,
+          justifyContent: "space-between",
+          width: "50%",
+          paddingRight: u(3),
         })}
       >
-        <div
-          style={{
-            fontSize: 40,
-            color: T.accent,
-            fontWeight: 800,
-            letterSpacing: 3,
-            textTransform: "uppercase",
-          }}
-        >
-          {dict.brand.name}
+        <div style={flex({ alignItems: "center", fontFamily: T.display, fontSize: u(2.4) })}>
+          <Mark size={u(3.4)} />
+          <div style={{ marginLeft: u(1) }}>{`${dict.brand.name} · ${site}`}</div>
         </div>
-        <div style={flex({ alignItems: "center", marginTop: 96 })}>
-          <Avatar src={images.avatar} size={180} />
-          <div style={{ fontSize: 72, fontWeight: 800, marginLeft: 40 }}>{name}</div>
+        <div style={flex({ flexDirection: "column" })}>
+          <Avatar src={avatar} name={data.user.username} size={u(13)} />
+          <div style={{ fontFamily: T.display, fontSize: u(5), lineHeight: 1, marginTop: u(2) }}>
+            {data.user.username}
+          </div>
+          <div style={{ fontWeight: 600, fontSize: u(2.2), opacity: 0.75, marginTop: u(1) }}>
+            {dict.brand.tagline}
+          </div>
         </div>
-        <div
-          style={{
-            fontSize: 112,
-            fontWeight: 800,
-            lineHeight: 1.05,
-            marginTop: 56,
-            marginBottom: 64,
-          }}
-        >
-          {title}
-        </div>
+      </div>
+      <div style={flex({ flexDirection: "column", width: "50%" })}>
         <div style={flex({ flexWrap: "wrap", justifyContent: "space-between" })}>
-          {best && <Panel stat={best} scale={1} wide />}
-          {rest.slice(0, 6).map((st) => (
-            <Panel key={st.id} stat={st} scale={1} />
+          {nums.map((st) => (
+            <StatCell key={st.id} st={st} u={u} og />
           ))}
-        </div>
-        <div
-          style={flex({
-            marginTop: "auto",
-            justifyContent: "space-between",
-            fontSize: 34,
-            color: T.muted,
-          })}
-        >
-          <div>{dict.brand.slogan}</div>
-          <div>{site}</div>
+          {wide && <StatCell st={wide} u={u} og />}
         </div>
       </div>
     </div>
   );
+}
+
+export function ShareCard(props: ShareCardProps) {
+  return props.format === "og" ? <OgCard {...props} /> : <StoryCard {...props} />;
 }

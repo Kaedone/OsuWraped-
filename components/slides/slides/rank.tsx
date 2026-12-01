@@ -1,5 +1,5 @@
 import { count, fill, formatNumber } from "@/i18n";
-import { percentValue, splitTemplate } from "../format";
+import { fitSize, percentValue, splitTemplate } from "../format";
 import { rankSlider } from "../slider";
 import type { SlideProps } from "./types";
 import { css, rise, Slide, Slider } from "./ui";
@@ -19,18 +19,18 @@ export function RankSlide({ data, dict, locale, ui }: SlideProps) {
   const graph = rankSlider(r.history90);
   const mode = dict.rulesets[data.ruleset];
   const [before, after] = splitTemplate(t.topAll, "y", (s) => s.replace("{mode}", mode));
+  const big =
+    r.topPercent != null
+      ? percentValue(r.topPercent, locale) + (after.startsWith("%") ? "%" : "")
+      : "";
   return (
     <Slide>
       {graph && <Slider shape={graph} />}
       {r.topPercent != null ? (
         <>
           <p className={`${css.k} ${rise()}`}>{before.replace(/[-‐]$/, "")}</p>
-          <p
-            className={`${css.big} ${rise(2)}`}
-            style={{ fontSize: r.topPercent < 1 ? "24cqw" : "34cqw" }}
-          >
-            {percentValue(r.topPercent, locale)}
-            {after.startsWith("%") ? "%" : ""}
+          <p className={`${css.big} ${rise(2)}`} style={{ fontSize: fitSize(big, 34) }}>
+            {big}
           </p>
           <p className={`${css.mid} ${rise(2)}`} style={{ fontSize: "6.2cqw" }}>
             {after.replace(/^%\s*/, "")}
