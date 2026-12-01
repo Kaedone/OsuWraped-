@@ -397,7 +397,9 @@
 }
 .ra-s-grid b.ra-s-sm {
   font-size: 4cqw;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ra-s-grid .ra-s-wide {
   grid-column: 1/-1;
