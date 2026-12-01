@@ -26,7 +26,8 @@ export const ru: Dictionary = {
     languageLabel: "Язык",
     greeting: "Привет, {name}!",
     greetingNoName: "Привет!",
-    signedInBody: "Ты вошёл. Твой год уже в пути.",
+    signedInBody: "Ты вошёл. Твой год готов.",
+    openYear: "Смотреть мои итоги",
     logout: "Выйти",
     deleteData: "Удалить мои данные",
     deleteExplain:

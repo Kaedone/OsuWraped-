@@ -29,7 +29,8 @@ export const en = {
     languageLabel: "Language",
     greeting: "Hi, {name}!",
     greetingNoName: "Hi!",
-    signedInBody: "You're signed in. Your year is on its way.",
+    signedInBody: "You're signed in. Your year is ready.",
+    openYear: "See my year",
     logout: "Sign out",
     deleteData: "Delete my data",
     deleteExplain:
