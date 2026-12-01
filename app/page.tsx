@@ -8,6 +8,9 @@ import { LoginButton } from "@/app/_components/LoginButton";
 import { AccountActions } from "@/app/_components/AccountActions";
 import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
 
+/** Страница итогов (T9). */
+const YEAR_PATH = "/wrapped";
+
 type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] };
 
 /** Главная Reverse Arrow: название, слоган, «Войти через osu!» и экраны ошибок входа. */
@@ -77,6 +80,13 @@ function Hero({
             </p>
             <p className="text-zinc-400">{dict.home.signedInBody}</p>
           </div>
+          {/* Обычная ссылка: страница итогов сама уводит на /?auth=expired, если сессия кончилась. */}
+          <a
+            href={YEAR_PATH}
+            className="inline-flex items-center justify-center rounded-full bg-pink-500 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-pink-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-300"
+          >
+            {dict.home.openYear}
+          </a>
           <AccountActions dict={dict} />
         </div>
       ) : (
