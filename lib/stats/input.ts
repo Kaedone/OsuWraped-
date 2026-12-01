@@ -23,7 +23,7 @@ export interface WrappedInput {
   firstsCount?: number;
   /**
    * Ники мапперов гостевых сложностей: user_id → username (GET /users?ids[]=…).
-   * Какие id запросить, подскажет `guestMapperIds(best)`.
+   * Какие id запросить, подскажет `neededUserIds(input)` (не больше 3).
    */
   userNames?: Record<number, string>;
   /** Каталог медалей (data/medals.json). */

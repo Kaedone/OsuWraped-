@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { contractProblems } from "@/types/wrapped.test";
 import { buildWrapped } from "./build";
-import { guestMapperIds } from "./blocks";
+import { neededUserIds } from "./blocks";
 import { displayMods, modComboKey, speedMultiplier } from "./mods";
 import { archetypeTraits, pickArchetype } from "./archetypes";
 import { input, me, months, score, stats } from "./test-data";
@@ -178,13 +178,19 @@ describe("любимые маппер и артист", () => {
   ];
 
   it("ники гостей запрашиваются отдельно", () => {
-    expect(guestMapperIds(best, 2026, "osu")).toEqual([777]);
+    expect(neededUserIds(input({ best }))).toEqual([777]);
   });
 
   it("с ником гостя маппер года = гость; артист без учёта регистра", () => {
     const d = buildWrapped(input({ best, userNames: { 777: "Guesty" } }));
     expect(d.favourites?.mapper).toEqual({ userId: 777, name: "Guesty", count: 2 });
     expect(d.favourites?.artist?.count).toBe(2);
+  });
+
+  it("ник гостя не запрошен: маппера не показываем, артист остаётся", () => {
+    const d = buildWrapped(input({ best }));
+    expect(d.favourites?.mapper).toBeNull();
+    expect(d.favourites?.artist?.name).toBe("xi");
   });
 
   it("одна карта не делает любимым", () => {
@@ -199,7 +205,7 @@ describe("архетипы", () => {
       score({ pp: 100, date: "2026-01-01T00:00:00Z", mods: ["DT"], bpm: 180 }),
     );
     const a = pickArchetype("osu", archetypeTraits(s, [100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100]));
-    expect(a?.id).toBe("speed-demon");
+    expect(a?.id).toBe("speedDemon");
     expect(a?.traits).toEqual([
       { key: "dtShare", value: 1 },
       { key: "avgBpm", value: 270 },
@@ -211,7 +217,7 @@ describe("архетипы", () => {
     expect(pickArchetype("osu", archetypeTraits(s, []))).toBeNull();
   });
 
-  it("ничего не выделяется → all-rounder", () => {
+  it("ничего не выделяется → explorer", () => {
     const s = Array.from({ length: 4 }, (_, i) =>
       score({
         pp: 100,
@@ -221,6 +227,6 @@ describe("архетипы", () => {
       }),
     );
     const flat = new Array(12).fill(100);
-    expect(pickArchetype("osu", archetypeTraits(s, flat))?.id).toBe("all-rounder");
+    expect(pickArchetype("osu", archetypeTraits(s, flat))?.id).toBe("explorer");
   });
 });

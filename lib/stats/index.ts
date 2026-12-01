@@ -1,6 +1,6 @@
 export { buildWrapped, SHORT_VERSION_PLAYS } from "./build";
 export { CALC_VERSION, type WrappedInput } from "./input";
-export { guestMapperIds, scoresOfYear } from "./blocks";
+export { neededUserIds, scoresOfYear } from "./blocks";
 export { ARCHETYPES, archetypeTraits, pickArchetype, type ArchetypeConfig } from "./archetypes";
 export { displayMods, groupMods, modComboKey, speedMultiplier } from "./mods";
 export {

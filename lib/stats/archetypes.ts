@@ -27,6 +27,8 @@ export interface ArchetypeTraits {
   hdShare: number;
   nmShare: number;
   flShare: number;
+  /** Сколько разных мапперов среди скоров года. */
+  uniqueMappers: number;
   /** Игр за год (все режимы вместе, как в plays.total). */
   playsYear: number;
   /** Доля самого активного месяца в годовом плейкаунте. */
@@ -53,18 +55,26 @@ const ratio = (value: number, threshold: number) => (threshold > 0 ? value / thr
 /** «Чем меньше, тем сильнее»: 1 на пороге, больше при значении ниже порога. */
 const inverse = (value: number, threshold: number) => (value > 0 ? threshold / value : 0);
 
-const allRounder: ArchetypeDef = {
-  id: "all-rounder",
+/**
+ * Id совпадают со словарём i18n (названия из документа нейминга):
+ * speedDemon, aimFarmer, marathoner, precisionSurgeon, hiddenEnjoyer, explorer.
+ * Новый архетип = строка здесь + текст в словаре.
+ */
+const explorer: ArchetypeDef = {
+  id: "explorer",
   score: () => 1,
-  show: ["avgStars", "avgAccuracy"],
+  show: ["uniqueMappers", "avgStars"],
 };
 
 /** Общие архетипы, не зависящие от механики режима. */
 const common: ArchetypeDef[] = [
-  { id: "grinder", score: (t) => ratio(t.playsYear, 15000), show: ["playsYear"] },
   { id: "marathoner", score: (t) => ratio(t.avgLength, 300), show: ["avgLength"] },
-  { id: "perfectionist", score: (t) => ratio(t.avgAccuracy, 0.99) ** 20, show: ["avgAccuracy"] },
-  { id: "binge-player", score: (t) => ratio(t.peakMonthShare, 0.3), show: ["peakMonthShare"] },
+  // Степень 20 делает порог крутым: 0.98 → 0.82, 0.995 → 1.1.
+  {
+    id: "precisionSurgeon",
+    score: (t) => ratio(t.avgAccuracy, 0.99) ** 20,
+    show: ["avgAccuracy"],
+  },
 ];
 
 export const ARCHETYPES: Record<Ruleset, ArchetypeConfig> = {
@@ -72,24 +82,25 @@ export const ARCHETYPES: Record<Ruleset, ArchetypeConfig> = {
     minScores: 3,
     archetypes: [
       {
-        id: "speed-demon",
+        id: "speedDemon",
         score: (t) => Math.max(ratio(t.dtShare, 0.5), ratio(t.avgBpm, 230)),
         show: ["dtShare", "avgBpm"],
       },
-      { id: "flashlight-hero", score: (t) => ratio(t.flShare, 0.2), show: ["flShare"] },
-      { id: "precision-player", score: (t) => ratio(t.hrShare, 0.4), show: ["hrShare", "avgAr"] },
-      { id: "hidden-master", score: (t) => ratio(t.hdShare, 0.8), show: ["hdShare"] },
-      { id: "purist", score: (t) => ratio(t.nmShare, 0.8), show: ["nmShare"] },
-      { id: "star-chaser", score: (t) => ratio(t.avgStars, 7), show: ["avgStars"] },
+      // Фарм-карты: короткие прыжковые, часто с HR.
+      {
+        id: "aimFarmer",
+        score: (t) => Math.max(inverse(t.avgLength, 100), ratio(t.hrShare, 0.4)),
+        show: ["avgLength", "hrShare"],
+      },
+      { id: "hiddenEnjoyer", score: (t) => ratio(t.hdShare, 0.8), show: ["hdShare"] },
       ...common,
-      { id: "chill-reader", score: (t) => inverse(t.avgBpm, 160), show: ["avgBpm"] },
     ],
-    fallback: allRounder,
+    fallback: explorer,
   },
   // Режимы вне MVP: пока только общие архетипы, свои добавятся вместе с режимом.
-  taiko: { minScores: 3, archetypes: [...common], fallback: allRounder },
-  fruits: { minScores: 3, archetypes: [...common], fallback: allRounder },
-  mania: { minScores: 3, archetypes: [...common], fallback: allRounder },
+  taiko: { minScores: 3, archetypes: [...common], fallback: explorer },
+  fruits: { minScores: 3, archetypes: [...common], fallback: explorer },
+  mania: { minScores: 3, archetypes: [...common], fallback: explorer },
 };
 
 export function archetypeTraits(scoresOfYear: ApiScore[], byMonth: number[]): ArchetypeTraits {
@@ -112,6 +123,7 @@ export function archetypeTraits(scoresOfYear: ApiScore[], byMonth: number[]): Ar
     hdShare: share("HD"),
     nmShare: n ? scoresOfYear.filter((s) => groupMods(s.mods).length === 0).length / n : 0,
     flShare: share("FL"),
+    uniqueMappers: new Set(scoresOfYear.map((s) => s.beatmap.user_id)).size,
     playsYear,
     peakMonthShare: playsYear > 0 ? Math.max(...byMonth) / playsYear : 0,
   };

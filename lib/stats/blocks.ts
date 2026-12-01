@@ -23,11 +23,21 @@ export function sortByPp(best: ApiScore[]): ApiScore[] {
   return [...best].sort((a, b) => (b.pp ?? 0) - (a.pp ?? 0));
 }
 
-/** Id мапперов гостевых сложностей среди скоров года: их ники нужно запросить через /users. */
-export function guestMapperIds(best: ApiScore[], year: number, ruleset: Ruleset): number[] {
-  const ids = scoresOfYear(best, year, ruleset)
-    .filter((s) => s.beatmap.user_id !== s.beatmapset.user_id)
-    .map((s) => s.beatmap.user_id);
+/**
+ * Id гостевых мапперов, чьи ники нужны для слайдов (топ-плей, любимая карта, маппер года).
+ * Не больше 3 штук: сборка запрашивает их одним GET /users?ids[]=… и кладёт в `userNames`.
+ */
+export function neededUserIds(input: WrappedInput): number[] {
+  const ids: number[] = [];
+  const guest = (b: ApiBeatmap, bs: ApiBeatmapset) => {
+    if (b.user_id !== bs.user_id) ids.push(b.user_id);
+  };
+  const ofYear = scoresOfYear(input.best, input.year, input.ruleset);
+  if (ofYear[0]) guest(ofYear[0].beatmap, ofYear[0].beatmapset);
+  const mp = pickMostPlayed(input);
+  if (mp) guest(mp.beatmap, mp.beatmapset);
+  const fav = favouriteMapper(ofYear);
+  if (fav) guest(fav.item.beatmap, fav.item.beatmapset);
   return [...new Set(ids)];
 }
 
@@ -173,10 +183,14 @@ export function topPlaysBlock(input: WrappedInput): Block<"topPlays"> | null {
 
 // ---------- слайд 8 ----------
 
-export function mostPlayedBlock(input: WrappedInput): Block<"mostPlayed"> | null {
-  const mp = input.mostPlayed
+function pickMostPlayed(input: WrappedInput) {
+  return input.mostPlayed
     .filter((m) => m.beatmap.mode === input.ruleset && m.count > 0)
     .sort((a, b) => b.count - a.count)[0];
+}
+
+export function mostPlayedBlock(input: WrappedInput): Block<"mostPlayed"> | null {
+  const mp = pickMostPlayed(input);
   if (!mp) return null;
   return {
     map: mapRef(mp.beatmap, mp.beatmapset, input.userNames),
@@ -190,18 +204,29 @@ export function mostPlayedBlock(input: WrappedInput): Block<"mostPlayed"> | null
 /** Минимум скоров года на одного маппера/артиста, чтобы называть его «любимым». */
 export const FAVOURITE_MIN_COUNT = 2;
 
+/** Маппер года: группируем по маппер этой сложности (гость тоже считается). */
+function favouriteMapper(ofYear: ApiScore[]) {
+  const m = mostCommon(ofYear, (s) => s.beatmap.user_id);
+  return m && m.count >= FAVOURITE_MIN_COUNT ? m : null;
+}
+
 export function favouritesBlock(input: WrappedInput): Block<"favourites"> | null {
   const ofYear = scoresOfYear(input.best, input.year, input.ruleset);
-  const refs = ofYear.map((s) => mapRef(s.beatmap, s.beatmapset, input.userNames));
 
-  const m = mostCommon(refs, (r) => r.mapperId);
-  const a = mostCommon(refs, (r) => r.artist.toLowerCase());
-  const mapper =
-    m && m.count >= FAVOURITE_MIN_COUNT
-      ? { userId: m.item.mapperId, name: m.item.mapperName, count: m.count }
-      : null;
+  const m = favouriteMapper(ofYear);
+  let mapper: NonNullable<WrappedData["favourites"]>["mapper"] = null;
+  if (m) {
+    const { beatmap, beatmapset } = m.item;
+    const name =
+      input.userNames?.[beatmap.user_id] ??
+      (beatmap.user_id === beatmapset.user_id ? beatmapset.creator : undefined);
+    // Ник гостя не запросили: лучше не показать маппера, чем приписать карты хосту.
+    if (name) mapper = { userId: beatmap.user_id, name, count: m.count };
+  }
+
+  const a = mostCommon(ofYear, (s) => s.beatmapset.artist.toLowerCase());
   const artist =
-    a && a.count >= FAVOURITE_MIN_COUNT ? { name: a.item.artist, count: a.count } : null;
+    a && a.count >= FAVOURITE_MIN_COUNT ? { name: a.item.beatmapset.artist, count: a.count } : null;
   if (!mapper && !artist) return null;
   return { mapper, artist, reliability: "estimate" };
 }
@@ -229,7 +254,9 @@ export function rankBlock(input: WrappedInput): Block<"rank"> | null {
   return {
     current,
     countryRank: st.country_rank,
-    topPercent: st.global_rank_percent != null ? round(st.global_rank_percent * 100, 2) : null,
+    // 3 значащие цифры: у топ-100 это 0.0013%, округление до сотых дало бы 0.
+    topPercent:
+      st.global_rank_percent != null ? Number((st.global_rank_percent * 100).toPrecision(3)) : null,
     history90,
     change90,
     peak,
