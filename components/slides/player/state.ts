@@ -57,7 +57,9 @@ export function isRunning(s: PlayerState): boolean {
 }
 
 function show(s: PlayerState, index: number): PlayerState {
-  return { ...s, index, started: true, ended: false, epoch: s.epoch + 1 };
+  // Итог — последний слайд, у него нет таймера: полоска сразу полная. Иначе после её
+  // окончания кажется, что тот же итог показали ещё раз.
+  return { ...s, index, started: true, ended: index >= s.count - 1, epoch: s.epoch + 1 };
 }
 
 export function playerReducer(s: PlayerState, a: PlayerAction): PlayerState {

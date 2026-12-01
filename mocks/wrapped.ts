@@ -58,6 +58,44 @@ export const mockTopPlayer: WrappedData = {
     title: "Hyperdrive",
     previewUrl: "https://b.ppy.sh/preview/900001.mp3",
   },
+  playlist: [
+    {
+      beatmapsetId: 900001,
+      artist: "Example Artist",
+      title: "Hyperdrive",
+      previewUrl: "https://b.ppy.sh/preview/900001.mp3",
+    },
+    {
+      beatmapsetId: 900003,
+      artist: "Example Band",
+      title: "Glass Sky",
+      previewUrl: "https://b.ppy.sh/preview/900003.mp3",
+    },
+    {
+      beatmapsetId: 900004,
+      artist: "Example Artist",
+      title: "Night Drive",
+      previewUrl: "https://b.ppy.sh/preview/900004.mp3",
+    },
+    {
+      beatmapsetId: 900005,
+      artist: "Another Band",
+      title: "Paper Moon",
+      previewUrl: "https://b.ppy.sh/preview/900005.mp3",
+    },
+    {
+      beatmapsetId: 900006,
+      artist: "Example Unit",
+      title: "Static Bloom",
+      previewUrl: "https://b.ppy.sh/preview/900006.mp3",
+    },
+    {
+      beatmapsetId: 900007,
+      artist: "Example Artist",
+      title: "Overclock",
+      previewUrl: "https://b.ppy.sh/preview/900007.mp3",
+    },
+  ],
   user: {
     id: 9000001,
     username: "TopAimer",
@@ -178,6 +216,32 @@ export const mockAveragePlayer: WrappedData = {
     title: "Weekend Run",
     previewUrl: "https://b.ppy.sh/preview/900010.mp3",
   },
+  playlist: [
+    {
+      beatmapsetId: 900010,
+      artist: "Example Artist",
+      title: "Weekend Run",
+      previewUrl: "https://b.ppy.sh/preview/900010.mp3",
+    },
+    {
+      beatmapsetId: 900012,
+      artist: "Some Vocaloid",
+      title: "Rainy Window",
+      previewUrl: "https://b.ppy.sh/preview/900012.mp3",
+    },
+    {
+      beatmapsetId: 900013,
+      artist: "Example Band",
+      title: "Late Bus",
+      previewUrl: "https://b.ppy.sh/preview/900013.mp3",
+    },
+    {
+      beatmapsetId: 900014,
+      artist: "Example Artist",
+      title: "Soft Reset",
+      previewUrl: "https://b.ppy.sh/preview/900014.mp3",
+    },
+  ],
   user: {
     id: 9000002,
     username: "MidnightClicker",
@@ -262,6 +326,7 @@ export const mockNewbie: WrappedData = {
   slides: ["intro", "plays", "summary"],
   isShortVersion: true,
   soundtrack: null,
+  playlist: [],
   user: {
     id: 9000003,
     username: "first_circle",

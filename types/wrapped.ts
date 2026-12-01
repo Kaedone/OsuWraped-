@@ -16,6 +16,9 @@ import type { Ruleset } from "./osu-api";
 
 export const WRAPPED_SCHEMA_VERSION = 1 as const;
 
+/** Сколько превью максимум в `WrappedData.playlist`. */
+export const PLAYLIST_MAX = 12;
+
 /**
  * Насколько данным можно верить. UI показывает подпись по этому полю:
  * exact: без подписи; estimate: «примерно»; all_time: «за всё время»;
@@ -89,6 +92,12 @@ export interface WrappedData {
 
   /** Фоновая музыка по умолчанию: превью топ-плея года, иначе самой играемой карты. */
   soundtrack: Soundtrack | null;
+  /**
+   * Плейлист сторис: превью мапсетов из скоров года по убыванию pp, до PLAYLIST_MAX (12),
+   * без повторов beatmapsetId. Каждый слайд играет своё превью. Нет в кэше до stats-2:
+   * тогда (и при пустом плейлисте) плеер играет `soundtrack`.
+   */
+  playlist?: Soundtrack[];
 
   /** Слайд 1 и карточка. */
   user: {

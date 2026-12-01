@@ -2,7 +2,7 @@ import type { ApiMe, ApiMostPlayed, ApiScore, MedalCatalog, Ruleset } from "@/ty
 import type { WrappedData } from "@/types/wrapped";
 
 /** Версия расчётов. Поднимать при любом изменении результата: кэш (T5) пересчитается. */
-export const CALC_VERSION = "stats-1";
+export const CALC_VERSION = "stats-2";
 
 /**
  * Всё, что нужно расчётам. Собирает сборка (/api/wrapped) из ответов клиента T3.

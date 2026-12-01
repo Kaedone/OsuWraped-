@@ -84,8 +84,52 @@ describe("buildWrapped: обычный игрок", () => {
     expect(d.soundtrack?.beatmapsetId).toBe(d.topPlays?.best.map.beatmapsetId);
   });
 
+  it("плейлист: превью года по убыванию pp, без повторов мапсетов", () => {
+    expect(d.playlist?.length).toBeGreaterThan(0);
+    expect(d.playlist?.[0].beatmapsetId).toBe(d.topPlays?.best.map.beatmapsetId);
+  });
+
   it("сравнения пустые до T13", () => {
     expect(d.plays?.comparison).toBeNull();
+  });
+});
+
+describe("плейлист сторис", () => {
+  it("не больше 12, по pp, повтор мапсета берём один раз", () => {
+    const best = Array.from({ length: 16 }, (_, i) =>
+      score({ pp: 500 - i * 10, date: "2026-05-01T00:00:00Z" }),
+    );
+    // Вторая сложность того же мапсета, что и лучший скор.
+    best[1] = { ...best[1], beatmapset: best[0].beatmapset };
+    const d = buildWrapped(input({ best }));
+    const ids = d.playlist!.map((t) => t.beatmapsetId);
+    expect(ids).toHaveLength(12);
+    expect(new Set(ids).size).toBe(12);
+    expect(ids[0]).toBe(best[0].beatmapset.id);
+    expect(ids).not.toContain(best[1].beatmap.beatmapset_id);
+    expect(ids[1]).toBe(best[2].beatmapset.id);
+    expect(contractProblems(d)).toEqual([]);
+  });
+
+  it("карта артиста года попадает в плейлист, даже если она ниже 12-й по pp", () => {
+    const best = Array.from({ length: 16 }, (_, i) =>
+      score({
+        pp: 500 - i * 10,
+        date: "2026-05-01T00:00:00Z",
+        artist: i >= 13 ? "Fav" : undefined,
+      }),
+    );
+    const d = buildWrapped(input({ best }));
+    expect(d.favourites?.artist?.name).toBe("Fav");
+    const ids = d.playlist!.map((t) => t.beatmapsetId);
+    expect(ids).toHaveLength(12);
+    expect(ids).toContain(best[13].beatmapset.id);
+    expect(contractProblems(d)).toEqual([]);
+  });
+
+  it("короткая версия: плейлист пустой", () => {
+    const d = buildWrapped(input({ me: me({ monthly_playcounts: [] }) }));
+    expect(d.playlist).toEqual([]);
   });
 });
 
