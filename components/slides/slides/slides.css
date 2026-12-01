@@ -395,6 +395,11 @@
   font: 400 6cqw/1.05 var(--ra-font-display);
   margin-top: 1cqw;
 }
+/* Длинное число («топ-0,06%», «#1 234 567»): мельче и без переноса, как на карточке. */
+.ra-s-grid b.ra-s-md {
+  font-size: 4.4cqw;
+  white-space: nowrap;
+}
 .ra-s-grid b.ra-s-sm {
   font-size: 4cqw;
   white-space: nowrap;
