@@ -1,0 +1,297 @@
+"use client";
+
+/**
+ * Плеер сторис 9:16 для итога года.
+ *
+ * Управление: тап справа (2/3 ширины) дальше, слева назад, удержание пауза;
+ * клавиши ←/→, пробел пауза, M звук. До первого тапа стоим на интро: браузеры
+ * запускают звук только после действия пользователя.
+ */
+
+import {
+  useEffect,
+  useEffectEvent,
+  useReducer,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import { fill, getDictionary, type Locale } from "@/i18n";
+import type { WrappedData } from "@/types";
+import { LoopPlayer, type AudioStatus } from "./audio/loop-player";
+import { trackForSlide } from "./audio/tracks";
+import styles from "./player/player.module.css";
+import { HOLD_MS, initialPlayerState, isRunning, playerReducer, tapAction } from "./player/state";
+import { SLIDES } from "./registry";
+import { playerStrings } from "./strings";
+
+export interface StoryPlayerProps {
+  data: WrappedData;
+  locale: Locale;
+  /** Звук выключен с самого начала (например, по сохранённой настройке). */
+  initiallyMuted?: boolean;
+}
+
+export function StoryPlayer({ data, locale, initiallyMuted = false }: StoryPlayerProps) {
+  const dict = getDictionary(locale);
+  const ui = playerStrings(locale);
+  const slides = data.slides;
+  const [state, dispatch] = useReducer(playerReducer, slides.length, initialPlayerState);
+  const [muted, setMuted] = useState(initiallyMuted);
+  const [audioStatus, setAudioStatus] = useState<AudioStatus>("idle");
+  const audio = useRef<LoopPlayer | null>(null);
+  const press = useRef<{ t: number; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+
+  const slideId = slides[Math.min(state.index, slides.length - 1)] ?? "intro";
+  const def = SLIDES[slideId];
+  const running = isRunning(state);
+  const musicOn = state.started && !state.paused && !state.hidden;
+  const track = trackForSlide(slideId, data);
+
+  // Звук живёт, пока открыт плеер.
+  useEffect(() => {
+    const player = new LoopPlayer(setAudioStatus);
+    audio.current = player;
+    return () => {
+      player.destroy();
+      audio.current = null;
+    };
+  }, []);
+
+  useEffect(() => audio.current?.setMuted(muted), [muted]);
+  useEffect(() => audio.current?.setTrack(track?.previewUrl ?? null), [track?.previewUrl]);
+  useEffect(() => {
+    if (musicOn) audio.current?.play();
+    else audio.current?.pause();
+  }, [musicOn]);
+
+  // Вкладка скрыта: пауза.
+  useEffect(() => {
+    const onVis = () => dispatch({ type: "visibility", hidden: document.hidden });
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  /** Звать внутри обработчика действия пользователя: только так iOS разрешит звук. */
+  const unlockAudio = () => {
+    if (!state.started) audio.current?.play();
+  };
+
+  const toggleMute = () => {
+    unlockAudio();
+    if (!state.started) dispatch({ type: "start" });
+    setMuted((m) => !m);
+  };
+
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") {
+      unlockAudio();
+      dispatch({ type: "next" });
+    } else if (e.key === "ArrowLeft") {
+      unlockAudio();
+      dispatch({ type: "prev" });
+    } else if (e.key === " " && !target?.closest("button, a")) {
+      e.preventDefault();
+      unlockAudio();
+      dispatch(state.started ? { type: "togglePause" } : { type: "start" });
+    } else if (e.key === "m" || e.key === "M" || e.key === "ь" || e.key === "Ь") {
+      toggleMute();
+    }
+  });
+
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
+  const isControl = (e: PointerEvent) =>
+    !!(e.target as HTMLElement).closest("button, a, [data-no-tap]");
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (isControl(e) || e.button !== 0) return;
+    const timer = setTimeout(() => dispatch({ type: "holdStart" }), HOLD_MS);
+    press.current = { t: performance.now(), timer };
+  };
+
+  const endPress = (e: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const p = press.current;
+    if (!p) return;
+    press.current = null;
+    clearTimeout(p.timer);
+    dispatch({ type: "holdEnd" });
+    if (cancelled) return;
+    const rect = root.current?.getBoundingClientRect();
+    if (!rect) return;
+    const action = tapAction(state, (e.clientX - rect.left) / rect.width, performance.now() - p.t);
+    if (!action) return;
+    unlockAudio();
+    dispatch(action);
+  };
+
+  const Slide = def.Component;
+
+  return (
+    <div
+      ref={root}
+      role="region"
+      aria-roledescription="stories"
+      aria-label={fill(ui.region, { year: String(data.year) }, locale)}
+      className={`${styles.player} relative isolate flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-50 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-3xl sm:shadow-2xl`}
+      onPointerDown={onPointerDown}
+      onPointerUp={(e) => endPress(e, false)}
+      onPointerCancel={(e) => endPress(e, true)}
+      onPointerLeave={(e) => endPress(e, true)}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      {/* Полоски прогресса */}
+      <div className="absolute inset-x-0 top-0 z-20 flex gap-1 px-3 pt-3" aria-hidden>
+        {slides.map((id, i) => (
+          <div key={id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/25">
+            {i < state.index || (i === state.index && state.ended) ? (
+              <div className="h-full w-full bg-white" />
+            ) : i === state.index ? (
+              <div
+                key={state.epoch}
+                className={`${styles.fill} h-full w-full bg-white`}
+                style={{
+                  animationDuration: `${SLIDES[id].durationMs}ms`,
+                  animationPlayState: running ? "running" : "paused",
+                }}
+                onAnimationEnd={() => dispatch({ type: "next" })}
+              />
+            ) : null}
+          </div>
+        ))}
+      </div>
+
+      {/* Кнопки: пауза и звук, всегда сверху */}
+      <div className="absolute top-6 right-3 z-30 flex gap-2" data-no-tap>
+        <IconButton
+          label={state.paused || !state.started ? ui.resume : ui.pause}
+          onClick={() => {
+            unlockAudio();
+            dispatch(state.started ? { type: "togglePause" } : { type: "start" });
+          }}
+        >
+          {state.paused || !state.started ? <PlayIcon /> : <PauseIcon />}
+        </IconButton>
+        <IconButton
+          label={audioStatus === "error" ? ui.soundError : muted ? ui.soundOn : ui.soundOff}
+          pressed={!muted}
+          onClick={toggleMute}
+        >
+          {muted || audioStatus === "error" ? <MutedIcon /> : <SoundIcon />}
+        </IconButton>
+      </div>
+
+      {/* Слайд */}
+      <div key={`${slideId}-${state.epoch}`} className="relative z-10 flex-1">
+        <span className="sr-only" aria-live="polite">
+          {fill(
+            ui.slideOf,
+            { i: state.index + 1, n: slides.length, label: ui.labels[slideId] },
+            locale,
+          )}
+        </span>
+        <Slide
+          data={data}
+          locale={locale}
+          dict={dict}
+          ui={ui}
+          onRestart={() => dispatch({ type: "restart" })}
+        />
+      </div>
+
+      {/* Подписи внизу: трек и подсказка */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-4 pb-4 text-xs text-zinc-400">
+        <span className="truncate">
+          {track && audioStatus !== "error" ? `♪ ${track.artist} — ${track.title}` : ""}
+        </span>
+        {!state.started && (
+          <span className="shrink-0 animate-pulse font-semibold text-zinc-100">
+            {dict.slides.intro.body}
+          </span>
+        )}
+        {state.paused && <span className="shrink-0 font-semibold text-zinc-100">{ui.paused}</span>}
+      </div>
+
+      {/* Для клавиатуры и экранного диктора */}
+      <div className="sr-only" data-no-tap>
+        <button type="button" onClick={() => dispatch({ type: "prev" })}>
+          {ui.prev}
+        </button>
+        <button type="button" onClick={() => dispatch({ type: "next" })}>
+          {ui.next}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function IconButton({
+  label,
+  onClick,
+  children,
+  pressed,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+  pressed?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      aria-pressed={pressed}
+      onClick={onClick}
+      className="grid size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-white"
+    >
+      {children}
+    </button>
+  );
+}
+
+const svg = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "currentColor",
+  "aria-hidden": true,
+} as const;
+
+function PlayIcon() {
+  return (
+    <svg {...svg}>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+function PauseIcon() {
+  return (
+    <svg {...svg}>
+      <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+    </svg>
+  );
+}
+function SoundIcon() {
+  return (
+    <svg {...svg}>
+      <path d="M4 9v6h4l5 4V5L8 9zM16 8.5a4.5 4.5 0 0 1 0 7v-7zM16 4.3a8.5 8.5 0 0 1 0 15.4v-2.1a6.5 6.5 0 0 0 0-11.2z" />
+    </svg>
+  );
+}
+function MutedIcon() {
+  return (
+    <svg {...svg}>
+      <path d="M4 9v6h4l5 4V5L8 9zM16.3 9.7l1.4-1.4L20 10.6l2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z" />
+    </svg>
+  );
+}
