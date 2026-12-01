@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { getDb } from "@/lib/db/client";
 import { requireEnv } from "@/lib/env";
 import type { OsuClient } from "@/lib/osu/client";
-import { deriveKeys } from "./crypto";
+import { deriveKeys, signValue, verifySigned } from "./crypto";
 import {
   SESSION_COOKIE,
   SESSION_TTL_MS,
@@ -44,6 +44,34 @@ export function sessionCookieOptions(appUrl: string) {
     path: "/",
     maxAge: Math.floor(SESSION_TTL_MS / 1000),
   };
+}
+
+/** Cookie с ником для приветствия (подписан, не секрет). Ника нет в таблице sessions. */
+export const USERNAME_COOKIE = "ra_user";
+
+/** Значение USERNAME_COOKIE: "<userId>:<ник>" с подписью. */
+export function usernameCookieValue(userId: number, username: string): string {
+  return signValue(
+    `${userId}:${Buffer.from(username).toString("base64url")}`,
+    authDeps().keys.sign,
+  );
+}
+
+/**
+ * Вошедший игрок для UI: { userId, username } или null. username может быть null, если cookie
+ * с ником потерялся (тогда покажи привет без имени).
+ */
+export async function getCurrentUser(): Promise<{
+  userId: number;
+  username: string | null;
+} | null> {
+  const session = await getCurrentSession();
+  if (!session) return null;
+  const raw = verifySigned((await cookies()).get(USERNAME_COOKIE)?.value, authDeps().keys.sign);
+  const [id, name] = raw?.split(":") ?? [];
+  const username =
+    Number(id) === session.userId && name ? Buffer.from(name, "base64url").toString() : null;
+  return { userId: session.userId, username };
 }
 
 /** Текущая сессия игрока или null. Читает cookie, поэтому только во время запроса. */

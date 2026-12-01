@@ -52,10 +52,11 @@ osu!standard, но остальные режимы должны подключа
 
 - `POST /api/auth/logout`: выход (токен отзывается на osu!).
 - `POST /api/auth/delete`: «удалить мои данные», стирает всё про игрока и ведёт на `/?deleted=1`.
-- `GET /api/auth/me`: `{ signedIn, userId }`.
+- `GET /api/auth/me`: `{ signedIn, userId, username }`.
 - Ошибки входа ведут на `/?auth=cancelled|expired|unavailable|invalid`.
 
-В серверном коде: `getCurrentSession()` и `getCurrentUserClient()` из `@/lib/auth/server`.
+В серверном коде: `getCurrentUser()` (id и ник для UI), `getCurrentSession()` и
+`getCurrentUserClient()` из `@/lib/auth/server`.
 
 ## Снимки статистики
 
