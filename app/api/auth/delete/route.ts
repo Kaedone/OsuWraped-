@@ -1,0 +1,25 @@
+import { NextResponse, connection, type NextRequest } from "next/server";
+import { requireEnv } from "@/lib/env";
+import { SESSION_COOKIE, loadSession } from "@/lib/auth/session";
+import { authDeps, isSameOrigin } from "@/lib/auth/server";
+import { signOut } from "@/lib/auth/sign-out";
+
+/**
+ * «Удалить мои данные»: POST из формы. Отзывает токен osu!, стирает всё про игрока
+ * (lib/db/erase.ts: сессии, кэш, снимки, метрики, публикации) и ведёт на /?deleted=1.
+ * Без входа: /?auth=expired, удалять можно только свои данные.
+ */
+export async function POST(request: NextRequest) {
+  await connection();
+  const { appUrl } = requireEnv(["appUrl"]);
+  if (!isSameOrigin(request, appUrl)) return new NextResponse("Forbidden", { status: 403 });
+
+  const deps = authDeps();
+  const session = await loadSession(deps, request.cookies.get(SESSION_COOKIE)?.value);
+  if (!session) return NextResponse.redirect(new URL("/?auth=expired", appUrl), 303);
+
+  await signOut(deps, session, { eraseData: true });
+  const res = NextResponse.redirect(new URL("/?deleted=1", appUrl), 303);
+  res.cookies.delete({ name: SESSION_COOKIE, path: "/" });
+  return res;
+}

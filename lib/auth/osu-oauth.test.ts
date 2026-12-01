@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildAuthorizeUrl, createState, exchangeCode, fetchMe } from "./osu-oauth";
+import {
+  buildAuthorizeUrl,
+  createState,
+  exchangeCode,
+  refreshTokens,
+  revokeToken,
+} from "./osu-oauth";
 
 describe("osu! OAuth", () => {
   it("строит ссылку авторизации с нужными параметрами", () => {
@@ -46,8 +52,29 @@ describe("osu! OAuth", () => {
     expect(body.get("redirect_uri")).toBe("http://localhost:3000/api/auth/callback");
   });
 
-  it("бросает ошибку при неуспешном ответе", async () => {
+  it("бросает OsuApiError при неуспешном ответе", async () => {
     const fetchImpl = vi.fn(async () => new Response("no", { status: 401 }));
-    await expect(fetchMe("t", fetchImpl)).rejects.toThrow(/401/);
+    await expect(
+      refreshTokens({ clientId: "1", clientSecret: "s", refreshToken: "r", fetchImpl }),
+    ).rejects.toMatchObject({ status: 401 });
+  });
+
+  it("refresh шлёт grant_type=refresh_token", async () => {
+    const fetchImpl = vi.fn(async () =>
+      Response.json({ token_type: "Bearer", expires_in: 1, access_token: "a", refresh_token: "b" }),
+    );
+    await refreshTokens({ clientId: "1", clientSecret: "s", refreshToken: "r", fetchImpl });
+    const body = new URLSearchParams(
+      (fetchImpl.mock.calls[0] as unknown as [string, RequestInit])[1].body as URLSearchParams,
+    );
+    expect(body.get("grant_type")).toBe("refresh_token");
+    expect(body.get("refresh_token")).toBe("r");
+  });
+
+  it("revokeToken не бросает при сетевой ошибке", async () => {
+    const fetchImpl = vi.fn(async () => {
+      throw new TypeError("offline");
+    });
+    await expect(revokeToken("t", fetchImpl)).resolves.toBe(false);
   });
 });

@@ -43,11 +43,19 @@ npm run build
 Режим игры (`osu`, `taiko`, `fruits`, `mania`) везде передаётся параметром: в MVP только
 osu!standard, но остальные режимы должны подключаться конфигом, без переделки слайдов.
 
-## Вход через osu! (заглушка)
+## Вход через osu!
 
-`/api/auth/login` отправляет на osu.ppy.sh с `state` в cookie, `/api/auth/callback` проверяет
-`state`, меняет code на токен и запрашивает `GET /me`, чтобы убедиться, что ключи верные.
-Токены пока нигде не хранятся: сессии, шифрование и выход делает T8.
+`/api/auth/login` отправляет на osu.ppy.sh с `state` в cookie. `/api/auth/callback` проверяет `state`,
+меняет code на токены, узнаёт id игрока и создаёт сессию: токены зашифрованы AES-256-GCM в таблице
+`sessions`, в cookie `ra_session` только подписанный id (httpOnly, 30 дней). Ключи выводятся из
+`SESSION_SECRET`. Access token обновляется через refresh сам (`lib/auth/session.ts`).
+
+- `POST /api/auth/logout`: выход (токен отзывается на osu!).
+- `POST /api/auth/delete`: «удалить мои данные», стирает всё про игрока и ведёт на `/?deleted=1`.
+- `GET /api/auth/me`: `{ signedIn, userId }`.
+- Ошибки входа ведут на `/?auth=cancelled|expired|unavailable|invalid`.
+
+В серверном коде: `getCurrentSession()` и `getCurrentUserClient()` из `@/lib/auth/server`.
 
 ## Снимки статистики
 
