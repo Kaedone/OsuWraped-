@@ -27,7 +27,15 @@ export const en = {
     privacy:
       "We only read your public osu! profile. We never see your password, and you can delete your data at any time.",
     languageLabel: "Language",
-    signedIn: "Signed in as {name}. Your year is on its way.",
+    greeting: "Hi, {name}!",
+    greetingNoName: "Hi!",
+    signedInBody: "You're signed in. Your year is on its way.",
+    logout: "Sign out",
+    deleteData: "Delete my data",
+    deleteExplain:
+      "We'll sign you out, revoke our access to your osu! account and erase everything we stored about you. This can't be undone.",
+    deleteConfirm: "Yes, delete everything",
+    deleted: "Done. Your data has been deleted.",
   },
   footer: {
     disclaimer: "Unofficial fan project. Not affiliated with ppy Pty Ltd or Spotify.",
