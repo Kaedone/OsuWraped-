@@ -10,7 +10,7 @@ import { ShareCard } from "./ShareCard";
 import { CARD_SIZES, CARD_THEME, type CardFormat } from "./theme";
 
 // Шрифты «Пульс 2»: подмножества латиница + кириллица. Лицензии OFL рядом, в fonts/.
-const fonts = Promise.all([
+export const cardFonts = Promise.all([
   readFile(join(process.cwd(), "components/card/fonts/DelaGothicOne-400.ttf")),
   readFile(join(process.cwd(), "components/card/fonts/Onest-400.ttf")),
   readFile(join(process.cwd(), "components/card/fonts/Onest-600.ttf")),
@@ -39,7 +39,7 @@ export async function renderCard({
   fetchImage = fetchImageAsDataUrl,
   headers,
 }: RenderCardOptions): Promise<ImageResponse> {
-  const [avatar, fontList] = await Promise.all([fetchImage(data.user.avatarUrl), fonts]);
+  const [avatar, fontList] = await Promise.all([fetchImage(data.user.avatarUrl), cardFonts]);
   return new ImageResponse(
     <ShareCard data={data} locale={locale} format={format} avatar={avatar} site={site} />,
     { ...CARD_SIZES[format], fonts: fontList, headers },
