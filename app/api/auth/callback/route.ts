@@ -54,8 +54,6 @@ export async function GET(request: NextRequest) {
       usernameCookieValue(me.id, me.username),
       sessionCookieOptions(appUrl),
     );
-    // Старый привет главной (живёт минуту). Уберём, когда главная перейдёт на getCurrentUser().
-    res.cookies.set("osu_stub_user", me.username, { maxAge: 60, sameSite: "lax", path: "/" });
     return res;
   } catch (err) {
     console.error("[auth/callback]", err);

@@ -1,13 +1,14 @@
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { fill, getDictionary, type Dictionary, type Locale } from "@/i18n";
 import { getRequestLocale } from "@/i18n/server";
 import { parseAuthError } from "@/app/_lib/auth-notice";
 import { AuthNotice } from "@/app/_components/AuthNotice";
 import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
 import { LoginButton } from "@/app/_components/LoginButton";
+import { AccountActions } from "@/app/_components/AccountActions";
+import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
 
-type HomeSearchParams = { auth?: string | string[] };
+type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] };
 
 /** Главная Reverse Arrow: название, слоган, «Войти через osu!» и экраны ошибок входа. */
 export default function Home({ searchParams }: PageProps<"/">) {
@@ -19,7 +20,11 @@ export default function Home({ searchParams }: PageProps<"/">) {
 }
 
 async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParams> }) {
-  const [locale, { auth }] = await Promise.all([getRequestLocale(), searchParams]);
+  const [locale, { auth, deleted }, user] = await Promise.all([
+    getRequestLocale(),
+    searchParams,
+    currentUserOrNull(),
+  ]);
   const dict = getDictionary(locale);
   const error = parseAuthError(auth);
 
@@ -33,7 +38,7 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
         {error ? (
           <AuthNotice error={error} dict={dict} />
         ) : (
-          <Hero dict={dict} locale={locale} signedIn={auth === "ok"} />
+          <Hero dict={dict} locale={locale} user={user} deleted={!!deleted && !user} />
         )}
       </main>
 
@@ -44,18 +49,17 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
   );
 }
 
-async function Hero({
+function Hero({
   dict,
   locale,
-  signedIn,
+  user,
+  deleted,
 }: {
   dict: Dictionary;
   locale: Locale;
-  signedIn: boolean;
+  user: CurrentUser | null;
+  deleted: boolean;
 }) {
-  // Временный привет от заглушки входа (cookie живёт минуту). Уйдёт, когда появятся сессии.
-  const stubUser = signedIn ? (await cookies()).get("osu_stub_user")?.value : undefined;
-
   return (
     <>
       <div className="flex flex-col items-center gap-3">
@@ -63,18 +67,33 @@ async function Hero({
         <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">{dict.brand.name}</h1>
         <p className="text-2xl font-semibold text-zinc-200 sm:text-3xl">{dict.brand.slogan}</p>
       </div>
-      <p className="max-w-md text-zinc-400">{dict.home.lead}</p>
-      {stubUser ? (
-        <p role="status" className="text-emerald-400">
-          {fill(dict.home.signedIn, { name: stubUser }, locale)}
-        </p>
-      ) : (
-        <div className="flex flex-col items-center gap-3">
-          <LoginButton>{dict.home.login}</LoginButton>
-          <p className="text-sm text-zinc-500">{dict.home.loginHint}</p>
+      {user ? (
+        <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-2xl font-semibold">
+              {user.username
+                ? fill(dict.home.greeting, { name: user.username }, locale)
+                : dict.home.greetingNoName}
+            </p>
+            <p className="text-zinc-400">{dict.home.signedInBody}</p>
+          </div>
+          <AccountActions dict={dict} />
         </div>
+      ) : (
+        <>
+          {deleted && (
+            <p role="status" className="text-emerald-400">
+              {dict.home.deleted}
+            </p>
+          )}
+          <p className="max-w-md text-zinc-400">{dict.home.lead}</p>
+          <div className="flex flex-col items-center gap-3">
+            <LoginButton>{dict.home.login}</LoginButton>
+            <p className="text-sm text-zinc-500">{dict.home.loginHint}</p>
+          </div>
+          <p className="max-w-sm text-xs text-zinc-500">{dict.home.privacy}</p>
+        </>
       )}
-      <p className="max-w-sm text-xs text-zinc-500">{dict.home.privacy}</p>
     </>
   );
 }
