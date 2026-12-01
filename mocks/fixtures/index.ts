@@ -4,22 +4,10 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { ApiMe, ApiMostPlayed, ApiScore } from "@/types";
+import type { ApiEvent, ApiMe, ApiMostPlayed, ApiScore } from "@/types";
 
 export const FIXTURE_LABELS = ["top100", "rank10k", "rank200k", "newbie", "mania"] as const;
 export type FixtureLabel = (typeof FIXTURE_LABELS)[number];
-
-/** Событие из GET /users/{id}/recent_activity (тип контракта пока нет, поля по факту). */
-export interface ApiEvent {
-  id: number;
-  created_at: string;
-  type: string; // "rank", "achievement", "rankLost", "beatmapsetUpload", ...
-  mode?: string;
-  rank?: number;
-  scoreRank?: string;
-  achievement?: { id: number; name: string; slug: string; grouping: string; mode: string | null };
-  beatmap?: { title: string; url: string };
-}
 
 export interface Fixture {
   label: FixtureLabel;
