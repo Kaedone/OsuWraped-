@@ -1,0 +1,36 @@
+import { connection, type NextRequest } from "next/server";
+import { requireEnv } from "@/lib/env";
+import { getDb } from "@/lib/db/client";
+import { purgeExpiredWrapped } from "@/lib/db/cache";
+import { purgeExpiredSessions } from "@/lib/db/sessions";
+import { runSnapshotJob } from "@/lib/db/snapshot-job";
+import { createFetchStats } from "./osu-stats";
+
+/** Лимит функции на бесплатном Vercel. Работу заканчиваем с запасом. */
+export const maxDuration = 60;
+const BUDGET_MS = 50_000;
+
+/**
+ * Ежедневный cron (vercel.json): чистит протухший кэш и сессии, затем снимает
+ * статистику посетителей. Vercel сам присылает заголовок Authorization: Bearer CRON_SECRET.
+ */
+export async function GET(request: NextRequest) {
+  await connection();
+  const startedAt = Date.now();
+  const { cronSecret } = requireEnv(["cronSecret"]);
+  if (request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
+    return Response.json({ error: "unauthorized" }, { status: 401 });
+  }
+
+  const db = getDb();
+  const purged = {
+    wrapped: await purgeExpiredWrapped(db),
+    sessions: await purgeExpiredSessions(db),
+  };
+  const snapshots = await runSnapshotJob({
+    db,
+    fetchStats: createFetchStats(),
+    deadline: startedAt + BUDGET_MS,
+  });
+  return Response.json({ purged, snapshots });
+}
