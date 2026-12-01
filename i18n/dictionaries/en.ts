@@ -69,9 +69,8 @@ export const en = {
     allModes: "across all osu! modes",
   },
   comparison: {
-    moreThan: "More than {x}% of players.",
-    top: "You're in the top {y}%.",
-    topAll: "You're in the top {y}% of all {mode} players.",
+    moreThan: "More than {x}% of Reverse Arrow players.",
+    top: "You're in the top {y}% of Reverse Arrow players.",
   },
   units: {
     maps: ["map", "maps"],
@@ -119,12 +118,14 @@ export const en = {
       title: "Your rank: #{rank}.",
       body: "Up {spots} in 90 days.",
       peak: "New personal best: #{peak}.",
+      /** Точный топ по рангу среди всех игроков режима (из API), не путать с comparison. */
+      topAll: "You're in the top {y}% of all {mode} players.",
       bodyDown: "This year's peak: #{peak}. Room to climb back.",
     },
     medals: {
       title: "{medals} in 2026.",
       body: "Rarest: {medal}, held by {r}% of players.",
-      comparisonPrefix: "More medals than {x}% of players.",
+      comparisonPrefix: "More medals than {x}% of Reverse Arrow players.",
     },
     archetype: { title: "You're a {archetype}.", body: "{why}" },
     summary: {

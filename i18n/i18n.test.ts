@@ -91,19 +91,19 @@ describe("форматирование", () => {
 describe("строка сравнения", () => {
   const cmp = (percentile: number, sampleSize = 500) => ({ percentile, sampleSize });
   const line = (p: number, locale: "ru" | "en" = "ru", sample?: number) =>
-    comparisonLine(cmp(p, sample), getDictionary(locale), locale, "osu");
+    comparisonLine(cmp(p, sample), getDictionary(locale), locale);
 
   it("ниже 50% и при маленькой выборке не показываем", () => {
     expect(line(49)).toBeNull();
     expect(line(80, "ru", 199)).toBeNull();
-    expect(comparisonLine(null, ru, "ru", "osu")).toBeNull();
+    expect(comparisonLine(null, ru, "ru")).toBeNull();
   });
 
-  it("ступени 50–74, 75–94, 95+", () => {
-    expect(line(50)).toBe("Больше, чем у 50% игроков.");
-    expect(line(74)).toBe("Больше, чем у 74% игроков.");
-    expect(line(87)).toBe("Ты в топ-13%.");
-    expect(line(97, "en")).toBe("You're in the top 3% of all osu!standard players.");
-    expect(line(99.9)).toBe("Ты в топ-1% всех игроков osu!standard.");
+  it("ступени 50–74 и 75+, всегда среди игроков сайта", () => {
+    expect(line(50)).toBe("Больше, чем у 50% игроков Reverse Arrow.");
+    expect(line(74)).toBe("Больше, чем у 74% игроков Reverse Arrow.");
+    expect(line(87)).toBe("Ты в топ-13% игроков Reverse Arrow.");
+    expect(line(97, "en")).toBe("You're in the top 3% of Reverse Arrow players.");
+    expect(line(99.9)).toBe("Ты в топ-1% игроков Reverse Arrow.");
   });
 });

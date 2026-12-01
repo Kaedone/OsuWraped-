@@ -66,9 +66,8 @@ export const ru: Dictionary = {
     allModes: "во всех режимах osu!",
   },
   comparison: {
-    moreThan: "Больше, чем у {x}% игроков.",
-    top: "Ты в топ-{y}%.",
-    topAll: "Ты в топ-{y}% всех игроков {mode}.",
+    moreThan: "Больше, чем у {x}% игроков Reverse Arrow.",
+    top: "Ты в топ-{y}% игроков Reverse Arrow.",
   },
   units: {
     maps: ["карту", "карты", "карт"],
@@ -116,12 +115,13 @@ export const ru: Dictionary = {
       title: "Твой ранг: #{rank}.",
       body: "За 90 дней ты поднялся на {spots}.",
       peak: "Новый личный рекорд: #{peak}.",
+      topAll: "Ты в топ-{y}% всех игроков {mode}.",
       bodyDown: "Пик в этом году: #{peak}. Есть куда вернуться.",
     },
     medals: {
       title: "{medals} в 2026.",
       body: "Самая редкая: {medal}, она есть у {r}% игроков.",
-      comparisonPrefix: "Больше медалей, чем у {x}% игроков.",
+      comparisonPrefix: "Больше медалей, чем у {x}% игроков Reverse Arrow.",
     },
     archetype: { title: "Ты {archetype}.", body: "{why}" },
     summary: {
