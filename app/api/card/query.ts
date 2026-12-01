@@ -1,10 +1,11 @@
 import { isCardFormat, type CardFormat } from "@/components/card/theme";
 import { isLocale, type Locale } from "@/i18n";
 import { allMocks } from "@/mocks/wrapped";
-import { RULESETS, type Ruleset } from "@/types";
+import { parseRuleset, WRAPPED_YEAR } from "@/lib/wrapped/config";
+import type { Ruleset } from "@/types";
 
-/** Год итогов по умолчанию. */
-export const CARD_DEFAULT_YEAR = 2026;
+/** Год итогов по умолчанию: тот же, что у сборки итогов. */
+export const CARD_DEFAULT_YEAR = WRAPPED_YEAR;
 
 export type MockName = keyof typeof allMocks;
 
@@ -26,7 +27,7 @@ export function parseCardQuery(params: URLSearchParams): CardQuery {
   return {
     format: isCardFormat(format) ? format : "story",
     locale: isLocale(locale) ? locale : null,
-    ruleset: (RULESETS as readonly string[]).includes(ruleset ?? "") ? (ruleset as Ruleset) : "osu",
+    ruleset: parseRuleset(ruleset),
     year: Number.isInteger(year) && year >= 2007 && year <= 2100 ? year : CARD_DEFAULT_YEAR,
     mock: mock && Object.hasOwn(allMocks, mock) ? (mock as MockName) : null,
   };
