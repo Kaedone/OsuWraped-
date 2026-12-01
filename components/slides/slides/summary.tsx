@@ -34,7 +34,7 @@ export function SummarySlide({ data, dict, locale, ui, onRestart, cardUrl }: Sli
           {stats.map((st) => (
             <div key={st.id} className={st.wide ? css.wide : undefined}>
               <span>{st.label}</span>
-              <b className={st.small ? css.sm : undefined}>
+              <b className={st.small ? css.sm : undefined} title={st.small ? st.value : undefined}>
                 {st.id === "archetype" ? capitalize(st.value) : st.value}
               </b>
             </div>
