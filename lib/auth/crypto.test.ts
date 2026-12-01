@@ -14,7 +14,10 @@ describe("шифрование токенов", () => {
   it("падает на подмене и чужом ключе", () => {
     const sealed = encrypt("t", keys.enc);
     const parts = sealed.split(".");
-    parts[3] = Buffer.from("x").toString("base64url");
+    // Портим каждый байт шифротекста (XOR 0xff), чтобы подмена гарантированно отличалась.
+    parts[3] = Buffer.from(parts[3], "base64url")
+      .map((b) => b ^ 0xff)
+      .toString("base64url");
     expect(() => decrypt(parts.join("."), keys.enc)).toThrow();
     expect(() => decrypt(sealed, deriveKeys("y".repeat(40)).enc)).toThrow();
   });
