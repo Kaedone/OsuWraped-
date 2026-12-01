@@ -30,7 +30,6 @@ export default function Home({ searchParams }: PageProps<"/">) {
         Сайт в разработке. Скоро здесь будут твои итоги года.
       </p>
       {/* Обычная ссылка, не <Link>: это переход на роут-обработчик с редиректом на osu.ppy.sh. */}
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a
         href="/api/auth/login"
         className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-pink-400"
