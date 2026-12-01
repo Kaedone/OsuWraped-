@@ -36,7 +36,9 @@ describe("подпись cookie", () => {
     const id = newSessionId();
     const signed = signValue(id, keys.sign);
     expect(verifySigned(signed, keys.sign)).toBe(id);
-    expect(verifySigned(signed.slice(0, -1) + "A", keys.sign)).toBeNull();
+    // Последний символ меняем на заведомо другой (раньше "A" совпадал с исходным в 1/64 случаев).
+    const last = signed.at(-1) === "A" ? "B" : "A";
+    expect(verifySigned(signed.slice(0, -1) + last, keys.sign)).toBeNull();
     expect(verifySigned(`${newSessionId()}.${signed.split(".")[1]}`, keys.sign)).toBeNull();
     expect(verifySigned(undefined, keys.sign)).toBeNull();
     expect(verifySigned("nodot", keys.sign)).toBeNull();
