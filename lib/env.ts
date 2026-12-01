@@ -48,3 +48,30 @@ export function requireEnv<K extends keyof ServerEnv>(
   }
   return out;
 }
+
+/**
+ * Данные оператора для Политики и Условий (/privacy, /terms). Не обязательны для работы сайта,
+ * поэтому не в ServerEnv: пустое значение показывается на странице как «[не указано]».
+ * ФИО и почту держим в окружении, а не в коде: репозиторий публичный.
+ */
+export const LEGAL_KEYS = {
+  operatorName: "LEGAL_OPERATOR_NAME",
+  contactEmail: "LEGAL_CONTACT_EMAIL",
+  dbLocation: "LEGAL_DB_LOCATION",
+} as const;
+
+export type LegalEnv = Record<keyof typeof LEGAL_KEYS, string | null>;
+
+export function legalEnv(source: Source = process.env): LegalEnv {
+  const read = (name: string) => source[name]?.trim() || null;
+  return {
+    operatorName: read(LEGAL_KEYS.operatorName),
+    contactEmail: read(LEGAL_KEYS.contactEmail),
+    dbLocation: read(LEGAL_KEYS.dbLocation),
+  };
+}
+
+/** Какие переменные для юридических страниц не заданы (для /api/health). */
+export function missingLegalEnv(source: Source = process.env): string[] {
+  return Object.values(LEGAL_KEYS).filter((name) => !source[name]?.trim());
+}

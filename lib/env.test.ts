@@ -19,3 +19,16 @@ describe("env", () => {
     expect(() => requireEnv(["databaseUrl"], {})).toThrow(/DATABASE_URL/);
   });
 });
+
+describe("legalEnv", () => {
+  it("читает данные оператора, пустые значения превращает в null", async () => {
+    const { legalEnv, missingLegalEnv } = await import("./env");
+    const source = { LEGAL_OPERATOR_NAME: " Иван ", LEGAL_CONTACT_EMAIL: "" };
+    expect(legalEnv(source)).toEqual({
+      operatorName: "Иван",
+      contactEmail: null,
+      dbLocation: null,
+    });
+    expect(missingLegalEnv(source)).toEqual(["LEGAL_CONTACT_EMAIL", "LEGAL_DB_LOCATION"]);
+  });
+});
