@@ -1,0 +1,19 @@
+[
+  {
+    "created_at": "2026-11-27T13:55:08Z",
+    "createdAt": "2026-11-27T13:55:08Z",
+    "id": 1082401027,
+    "type": "rank",
+    "scoreRank": "D",
+    "rank": 660,
+    "mode": "osu",
+    "beatmap": {
+      "title": "HarryP feat. Hatsune Miku - EARTH DAY [pewdekz' Hard]",
+      "url": "/beatmaps/5430099?ruleset=osu"
+    },
+    "user": {
+      "username": "fixture_newbie",
+      "url": "/users/9100004"
+    }
+  }
+]

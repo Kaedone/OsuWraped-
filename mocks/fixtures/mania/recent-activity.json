@@ -1,0 +1,1702 @@
+[
+  {
+    "created_at": "2026-12-01T03:50:25Z",
+    "createdAt": "2026-12-01T03:50:25Z",
+    "id": 1083577487,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 120,
+    "mode": "mania",
+    "beatmap": {
+      "title": "you are an angel - overture [[4K] hard]",
+      "url": "/beatmaps/5687942?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:48:32Z",
+    "createdAt": "2026-12-01T03:48:32Z",
+    "id": 1083577178,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 889,
+    "mode": "mania",
+    "beatmap": {
+      "title": "ANGUISH, Lieless, Taya iz Hentaya, ily - Navsegda (Sped Up Ver.) [[4K] Easy]",
+      "url": "/beatmaps/4844384?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:47:14Z",
+    "createdAt": "2026-12-01T03:47:14Z",
+    "id": 1083576965,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 237,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Rairyu - ra'am [[4K] Or1g1n's Beginner]",
+      "url": "/beatmaps/1062757?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:45:42Z",
+    "createdAt": "2026-12-01T03:45:42Z",
+    "id": 1083576706,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 806,
+    "mode": "mania",
+    "beatmap": {
+      "title": "xi - ANiMA [4K Lv.4]",
+      "url": "/beatmaps/720553?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:40:42Z",
+    "createdAt": "2026-12-01T03:40:42Z",
+    "id": 1083575916,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 33,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Cityyy - Unknown [[4K] Intermediate]",
+      "url": "/beatmaps/5679967?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:39:31Z",
+    "createdAt": "2026-12-01T03:39:31Z",
+    "id": 1083575719,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 39,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Cityyy - Unknown [[4K] Easy]",
+      "url": "/beatmaps/5679964?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:37:14Z",
+    "createdAt": "2026-12-01T03:37:14Z",
+    "id": 1083575363,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 820,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Blend A - Bon Appetit S (TV Size) [[4K] Easy]",
+      "url": "/beatmaps/1562489?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:36:09Z",
+    "createdAt": "2026-12-01T03:36:09Z",
+    "id": 1083575187,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 80,
+    "mode": "mania",
+    "beatmap": {
+      "title": "ClariS - Umitsuki (TV Size) [[4K] Easy]",
+      "url": "/beatmaps/5216355?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:34:52Z",
+    "createdAt": "2026-12-01T03:34:52Z",
+    "id": 1083574984,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 198,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Altermis & takehirotei & Violet Delta - Christmas Slop [[4K] Easy Slop]",
+      "url": "/beatmaps/5429902?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:33:46Z",
+    "createdAt": "2026-12-01T03:33:46Z",
+    "id": 1083574808,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 32,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sakuragawa Megu - Hayo, New World. (TV Size) [[4K] Easy]",
+      "url": "/beatmaps/5803190?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:32:47Z",
+    "createdAt": "2026-12-01T03:32:47Z",
+    "id": 1083574634,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 42,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Dan Salvato - My Feelings [Mahiru's 4K Intermediate]",
+      "url": "/beatmaps/5719420?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:24:25Z",
+    "createdAt": "2026-12-01T03:24:25Z",
+    "id": 1083573262,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 224,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sub-69 - kill the dog [[4K] beginner]",
+      "url": "/beatmaps/4469767?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:23:13Z",
+    "createdAt": "2026-12-01T03:23:13Z",
+    "id": 1083573072,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 409,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Mrs. GREEN APPLE - Ao to Natsu (katagiri Bootleg) (Sped Up & Cut Ver.) [[4K] Beginner]",
+      "url": "/beatmaps/5105802?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:20:50Z",
+    "createdAt": "2026-12-01T03:20:50Z",
+    "id": 1083572731,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 18,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Shinobu Tanaka, Ryo Nagamatsu - Fishing (Results) [Nibbler]",
+      "url": "/beatmaps/5837920?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:20:06Z",
+    "createdAt": "2026-12-01T03:20:06Z",
+    "id": 1083572613,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 29,
+    "mode": "mania",
+    "beatmap": {
+      "title": "OtoLogic - Candy Crush [Stompy's Easy]",
+      "url": "/beatmaps/5818643?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:19:29Z",
+    "createdAt": "2026-12-01T03:19:29Z",
+    "id": 1083572497,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 54,
+    "mode": "mania",
+    "beatmap": {
+      "title": "David Arnold & Michael Price - Opening Titles [[4K] Easy]",
+      "url": "/beatmaps/5716295?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:18:48Z",
+    "createdAt": "2026-12-01T03:18:48Z",
+    "id": 1083572388,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 291,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Will Stetson - Harumachi Clover (Swing Arrangement) [Dictate Edit] [Normal]",
+      "url": "/beatmaps/1762731?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:18:00Z",
+    "createdAt": "2026-12-01T03:18:00Z",
+    "id": 1083572265,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 376,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Tamura Yukari - Fantastic future (TV Size) [4K NM]",
+      "url": "/beatmaps/266940?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:16:03Z",
+    "createdAt": "2026-12-01T03:16:03Z",
+    "id": 1083571944,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 19,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Neko Hacker feat. mochari - DIMENSION TRAVERSE! (Short Ver.) [[4K] Normal]",
+      "url": "/beatmaps/5786469?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:14:53Z",
+    "createdAt": "2026-12-01T03:14:53Z",
+    "id": 1083571751,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 265,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Altermis & takehirotei & Violet Delta - Christmas Slop [[4K] LeCrazy's Intermediate Slop]",
+      "url": "/beatmaps/5421059?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:13:54Z",
+    "createdAt": "2026-12-01T03:13:54Z",
+    "id": 1083571570,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 186,
+    "mode": "mania",
+    "beatmap": {
+      "title": "dj TAKA - quaver [Normal]",
+      "url": "/beatmaps/1827252?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:11:09Z",
+    "createdAt": "2026-12-01T03:11:09Z",
+    "id": 1083571155,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 67,
+    "mode": "mania",
+    "beatmap": {
+      "title": "you are an angel - overture [[4K] normal]",
+      "url": "/beatmaps/5792349?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:10:24Z",
+    "createdAt": "2026-12-01T03:10:24Z",
+    "id": 1083571004,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 356,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Thaehan - Insert Coin [[4K] Easy]",
+      "url": "/beatmaps/2124608?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:09:33Z",
+    "createdAt": "2026-12-01T03:09:33Z",
+    "id": 1083570864,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 43,
+    "mode": "mania",
+    "beatmap": {
+      "title": "David Arnold & Michael Price - Opening Titles [[4K] Normal]",
+      "url": "/beatmaps/5716297?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:08:36Z",
+    "createdAt": "2026-12-01T03:08:36Z",
+    "id": 1083570718,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 58,
+    "mode": "mania",
+    "beatmap": {
+      "title": "David Arnold & Michael Price - Opening Titles [[4K] Normal]",
+      "url": "/beatmaps/5716297?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T03:00:20Z",
+    "createdAt": "2026-12-01T03:00:20Z",
+    "id": 1083569478,
+    "type": "rank",
+    "scoreRank": "XH",
+    "rank": 25,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sakuragawa Megu - Hayo, New World. (TV Size) [[4K] Hard]",
+      "url": "/beatmaps/5790801?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T02:01:18Z",
+    "createdAt": "2026-12-01T02:01:18Z",
+    "id": 1083560010,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 915,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Rairyu - ra'am [[4K] Or1g1n's Hyper]",
+      "url": "/beatmaps/1056849?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T01:41:01Z",
+    "createdAt": "2026-12-01T01:41:01Z",
+    "id": 1083556571,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 789,
+    "mode": "mania",
+    "beatmap": {
+      "title": "t+pazolite - CENSORED!! [[4K] Avalon's ADVANCED!!]",
+      "url": "/beatmaps/1017254?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T01:30:21Z",
+    "createdAt": "2026-12-01T01:30:21Z",
+    "id": 1083554820,
+    "type": "rank",
+    "scoreRank": "A",
+    "rank": 43,
+    "mode": "mania",
+    "beatmap": {
+      "title": "ikaruga_nex - Mirage [6K Ema's Insane]",
+      "url": "/beatmaps/5877575?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-12-01T01:25:07Z",
+    "createdAt": "2026-12-01T01:25:07Z",
+    "id": 1083553950,
+    "type": "rank",
+    "scoreRank": "A",
+    "rank": 971,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Various Artists - _IceRain's 6K Advanced Collection [[6K] DJ OKAWARI - Flower Dance [12]]",
+      "url": "/beatmaps/3996479?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-30T20:03:28Z",
+    "createdAt": "2026-11-30T20:03:28Z",
+    "id": 1083488467,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 331,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Dempagumi.inc - Back! to the Future (Cut Ver.) [[4K] Jack! to the  Future 1.3x (156bpm)]",
+      "url": "/beatmaps/2731180?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-30T19:51:20Z",
+    "createdAt": "2026-11-30T19:51:20Z",
+    "id": 1083485368,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 177,
+    "mode": "mania",
+    "beatmap": {
+      "title": "goreshit - Jumpstream Of Fighters Vol. 2B [[4K] Dark Avatara Beam (Le Dos-on Remix) - Leo137's Challenge 28]",
+      "url": "/beatmaps/1159131?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T19:12:17Z",
+    "createdAt": "2026-11-29T19:12:17Z",
+    "id": 1083182860,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 18,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Kopophobia & Ajataa - Starfall [[4K] Planetary Annihilation 0.9x]",
+      "url": "/beatmaps/2156736?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T18:48:54Z",
+    "createdAt": "2026-11-29T18:48:54Z",
+    "id": 1083176498,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 80,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Terminal 11 - Staple On Smile [[4K] Extreme 1.05x]",
+      "url": "/beatmaps/2714120?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T18:34:46Z",
+    "createdAt": "2026-11-29T18:34:46Z",
+    "id": 1083172644,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 21,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Shoko Nakagawa - Sorairo Days (Assertive Remix) [[4K] Hard 1.1x (209bpm) OD8]",
+      "url": "/beatmaps/1562379?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:42:50Z",
+    "createdAt": "2026-11-29T02:42:50Z",
+    "id": 1082946693,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 88,
+    "mode": "mania",
+    "beatmap": {
+      "title": "MisomyL - Amnehilesie [[4K] Hyper]",
+      "url": "/beatmaps/2977856?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:39:34Z",
+    "createdAt": "2026-11-29T02:39:34Z",
+    "id": 1082946090,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 21,
+    "mode": "mania",
+    "beatmap": {
+      "title": "N2UtheHartlocker - SITBACK (Cut Ver.) [[4K] INSANE]",
+      "url": "/beatmaps/5767183?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:36:39Z",
+    "createdAt": "2026-11-29T02:36:39Z",
+    "id": 1082945546,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 636,
+    "mode": "mania",
+    "beatmap": {
+      "title": "saradisk - 166 - Suzuya Homerarete Nobiru Type Nandesu. [[4K] Hard]",
+      "url": "/beatmaps/1516349?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:35:13Z",
+    "createdAt": "2026-11-29T02:35:13Z",
+    "id": 1082945288,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 11,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sakuragawa Megu - Hayo, New World. (TV Size) [[4K] Insane]",
+      "url": "/beatmaps/5790800?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:33:47Z",
+    "createdAt": "2026-11-29T02:33:47Z",
+    "id": 1082944997,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 19,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sakuragawa Megu - Hayo, New World. (TV Size) [[4K] Insane]",
+      "url": "/beatmaps/5790800?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:23:28Z",
+    "createdAt": "2026-11-29T02:23:28Z",
+    "id": 1082943140,
+    "type": "rank",
+    "scoreRank": "B",
+    "rank": 777,
+    "mode": "osu",
+    "beatmap": {
+      "title": "Suda Keina - veil (TV Size) [Hard]",
+      "url": "/beatmaps/4625088?ruleset=osu"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:21:57Z",
+    "createdAt": "2026-11-29T02:21:57Z",
+    "id": 1082942839,
+    "type": "rank",
+    "scoreRank": "A",
+    "rank": 90,
+    "mode": "osu",
+    "beatmap": {
+      "title": "Ray - ebb and flow (TV Size) [Insane]",
+      "url": "/beatmaps/382471?ruleset=osu"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T02:20:09Z",
+    "createdAt": "2026-11-29T02:20:09Z",
+    "id": 1082942496,
+    "type": "rank",
+    "scoreRank": "B",
+    "rank": 103,
+    "mode": "osu",
+    "beatmap": {
+      "title": "Ray - ebb and flow (TV Size) [Insane]",
+      "url": "/beatmaps/382471?ruleset=osu"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T01:18:21Z",
+    "createdAt": "2026-11-29T01:18:21Z",
+    "id": 1082930744,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 537,
+    "mode": "mania",
+    "beatmap": {
+      "title": "WangleLine - Goodbye to Your Vicious Cycles [[4K] Liberation]",
+      "url": "/beatmaps/5527631?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T01:00:43Z",
+    "createdAt": "2026-11-29T01:00:43Z",
+    "id": 1082927330,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 811,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Raphiiel - MooN [[4K] Final Moonfall — ( Monolith :: oblivioN )]",
+      "url": "/beatmaps/5634005?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T00:48:30Z",
+    "createdAt": "2026-11-29T00:48:30Z",
+    "id": 1082924997,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 901,
+    "mode": "mania",
+    "beatmap": {
+      "title": "DJ Raisei - Catharticus ~ Herald angels sing [[4K] Omnes redeunt, illa manet]",
+      "url": "/beatmaps/5843040?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T00:10:14Z",
+    "createdAt": "2026-11-29T00:10:14Z",
+    "id": 1082916986,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 952,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Shu feat. Amau Syrup - Tono!? Goranshin!? [[4K] Goranshin!?]",
+      "url": "/beatmaps/5542236?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-29T00:07:39Z",
+    "createdAt": "2026-11-29T00:07:39Z",
+    "id": 1082916434,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 859,
+    "mode": "mania",
+    "beatmap": {
+      "title": "N_dog - Cyclic Universe Theory [[4K] Antithesis]",
+      "url": "/beatmaps/5325970?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T22:07:30Z",
+    "createdAt": "2026-11-28T22:07:30Z",
+    "id": 1082889387,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 670,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Raphiiel - AscensiO [[4K] IllusiO :: Lament of the Unredeemed]",
+      "url": "/beatmaps/5840795?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T20:40:05Z",
+    "createdAt": "2026-11-28T20:40:05Z",
+    "id": 1082866843,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 227,
+    "mode": "mania",
+    "beatmap": {
+      "title": "San-Z - Burning Desires [[4K] Apol's Extra]",
+      "url": "/beatmaps/4833018?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T20:27:07Z",
+    "createdAt": "2026-11-28T20:27:07Z",
+    "id": 1082863596,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 156,
+    "mode": "mania",
+    "beatmap": {
+      "title": "katagiri - STRONG 280 [[4K] DESTRUCTION PUNCH]",
+      "url": "/beatmaps/3600992?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T20:23:51Z",
+    "createdAt": "2026-11-28T20:23:51Z",
+    "id": 1082862723,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 265,
+    "mode": "mania",
+    "beatmap": {
+      "title": "The Ghost of 3.13 - Forgotten [[4K] Extra (325bpm)]",
+      "url": "/beatmaps/2478731?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T20:20:34Z",
+    "createdAt": "2026-11-28T20:20:34Z",
+    "id": 1082861830,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 698,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Tyrfing - Verflucht [[4K] Prophecy (252bpm)]",
+      "url": "/beatmaps/2494677?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T01:07:51Z",
+    "createdAt": "2026-11-28T01:07:51Z",
+    "id": 1082580494,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 166,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Various Artists - Jumpstream Complexes Vol. 2A [[4K] Sendan Life (katagiri Bootleg) [-Deepdive-]]",
+      "url": "/beatmaps/3258315?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T01:01:49Z",
+    "createdAt": "2026-11-28T01:01:49Z",
+    "id": 1082579367,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 158,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Seishun Buta Yarou Cast - Fukashigi no Karte (K@keru Bootleg Remix) [[4K] Sar4CORE! [1.1x Rate]]",
+      "url": "/beatmaps/3718965?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T00:57:05Z",
+    "createdAt": "2026-11-28T00:57:05Z",
+    "id": 1082578504,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 107,
+    "mode": "mania",
+    "beatmap": {
+      "title": "katagiri - #2wise4u [[4K] Wise x1.2]",
+      "url": "/beatmaps/5371291?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T00:53:27Z",
+    "createdAt": "2026-11-28T00:53:27Z",
+    "id": 1082577832,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 29,
+    "mode": "mania",
+    "beatmap": {
+      "title": "oaf1 - think abt it w/ ppgcasper [[4K] _o_ [1.1x Rate]]",
+      "url": "/beatmaps/2879634?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-28T00:20:53Z",
+    "createdAt": "2026-11-28T00:20:53Z",
+    "id": 1082571561,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 273,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Carlito - Who's That Boy [[4K] hear me blingo on my guitarra 20% faster]",
+      "url": "/beatmaps/2480044?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T23:55:19Z",
+    "createdAt": "2026-11-27T23:55:19Z",
+    "id": 1082566367,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 120,
+    "mode": "mania",
+    "beatmap": {
+      "title": "TK from Ling tosite sigure - unravel [[4K] escapist 1.15x (155bpm)]",
+      "url": "/beatmaps/3090618?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T23:29:17Z",
+    "createdAt": "2026-11-27T23:29:17Z",
+    "id": 1082561077,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 36,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Camellia - INSANE INFLAME (Cut Ver.) [[4K] DZ's Nferno 1.15x]",
+      "url": "/beatmaps/3860126?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T23:25:56Z",
+    "createdAt": "2026-11-27T23:25:56Z",
+    "id": 1082560390,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 230,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Various Artists - Jumpstream Of Fighters Vol. 2A [[4K] itaojirou - Tze-Chiang [Leo137 27]]",
+      "url": "/beatmaps/1159283?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T19:48:30Z",
+    "createdAt": "2026-11-27T19:48:30Z",
+    "id": 1082505609,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 825,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Camellia feat. Ninomae Ina'nis - Drenched in Air [[4K] Flower.]",
+      "url": "/beatmaps/5663233?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T18:11:10Z",
+    "createdAt": "2026-11-27T18:11:10Z",
+    "id": 1082479204,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 17,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Celldweller - One Good Reason [[4K] Rockport]",
+      "url": "/beatmaps/4793970?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T17:51:09Z",
+    "createdAt": "2026-11-27T17:51:09Z",
+    "id": 1082473349,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 39,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Kobaryo - Zero-Risk Syndrome [[4K] Expert]",
+      "url": "/beatmaps/5225428?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T17:37:41Z",
+    "createdAt": "2026-11-27T17:37:41Z",
+    "id": 1082469410,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 80,
+    "mode": "mania",
+    "beatmap": {
+      "title": "oaf1 - think abt it w/ ppgcasper [[4K] _o_ [1.1x Rate]]",
+      "url": "/beatmaps/2879634?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T01:44:50Z",
+    "createdAt": "2026-11-27T01:44:50Z",
+    "id": 1082267250,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 217,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Terminal 11 - Staple On Smile [[4K] Extreme 1.2x]",
+      "url": "/beatmaps/2767506?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T01:40:48Z",
+    "createdAt": "2026-11-27T01:40:48Z",
+    "id": 1082266581,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 31,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Shoko Nakagawa - Sorairo Days (Assertive Remix) [[4K] Hard 1.2x (228bpm) OD8]",
+      "url": "/beatmaps/5542950?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-27T00:37:49Z",
+    "createdAt": "2026-11-27T00:37:49Z",
+    "id": 1082256413,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 338,
+    "mode": "mania",
+    "beatmap": {
+      "title": "The Quick Brown Fox - The Big Black [[4K] SHD]",
+      "url": "/beatmaps/5362855?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T20:07:00Z",
+    "createdAt": "2026-11-26T20:07:00Z",
+    "id": 1082199483,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 10,
+    "mode": "mania",
+    "beatmap": {
+      "title": "orangentle / Yu_Asahina - HAELEQUINZ -the clown of 24stairs- [[6K] BASIC]",
+      "url": "/beatmaps/5595722?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T20:02:25Z",
+    "createdAt": "2026-11-26T20:02:25Z",
+    "id": 1082198253,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 44,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Laur - Exitium [[4K] EASY]",
+      "url": "/beatmaps/2527197?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T19:59:35Z",
+    "createdAt": "2026-11-26T19:59:35Z",
+    "id": 1082197503,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 15,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Icon For Hire - Make A Move (Sped Up & Cut Ver.) [maikayuii's Easy]",
+      "url": "/beatmaps/5958799?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T19:17:28Z",
+    "createdAt": "2026-11-26T19:17:28Z",
+    "id": 1082186208,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 356,
+    "mode": "mania",
+    "beatmap": {
+      "title": "xi - FREEDOM DiVE [Fullerene's 4K DIMENSIONS]",
+      "url": "/beatmaps/473228?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T19:01:28Z",
+    "createdAt": "2026-11-26T19:01:28Z",
+    "id": 1082182130,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 164,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Seishun Buta Yarou Cast - Fukashigi no Karte (K@keru Bootleg Remix) [[4K] Sar4CORE!]",
+      "url": "/beatmaps/3718972?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T18:52:42Z",
+    "createdAt": "2026-11-26T18:52:42Z",
+    "id": 1082179639,
+    "type": "rank",
+    "scoreRank": "X",
+    "rank": 72,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Tyrfing - Verflucht [[4K] Prophecy (225bpm)]",
+      "url": "/beatmaps/2494678?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T18:44:52Z",
+    "createdAt": "2026-11-26T18:44:52Z",
+    "id": 1082177554,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 126,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Evoke - Edison [[4K] Challenge 1.1]",
+      "url": "/beatmaps/2414491?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T18:40:33Z",
+    "createdAt": "2026-11-26T18:40:33Z",
+    "id": 1082176361,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 44,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Laur - Exitium [[4K] EXPERT]",
+      "url": "/beatmaps/2525714?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-26T18:37:03Z",
+    "createdAt": "2026-11-26T18:37:03Z",
+    "id": 1082175415,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 96,
+    "mode": "mania",
+    "beatmap": {
+      "title": "YOASOBI - Yoru ni Kakeru [[4K] a lonely night... x1.1]",
+      "url": "/beatmaps/2573485?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T23:34:26Z",
+    "createdAt": "2026-11-25T23:34:26Z",
+    "id": 1081949283,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 274,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Various Artists - A Journey through 4K [[4K] Act VI. Challenge]",
+      "url": "/beatmaps/1044355?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T20:50:24Z",
+    "createdAt": "2026-11-25T20:50:24Z",
+    "id": 1081914300,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 309,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Sub-69 - kill the dog [[4K] mourning]",
+      "url": "/beatmaps/4469722?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T20:14:22Z",
+    "createdAt": "2026-11-25T20:14:22Z",
+    "id": 1081905061,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 220,
+    "mode": "mania",
+    "beatmap": {
+      "title": "hugepulse - Quark no Umi o Oyoide [[4K] Abyss]",
+      "url": "/beatmaps/3156288?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T20:11:09Z",
+    "createdAt": "2026-11-25T20:11:09Z",
+    "id": 1081904247,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 204,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Musical Masterpiece - M-A [[4K] IcyWorld's Expert Lv.15 1.4x]",
+      "url": "/beatmaps/3111688?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T20:07:11Z",
+    "createdAt": "2026-11-25T20:07:11Z",
+    "id": 1081903219,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 185,
+    "mode": "mania",
+    "beatmap": {
+      "title": "you - Hold Angel [[4K] kilotek's Prayer]",
+      "url": "/beatmaps/5341993?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T01:18:58Z",
+    "createdAt": "2026-11-25T01:18:58Z",
+    "id": 1081670196,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 234,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Tetsuya Shibata, Shawn McPherson, David Baker - DEVILS NEVER CRY [[4K] SSS]",
+      "url": "/beatmaps/5723396?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T01:11:46Z",
+    "createdAt": "2026-11-25T01:11:46Z",
+    "id": 1081669011,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 408,
+    "mode": "mania",
+    "beatmap": {
+      "title": "xi - FREEDOM DiVE [Fullerene's 4K DIMENSIONS]",
+      "url": "/beatmaps/473228?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-25T00:37:53Z",
+    "createdAt": "2026-11-25T00:37:53Z",
+    "id": 1081663502,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 285,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Seishun Buta Yarou Cast - Fukashigi no Karte (K@keru Bootleg Remix) [[4K] Sar4CORE! [1.1x Rate]]",
+      "url": "/beatmaps/3718965?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T19:28:58Z",
+    "createdAt": "2026-11-24T19:28:58Z",
+    "id": 1081597368,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 353,
+    "mode": "mania",
+    "beatmap": {
+      "title": "KORDHELL - MURDER IN MY MIND [[4K] HOMICIDE [1.25]]",
+      "url": "/beatmaps/3841897?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T19:25:54Z",
+    "createdAt": "2026-11-24T19:25:54Z",
+    "id": 1081596615,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 392,
+    "mode": "mania",
+    "beatmap": {
+      "title": "HAARPER - DROP IT LIKE IT'S HOT! (Prod. Luga) [[4K] x0.9]",
+      "url": "/beatmaps/3798610?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T18:22:29Z",
+    "createdAt": "2026-11-24T18:22:29Z",
+    "id": 1081580070,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 34,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Taishi feat. Noriko Mitose - The Blue Sanctuary [[4K] The Cradle of the Sky (Cut Ver.) x0.95]",
+      "url": "/beatmaps/3341782?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T18:14:12Z",
+    "createdAt": "2026-11-24T18:14:12Z",
+    "id": 1081577937,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 801,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Silentroom - Nhelv [[4K] Silent]",
+      "url": "/beatmaps/1482758?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T18:10:00Z",
+    "createdAt": "2026-11-24T18:10:00Z",
+    "id": 1081576824,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 532,
+    "mode": "mania",
+    "beatmap": {
+      "title": "StudioEIM - Crescent Moon Island [[4K] Kuro 1.05x (181bpm)]",
+      "url": "/beatmaps/3090568?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T17:56:13Z",
+    "createdAt": "2026-11-24T17:56:13Z",
+    "id": 1081573154,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 64,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Dillon Cooper - Knuckle Up (Cut Ver.) [[4K] you know what i'm sayin'? [1,1x Rate]]",
+      "url": "/beatmaps/2755268?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-24T17:26:26Z",
+    "createdAt": "2026-11-24T17:26:26Z",
+    "id": 1081565482,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 62,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Pate ja Ryka - Takas Pelikentil [[4K] 1v1 me in 1.6 m8]",
+      "url": "/beatmaps/1051746?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T22:55:03Z",
+    "createdAt": "2026-11-23T22:55:03Z",
+    "id": 1081353704,
+    "type": "rank",
+    "scoreRank": "A",
+    "rank": 387,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Hiroshi Yamaguchi - Fly Me To The Moon (Infinite Climax Mix) (Cut Ver.) [[4K] 1.3]",
+      "url": "/beatmaps/2524291?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T22:33:28Z",
+    "createdAt": "2026-11-23T22:33:28Z",
+    "id": 1081349607,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 268,
+    "mode": "mania",
+    "beatmap": {
+      "title": "pencil - little (girl) goodbye.rah [[4K] parting [1.4x Rate]]",
+      "url": "/beatmaps/2204534?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T22:27:57Z",
+    "createdAt": "2026-11-23T22:27:57Z",
+    "id": 1081348553,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 157,
+    "mode": "mania",
+    "beatmap": {
+      "title": "kei_iwata feat. Lycoris Radiata - Frontier Explorer [[4K] Black Another [1.3x]]",
+      "url": "/beatmaps/4288498?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T22:18:25Z",
+    "createdAt": "2026-11-23T22:18:25Z",
+    "id": 1081346689,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 115,
+    "mode": "mania",
+    "beatmap": {
+      "title": "oaf1 - think abt it w/ ppgcasper [[4K] _o_ [1.4x Rate]]",
+      "url": "/beatmaps/4213142?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T22:02:12Z",
+    "createdAt": "2026-11-23T22:02:12Z",
+    "id": 1081343436,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 123,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Terminal 11 - Adcar [[4K] Challenge x1.3]",
+      "url": "/beatmaps/3926312?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T21:56:52Z",
+    "createdAt": "2026-11-23T21:56:52Z",
+    "id": 1081342349,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 182,
+    "mode": "mania",
+    "beatmap": {
+      "title": "RoughSketch - 777 (Camellia's \"7,777cc\" Remix) [[4K] 7777777]",
+      "url": "/beatmaps/3887902?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T21:50:45Z",
+    "createdAt": "2026-11-23T21:50:45Z",
+    "id": 1081341022,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 386,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Frums - goTe EX [[4K] Metacognition]",
+      "url": "/beatmaps/4004787?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  },
+  {
+    "created_at": "2026-11-23T21:37:32Z",
+    "createdAt": "2026-11-23T21:37:32Z",
+    "id": 1081338093,
+    "type": "rank",
+    "scoreRank": "S",
+    "rank": 372,
+    "mode": "mania",
+    "beatmap": {
+      "title": "Kagura - Mare Nectaris (Camellia's \"Ingenii\" Remix) [4K Celestial Reckoning]",
+      "url": "/beatmaps/4793983?ruleset=mania"
+    },
+    "user": {
+      "username": "fixture_mania",
+      "url": "/users/9100005"
+    }
+  }
+]
