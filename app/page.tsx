@@ -46,9 +46,9 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
       {/* Слайдер в правом верхнем углу, в коробке 9:16, чтобы не растягивался; над заголовком, не под текстом. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 aspect-[9/16] h-full"
+        className="pointer-events-none absolute top-0 right-0 aspect-[9/16] h-svh"
       >
-        <SliderMotif d="M108 12 C88 20 98 36 80 41 C64 45 68 30 52 34" head={[52, 34]} />
+        <SliderMotif d="M108 5 C92 11 100 27 84 31 C70 34 74 21 60 25" head={[60, 25]} />
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 pt-5 sm:px-8">
@@ -56,7 +56,7 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
         <LanguageSwitch current={locale} label={dict.home.languageLabel} />
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 sm:px-8">
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 max-sm:pt-24 sm:px-8">
         {error ? (
           <AuthNotice error={error} dict={dict} />
         ) : (
