@@ -137,7 +137,7 @@ export const mockTopPlayer: WrappedData = {
     reliability: "exact",
   },
   archetype: {
-    id: "speed-demon",
+    id: "speedDemon",
     traits: [
       { key: "dtShare", value: 0.42 },
       { key: "avgBpm", value: 248 },
@@ -242,7 +242,7 @@ export const mockAveragePlayer: WrappedData = {
   },
   medals: null,
   archetype: {
-    id: "weekend-warrior",
+    id: "marathoner",
     traits: [{ key: "peakMonthShare", value: 0.18 }],
     reliability: "estimate",
   },

@@ -131,3 +131,15 @@ export interface MedalCatalog {
   captured_at: string;
   medals: MedalCatalogEntry[];
 }
+
+/** GET /users/{id}/recent_activity: до 100 последних событий, без ограничения по времени. */
+export interface ApiEvent {
+  id: number;
+  created_at: string;
+  type: string; // "rank", "achievement", "rankLost", "beatmapsetUpload", ...
+  mode?: string;
+  rank?: number;
+  scoreRank?: string;
+  achievement?: { id: number; name: string; slug: string; grouping: string; mode: string | null };
+  beatmap?: { title: string; url: string };
+}
