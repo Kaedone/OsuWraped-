@@ -2,7 +2,7 @@
   "avatar_url": "https://osu.ppy.sh/images/layout/avatar-guest@2x.png",
   "country_code": "PL",
   "default_group": "default",
-  "id": 40022931,
+  "id": 9100004,
   "is_active": true,
   "is_bot": false,
   "is_deleted": false,
@@ -13,7 +13,7 @@
   "profile_colour": null,
   "profile_hue": null,
   "username": "fixture_newbie",
-  "cover_url": "https://assets.ppy.sh/user-cover-presets/7/4a0ccb7b7fdd5c4238b11f0e7c686760fe2c99c6472b19400e82d1a8ff503e31.jpeg",
+  "cover_url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
   "discord": null,
   "has_supported": false,
   "interests": null,
@@ -44,9 +44,9 @@
     "name": "Poland"
   },
   "cover": {
+    "url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
     "custom_url": null,
-    "url": "https://assets.ppy.sh/user-cover-presets/7/4a0ccb7b7fdd5c4238b11f0e7c686760fe2c99c6472b19400e82d1a8ff503e31.jpeg",
-    "id": "7"
+    "id": null
   },
   "kudosu": {
     "available": 0,
@@ -68,7 +68,7 @@
     "playcount": 0,
     "top_10p_placements": 0,
     "top_50p_placements": 0,
-    "user_id": 40022931,
+    "user_id": 9100004,
     "weekly_streak_best": 0,
     "weekly_streak_current": 0
   },

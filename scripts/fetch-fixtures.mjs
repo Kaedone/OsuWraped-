@@ -5,18 +5,24 @@
  *
  * Токен приложения (client credentials) не умеет GET /me, поэтому me.json собираем так:
  * GET /users/{id}/osu + statistics_rulesets из GET /users?ids[]= (это поле есть только там и в /me).
- * Ники заменяются на «fixture_<label>», чтобы в репозитории не лежали чужие имена.
+ * Профили обезличены (см. anonymize): ник → «fixture_<label>», id игрока → 91000xx, аватар,
+ * обложка, команда и личные поля → заглушки. Репозиторий публичный.
  * Не чаще 1 запроса в секунду.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const PLAYERS = [
-  { label: "top100", id: 12952320, note: "топ-100 standard" },
-  { label: "rank10k", id: 24872087, note: "~10k standard" },
-  { label: "rank200k", id: 27027351, note: "~200k standard" },
-  { label: "newbie", id: 40022931, note: "зарегистрирован в 2026" },
-  { label: "mania", id: 14022834, note: "играет в основном mania, немного standard" },
+  { label: "top100", id: 12952320, fakeId: 9100001, note: "топ-100 standard" },
+  { label: "rank10k", id: 24872087, fakeId: 9100002, note: "~10k standard" },
+  { label: "rank200k", id: 27027351, fakeId: 9100003, note: "~200k standard" },
+  { label: "newbie", id: 40022931, fakeId: 9100004, note: "зарегистрирован в 2026" },
+  {
+    label: "mania",
+    id: 14022834,
+    fakeId: 9100005,
+    note: "играет в основном mania, немного standard",
+  },
 ];
 const MODE = "osu";
 const API = "https://osu.ppy.sh/api/v2";
@@ -68,24 +74,39 @@ const PERSONAL = [
   "previous_usernames",
 ];
 
-/** Заменяет ник игрока на метку во всех строках ответа и обнуляет личные поля профиля. */
-function anonymize(value, names, alias) {
+const AVATAR_STUB = "https://osu.ppy.sh/images/layout/avatar-guest@2x.png";
+const COVER_STUB = "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg";
+
+/**
+ * Обезличивает ответ: ник (и старые ники) → метка во всех строках, id игрока → фиктивный
+ * (в полях id/user_id и в ссылках вида /users/{id}), аватар и обложка профиля → заглушки,
+ * команда → заглушка. Скоры, карты, мапсеты и мапперы остаются как есть.
+ */
+function anonymize(value, ctx, key) {
   if (typeof value === "string") {
-    return names.reduce((s, n) => s.split(n).join(alias), value);
+    if (key === "avatar_url") return AVATAR_STUB;
+    let out = ctx.names.reduce((s, n) => s.split(n).join(ctx.alias), value);
+    out = out.replace(new RegExp(`(?<!\\d)${ctx.id}(?!\\d)`, "g"), String(ctx.fakeId));
+    return out;
   }
-  if (Array.isArray(value)) return value.map((v) => anonymize(v, names, alias));
+  if (typeof value === "number") {
+    return (key === "id" || key === "user_id") && value === ctx.id ? ctx.fakeId : value;
+  }
+  if (Array.isArray(value)) return value.map((v) => anonymize(v, ctx, key));
   if (value && typeof value === "object") {
+    if (key === "team") return { id: 1, name: "Fixture Team", short_name: "FIX", flag_url: null };
+    if (key === "cover") return { url: COVER_STUB, custom_url: null, id: null };
     const out = {};
-    for (const [k, v] of Object.entries(value)) out[k] = anonymize(v, names, alias);
+    // Личные поля чистим только у объектов-игроков: у мапсетов тоже есть title.
+    const isUser = "username" in value;
+    for (const [k, v] of Object.entries(value)) {
+      const personal = isUser && PERSONAL.includes(k);
+      out[k] = personal ? (Array.isArray(v) ? [] : null) : anonymize(v, ctx, k);
+    }
+    if ("cover_url" in out) out.cover_url = COVER_STUB;
     return out;
   }
   return value;
-}
-
-function stripPersonal(user) {
-  const out = { ...user };
-  for (const k of PERSONAL) if (k in out) out[k] = Array.isArray(out[k]) ? [] : null;
-  return out;
 }
 
 const token = await appToken();
@@ -96,10 +117,7 @@ for (const p of PLAYERS) {
   const fromBatch = batch.users.find((u) => u.id === p.id);
   const user = await get(token, `/users/${p.id}/${MODE}?key=id`);
   const files = {
-    "me.json": stripPersonal({
-      ...user,
-      statistics_rulesets: fromBatch?.statistics_rulesets ?? {},
-    }),
+    "me.json": { ...user, statistics_rulesets: fromBatch?.statistics_rulesets ?? {} },
     "scores-best-0.json": await get(
       token,
       `/users/${p.id}/scores/best?mode=${MODE}&limit=100&offset=0`,
@@ -116,11 +134,9 @@ for (const p of PLAYERS) {
   await mkdir(dir, { recursive: true });
   const alias = `fixture_${p.label}`;
   const names = [user.username, ...(user.previous_usernames ?? [])].filter((n) => n.length >= 3);
+  const ctx = { names, alias, id: p.id, fakeId: p.fakeId };
   for (const [name, data] of Object.entries(files)) {
-    await writeFile(
-      path.join(dir, name),
-      JSON.stringify(anonymize(data, names, alias), null, 2) + "\n",
-    );
+    await writeFile(path.join(dir, name), JSON.stringify(anonymize(data, ctx), null, 2) + "\n");
   }
   await writeFile(
     path.join(dir, "meta.json"),

@@ -1,8 +1,8 @@
 {
-  "avatar_url": "https://a.ppy.sh/27027351?1786974542.jpeg",
+  "avatar_url": "https://osu.ppy.sh/images/layout/avatar-guest@2x.png",
   "country_code": "CN",
   "default_group": "default",
-  "id": 27027351,
+  "id": 9100003,
   "is_active": true,
   "is_bot": false,
   "is_deleted": false,
@@ -13,7 +13,7 @@
   "profile_colour": null,
   "profile_hue": null,
   "username": "fixture_rank200k",
-  "cover_url": "https://assets.ppy.sh/user-cover-presets/52/4a97174a886dcad3a9c2f43935edcd803b4beb037fea6d594852b11c1b2e7571.png",
+  "cover_url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
   "discord": null,
   "has_supported": false,
   "interests": null,
@@ -47,9 +47,9 @@
     "name": "China"
   },
   "cover": {
+    "url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
     "custom_url": null,
-    "url": "https://assets.ppy.sh/user-cover-presets/52/4a97174a886dcad3a9c2f43935edcd803b4beb037fea6d594852b11c1b2e7571.png",
-    "id": "52"
+    "id": null
   },
   "kudosu": {
     "available": 0,
@@ -71,7 +71,7 @@
     "playcount": 0,
     "top_10p_placements": 0,
     "top_50p_placements": 0,
-    "user_id": 27027351,
+    "user_id": 9100003,
     "weekly_streak_best": 0,
     "weekly_streak_current": 0
   },
@@ -89,10 +89,10 @@
       "plays": 60,
       "pool_id": 38,
       "rank": 1967,
-      "rank_percent": 0.010166478015701962,
+      "rank_percent": 0.0101662152942879,
       "rating": 1383,
       "total_points": 0,
-      "user_id": 27027351,
+      "user_id": 9100003,
       "pool": {
         "active": true,
         "id": 38,
@@ -405,10 +405,10 @@
   },
   "support_level": 0,
   "team": {
-    "flag_url": "https://assets.ppy.sh/teams/flag/51971/2288980daa1c290f55c2e5492cc5f3c84a4d1479de7f53c3d13c834c1645ef91.jpeg",
-    "id": 51971,
-    "name": "CN-OSU",
-    "short_name": "CNO"
+    "id": 1,
+    "name": "Fixture Team",
+    "short_name": "FIX",
+    "flag_url": null
   },
   "user_achievements": [
     {
