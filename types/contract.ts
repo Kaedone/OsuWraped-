@@ -3,7 +3,7 @@
  * тесты контракта — на моках. Пустой массив = всё в порядке.
  */
 
-import { SLIDE_IDS, type SlideId, type WrappedData } from "./wrapped";
+import { PLAYLIST_MAX, SLIDE_IDS, type SlideId, type WrappedData } from "./wrapped";
 
 /** Какой блок данных нужен слайду (intro/summary берут только user). */
 const SLIDE_BLOCK: Partial<Record<SlideId, keyof WrappedData>> = {
@@ -41,5 +41,10 @@ export function contractProblems(d: WrappedData): string[] {
   if (d.rank && d.rank.history90.length !== 90) p.push("rank.history90: нужно ровно 90 значений");
   if (d.topPlays && d.topPlays.best.mods.includes("CL")) p.push("моды не должны содержать CL");
   if (d.medals && d.medals.rarest.length > 3) p.push("medals.rarest: не больше 3");
+  if (d.playlist) {
+    if (d.playlist.length > PLAYLIST_MAX) p.push(`playlist: не больше ${PLAYLIST_MAX}`);
+    const ids = d.playlist.map((t) => t.beatmapsetId);
+    if (new Set(ids).size !== ids.length) p.push("playlist: повтор beatmapsetId");
+  }
   return p;
 }
