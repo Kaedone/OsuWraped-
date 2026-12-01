@@ -1,0 +1,111 @@
+import type { Db } from "./client";
+
+/**
+ * Миграции схемы. Только добавляем новые в конец, старые не меняем:
+ * на проде применённые миграции записаны в schema_migrations.
+ */
+export const MIGRATIONS: { id: string; statements: string[] }[] = [
+  {
+    id: "001_init",
+    statements: [
+      // Готовые итоги. Живут 24 часа; при смене calc_version пересчитываются.
+      `CREATE TABLE wrapped_cache (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        year integer NOT NULL,
+        data jsonb NOT NULL,
+        calc_version text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (user_id, ruleset, year)
+      )`,
+      `CREATE INDEX wrapped_cache_created_at_idx ON wrapped_cache (created_at)`,
+
+      // Сессии входа. Токены хранятся только зашифрованными (шифрует lib/auth).
+      `CREATE TABLE sessions (
+        id text PRIMARY KEY,
+        user_id bigint NOT NULL,
+        access_token_enc text NOT NULL,
+        refresh_token_enc text NOT NULL,
+        access_expires_at timestamptz NOT NULL,
+        expires_at timestamptz NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        last_seen_at timestamptz NOT NULL DEFAULT now()
+      )`,
+      `CREATE INDEX sessions_user_id_idx ON sessions (user_id)`,
+      `CREATE INDEX sessions_expires_at_idx ON sessions (expires_at)`,
+
+      // Кто открывал сайт: по ним cron снимает ежедневную статистику.
+      `CREATE TABLE tracked_users (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        first_seen_at timestamptz NOT NULL DEFAULT now(),
+        last_seen_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (user_id, ruleset)
+      )`,
+
+      // Ежедневные снимки статистики, одна строка в сутки. Хранятся бессрочно.
+      `CREATE TABLE stat_snapshots (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        snapshot_date date NOT NULL,
+        pp double precision NOT NULL,
+        global_rank integer,
+        country_rank integer,
+        play_count integer NOT NULL,
+        accuracy double precision NOT NULL,
+        play_time integer NOT NULL,
+        PRIMARY KEY (user_id, ruleset, snapshot_date)
+      )`,
+
+      // Метрики посетителей за год для процентилей «больше, чем у X%» (T13).
+      `CREATE TABLE visitor_metrics (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        year integer NOT NULL,
+        plays integer NOT NULL,
+        hours double precision NOT NULL,
+        new_top200 integer NOT NULL,
+        medals integer NOT NULL,
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (user_id, ruleset, year)
+      )`,
+      `CREATE INDEX visitor_metrics_cohort_idx ON visitor_metrics (ruleset, year)`,
+
+      // Итоги, которые игрок сам опубликовал в ленту (opt-in).
+      `CREATE TABLE published (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        year integer NOT NULL,
+        published_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (user_id, ruleset, year)
+      )`,
+      `CREATE INDEX published_feed_idx ON published (year, published_at)`,
+    ],
+  },
+];
+
+/** Применяет недостающие миграции по порядку. Возвращает id применённых. */
+export async function runMigrations(db: Db): Promise<string[]> {
+  let done: Set<string>;
+  try {
+    const rows = await db.query<{ id: string }>(`SELECT id FROM schema_migrations`);
+    done = new Set(rows.map((r) => r.id));
+  } catch {
+    // Первая миграция на пустой базе: таблицы учёта ещё нет.
+    await db.query(
+      `CREATE TABLE schema_migrations (
+        id text PRIMARY KEY,
+        applied_at timestamptz NOT NULL DEFAULT now()
+      )`,
+    );
+    done = new Set();
+  }
+  const applied: string[] = [];
+  for (const m of MIGRATIONS) {
+    if (done.has(m.id)) continue;
+    for (const statement of m.statements) await db.query(statement);
+    await db.query(`INSERT INTO schema_migrations (id) VALUES ($1)`, [m.id]);
+    applied.push(m.id);
+  }
+  return applied;
+}
