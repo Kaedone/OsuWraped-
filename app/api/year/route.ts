@@ -5,7 +5,7 @@ import { getCurrentWrapped, wrappedErrorKind } from "@/lib/wrapped/server";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 /**
- * GET /api/wrapped?ruleset=osu: итог вошедшего игрока (WrappedData).
+ * GET /api/year?ruleset=osu: итог вошедшего игрока (WrappedData).
  * 401 без входа или с истёкшей сессией, 503 если osu! не ответил.
  */
 export async function GET(request: NextRequest) {
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     if (kind === "expired") {
       return NextResponse.json({ error: "expired" }, { status: 401, headers: NO_STORE });
     }
-    console.error("[api/wrapped]", err);
+    console.error("[api/year]", err);
     return NextResponse.json({ error: "unavailable" }, { status: 503, headers: NO_STORE });
   }
 }

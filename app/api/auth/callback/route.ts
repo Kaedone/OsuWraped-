@@ -13,7 +13,7 @@ import { OsuApiError } from "@/lib/osu/errors";
 
 /**
  * Возврат с osu.ppy.sh: проверяем state, меняем code на токены, узнаём id игрока (GET /me),
- * создаём сессию (токены зашифрованы в БД, в cookie подписанный id) и ведём к итогам (/wrapped).
+ * создаём сессию (токены зашифрованы в БД, в cookie подписанный id) и ведём к итогам (/year).
  * Коды ошибок для главной: app/_lib/auth-notice.ts.
  */
 export async function GET(request: NextRequest) {
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
 
   const done = (status: string) => {
     // Успешный вход сразу ведёт к итогам, ошибки на главную с кодом.
-    const target = status === "ok" ? "/wrapped" : `/?auth=${status}`;
+    const target = status === "ok" ? "/year" : `/?auth=${status}`;
     const res = NextResponse.redirect(new URL(target, appUrl));
     res.cookies.delete({ name: STATE_COOKIE, path: "/api/auth" });
     return res;
