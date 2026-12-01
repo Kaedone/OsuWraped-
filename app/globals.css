@@ -63,3 +63,111 @@ body {
     background-image: var(--ra-grain);
   }
 }
+
+/* ---- Мотивы главной (app/_components/Motif.tsx) ---- */
+
+.ra-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ra-slider-edge,
+.ra-slider-body {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 300;
+}
+.ra-slider-edge {
+  stroke: var(--ink, var(--ra-cream));
+  stroke-width: 13;
+  opacity: 0.9;
+}
+.ra-slider-body {
+  stroke: var(--acc, var(--ra-rose));
+  stroke-width: 10.4;
+}
+.ra-slider-head circle {
+  fill: var(--acc, var(--ra-rose));
+  stroke: var(--ink, var(--ra-cream));
+  stroke-width: 1.3;
+}
+.ra-slider-head path {
+  fill: none;
+  stroke: var(--ar, var(--ra-wine));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ra-slider-head {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ra-slider-edge,
+  .ra-slider-body {
+    animation: ra-draw 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  .ra-slider-head {
+    animation: ra-pop 0.4s 1s both;
+  }
+}
+
+@keyframes ra-draw {
+  from {
+    stroke-dashoffset: 300;
+  }
+}
+@keyframes ra-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Знак: круг с обратной стрелкой. */
+.ra-mark circle {
+  fill: var(--acc, var(--ra-rose));
+}
+.ra-mark path {
+  fill: none;
+  stroke: var(--ar, var(--ra-wine));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Загрузка: круг подхода сжимается к знаку, по кругу. */
+.ra-approach {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid var(--ra-rose);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ra-approach {
+    animation: ra-approach 1.2s cubic-bezier(0.4, 0, 1, 1) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ra-approach {
+    opacity: 0.6;
+    transform: scale(1.25);
+  }
+}
+@keyframes ra-approach {
+  from {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

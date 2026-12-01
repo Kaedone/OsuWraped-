@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ApproachMark } from "./Motif";
 
 const PHRASE_MS = 2500;
 
 /**
  * Экран загрузки, пока сервер собирает итоги (~6–8 с на 6–8 запросов к osu! API).
  * Фразы сменяются по кругу; после slowAfterMs появляется подсказка, что osu! загружен.
- * При prefers-reduced-motion кольцо не крутится.
+ * При prefers-reduced-motion круг подхода стоит на месте.
  */
 export function LoadingScreen({
   title,
@@ -38,17 +39,16 @@ export function LoadingScreen({
     <div
       role="status"
       aria-busy="true"
-      className="flex flex-col items-center gap-6 px-4 text-center"
+      className="flex flex-col items-center gap-8 px-4 text-center"
     >
-      <div
-        aria-hidden="true"
-        className="size-16 rounded-full border-4 border-zinc-800 border-t-pink-400 motion-safe:animate-spin"
-      />
-      <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-      <p aria-live="polite" className="min-h-6 text-zinc-400">
-        {phrases[index]}
-      </p>
-      {isSlow && <p className="max-w-sm text-sm text-zinc-500">{slow}</p>}
+      <ApproachMark />
+      <div className="flex flex-col items-center gap-3">
+        <h1 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h1>
+        <p aria-live="polite" className="text-rose min-h-7 text-lg font-semibold">
+          {phrases[index]}
+        </p>
+        {isSlow && <p className="text-cream/70 max-w-sm text-sm">{slow}</p>}
+      </div>
     </div>
   );
 }

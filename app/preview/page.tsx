@@ -16,7 +16,7 @@ export default function Preview() {
         const dict = getDictionary(locale);
         return (
           <section key={locale} lang={locale} className="flex flex-col items-center gap-10">
-            <h2 className="text-sm tracking-widest text-zinc-500 uppercase">{locale}</h2>
+            <h2 className="text-cream/60 text-sm tracking-widest uppercase">{locale}</h2>
             <LoadingScreen {...dict.loading} slowAfterMs={0} />
             {AUTH_ERRORS.map((error) => (
               <AuthNotice key={error} error={error} dict={dict} />
