@@ -14,7 +14,10 @@ describe("шифрование токенов", () => {
   it("падает на подмене и чужом ключе", () => {
     const sealed = encrypt("t", keys.enc);
     const parts = sealed.split(".");
-    parts[3] = Buffer.from("x").toString("base64url");
+    // Меняем шифртекст гарантированно: инвертируем первый байт (замена на "x" совпадала в 1/256 случаев).
+    const ct = Buffer.from(parts[3], "base64url");
+    ct[0] ^= 0xff;
+    parts[3] = ct.toString("base64url");
     expect(() => decrypt(parts.join("."), keys.enc)).toThrow();
     expect(() => decrypt(sealed, deriveKeys("y".repeat(40)).enc)).toThrow();
   });
