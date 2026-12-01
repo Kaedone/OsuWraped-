@@ -56,7 +56,7 @@ export function trackForSlide(slide: SlideId, data: WrappedData): Soundtrack | n
 }
 
 /** Длина плавного перехода между кругами цикла и между треками, секунды. */
-export const CROSSFADE_S = 1.2;
+export const CROSSFADE_S = 1.5;
 
 /**
  * Пора ли начинать переход на новый круг. Превью ~10 с; если длина неизвестна
