@@ -149,6 +149,36 @@ describe("stat_snapshots", () => {
   });
 });
 
+describe("порядок обхода снимков", () => {
+  it("сначала без снимков, потом по давности последнего снимка", async () => {
+    const snap = (userId: number, date: string) =>
+      insertSnapshot(db, {
+        userId,
+        ruleset: "osu",
+        date,
+        pp: 1,
+        globalRank: null,
+        countryRank: null,
+        playCount: 1,
+        accuracy: 1,
+        playTime: 1,
+      });
+    await touchTrackedUser(db, 1, "osu", NOW); // снимок 9-го
+    await touchTrackedUser(db, 2, "osu", new Date(NOW.getTime() - HOUR)); // снимок 1-го
+    await touchTrackedUser(db, 3, "osu", new Date(NOW.getTime() - 2 * HOUR)); // без снимков
+    await touchTrackedUser(db, 4, "osu", NOW); // без снимков, заходил позже 3
+    await touchTrackedUser(db, 5, "osu", NOW); // уже снят сегодня
+    await snap(1, "2026-12-09");
+    await snap(2, "2026-12-01");
+    await snap(5, "2026-12-10");
+    const due = await listUsersDueForSnapshot(db, "2026-12-10", 10);
+    expect(due.map((d) => d.userId)).toEqual([4, 3, 2, 1]);
+    expect((await listUsersDueForSnapshot(db, "2026-12-10", 2)).map((d) => d.userId)).toEqual([
+      4, 3,
+    ]);
+  });
+});
+
 describe("runSnapshotJob", () => {
   const fakeClock = () => {
     let t = 0;

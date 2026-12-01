@@ -1,0 +1,33 @@
+name: Snapshots cron
+
+# Бесплатный Vercel запускает свой cron только раз в сутки, а за один вызов (60 с)
+# успевает около 25 снимков. Этот workflow дёргает тот же роут каждый час.
+# Нужны секреты репозитория APP_URL и CRON_SECRET (шаги в README, раздел «Снимки статистики»).
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: snapshots-cron
+  cancel-in-progress: false
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call /api/cron/snapshots
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::notice::Секреты APP_URL и CRON_SECRET не заданы, пропускаю."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 90 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_URL%/}/api/cron/snapshots"
+          echo
