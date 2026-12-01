@@ -48,7 +48,13 @@ async function Wrapped({ searchParams }: { searchParams: Promise<WrappedSearchPa
   const result = await load(parseRuleset(ruleset));
   if (result.kind === "expired") redirect("/?auth=expired");
   if (result.kind === "unavailable") return <Unavailable locale={locale} />;
-  return <StoryPlayer data={result.data} locale={locale} />;
+  return (
+    <StoryPlayer
+      data={result.data}
+      locale={locale}
+      cardUrl={`/api/card?ruleset=${result.data.ruleset}`}
+    />
+  );
 }
 
 type LoadResult = { kind: "ok"; data: WrappedData } | { kind: "expired" } | { kind: "unavailable" };

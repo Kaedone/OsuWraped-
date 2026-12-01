@@ -1,17 +1,12 @@
-import { fill, type Dictionary } from "@/i18n";
+import { fill } from "@/i18n";
+import { archetypeEntry, archetypeName } from "../archetype-name";
 import type { SlideProps } from "./types";
 import { Headline, Lead, ReliabilityNote, SlideFrame } from "./ui";
-
-/** Название архетипа из словаря; неизвестный id показываем как есть, чтобы пропуск был виден. */
-export function archetypeName(id: string, dict: Dictionary): string {
-  const a = (dict.archetypes as Record<string, { name: string; why: string }>)[id];
-  return a?.name ?? id;
-}
 
 export function ArchetypeSlide({ data, dict, locale, ui }: SlideProps) {
   const a = data.archetype;
   if (!a) return null;
-  const known = (dict.archetypes as Record<string, { name: string; why: string }>)[a.id];
+  const known = archetypeEntry(a.id, dict);
   return (
     <SlideFrame
       kicker={ui.labels.archetype}

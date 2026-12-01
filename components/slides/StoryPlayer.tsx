@@ -29,11 +29,16 @@ import { playerStrings } from "./strings";
 export interface StoryPlayerProps {
   data: WrappedData;
   locale: Locale;
+  /**
+   * Адрес картинки для шеринга, например "/api/card". Плеер сам добавит format и locale.
+   * Без него на итоговом слайде нет кнопки «Поделиться».
+   */
+  cardUrl?: string;
   /** Звук выключен с самого начала (например, по сохранённой настройке). */
   initiallyMuted?: boolean;
 }
 
-export function StoryPlayer({ data, locale, initiallyMuted = false }: StoryPlayerProps) {
+export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: StoryPlayerProps) {
   const dict = getDictionary(locale);
   const ui = playerStrings(locale);
   const slides = data.slides;
@@ -204,6 +209,7 @@ export function StoryPlayer({ data, locale, initiallyMuted = false }: StoryPlaye
           locale={locale}
           dict={dict}
           ui={ui}
+          cardUrl={cardUrl}
           onRestart={() => dispatch({ type: "restart" })}
         />
       </div>
