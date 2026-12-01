@@ -79,7 +79,7 @@ export async function fetchMe(
   accessToken: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<OsuMe> {
-  const res = await fetchImpl(`${OSU_API_BASE}/me/osu`, {
+  const res = await fetchImpl(`${OSU_API_BASE}/me`, {
     headers: { Accept: "application/json", Authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) {
