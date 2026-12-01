@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allMocks, mockNewbie, mockTopPlayer } from "@/mocks/wrapped";
 import { isAllowedImageUrl } from "./images";
 import { renderCard } from "./render";
-import { cardStats } from "./ShareCard";
+import { summaryStats as cardStats } from "@/components/slides/summary-stats";
 import { CARD_SIZES, type CardFormat } from "./theme";
 
 /** Ширина и высота из заголовка PNG (IHDR). */
@@ -32,7 +32,7 @@ describe("карточка: PNG", () => {
 });
 
 describe("карточка: что показываем", () => {
-  it("у топ-игрока все блоки, лучший скор с названием карты", () => {
+  it("у топ-игрока все блоки, ранг как топ-N%, тип игрока во всю ширину", () => {
     const stats = cardStats(mockTopPlayer, "en");
     expect(stats.map((s) => s.id)).toEqual([
       "plays",
@@ -41,9 +41,12 @@ describe("карточка: что показываем", () => {
       "rank",
       "mods",
       "medals",
+      "mapOfYear",
+      "mapperOfYear",
       "archetype",
     ]);
-    expect(stats.find((s) => s.id === "topPlay")?.sub).toContain("Hyperdrive");
+    expect(stats.find((s) => s.id === "rank")?.value).toBe("top-0.06%");
+    expect(stats.find((s) => s.id === "archetype")?.wide).toBe(true);
   });
 
   it("у новичка только то, что есть, без нулей", () => {

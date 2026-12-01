@@ -9,13 +9,17 @@ import { fetchImageAsDataUrl, type ImageFetcher } from "./images";
 import { ShareCard } from "./ShareCard";
 import { CARD_SIZES, CARD_THEME, type CardFormat } from "./theme";
 
-// Inter, подмножество латиница + кириллица (~95 КБ на начертание). Лицензия OFL: fonts/OFL.txt.
+// Шрифты «Пульс 2»: подмножества латиница + кириллица. Лицензии OFL рядом, в fonts/.
 const fonts = Promise.all([
-  readFile(join(process.cwd(), "components/card/fonts/Inter-400.ttf")),
-  readFile(join(process.cwd(), "components/card/fonts/Inter-800.ttf")),
-]).then(([regular, bold]) => [
-  { name: CARD_THEME.font, data: regular, weight: 400 as const, style: "normal" as const },
-  { name: CARD_THEME.font, data: bold, weight: 800 as const, style: "normal" as const },
+  readFile(join(process.cwd(), "components/card/fonts/DelaGothicOne-400.ttf")),
+  readFile(join(process.cwd(), "components/card/fonts/Onest-400.ttf")),
+  readFile(join(process.cwd(), "components/card/fonts/Onest-600.ttf")),
+  readFile(join(process.cwd(), "components/card/fonts/Onest-800.ttf")),
+]).then(([dela, o400, o600, o800]) => [
+  { name: CARD_THEME.display, data: dela, weight: 400 as const, style: "normal" as const },
+  { name: CARD_THEME.text, data: o400, weight: 400 as const, style: "normal" as const },
+  { name: CARD_THEME.text, data: o600, weight: 600 as const, style: "normal" as const },
+  { name: CARD_THEME.text, data: o800, weight: 800 as const, style: "normal" as const },
 ]);
 
 export interface RenderCardOptions {
@@ -35,20 +39,9 @@ export async function renderCard({
   fetchImage = fetchImageAsDataUrl,
   headers,
 }: RenderCardOptions): Promise<ImageResponse> {
-  const coverUrl = data.topPlays?.best.map.coverUrl ?? data.user.coverUrl;
-  const [avatar, cover, fontList] = await Promise.all([
-    fetchImage(data.user.avatarUrl),
-    fetchImage(coverUrl),
-    fonts,
-  ]);
+  const [avatar, fontList] = await Promise.all([fetchImage(data.user.avatarUrl), fonts]);
   return new ImageResponse(
-    <ShareCard
-      data={data}
-      locale={locale}
-      format={format}
-      images={{ avatar, cover }}
-      site={site}
-    />,
+    <ShareCard data={data} locale={locale} format={format} avatar={avatar} site={site} />,
     { ...CARD_SIZES[format], fonts: fontList, headers },
   );
 }

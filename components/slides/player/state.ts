@@ -27,7 +27,8 @@ export interface PlayerState {
 }
 
 export type PlayerAction =
-  | { type: "start" }
+  /** autoplay: false — стартуем на паузе (prefers-reduced-motion). */
+  | { type: "start"; autoplay?: boolean }
   | { type: "next" }
   | { type: "prev" }
   | { type: "goto"; index: number }
@@ -62,7 +63,7 @@ function show(s: PlayerState, index: number): PlayerState {
 export function playerReducer(s: PlayerState, a: PlayerAction): PlayerState {
   switch (a.type) {
     case "start":
-      return s.started ? s : { ...s, started: true };
+      return s.started ? s : { ...s, started: true, paused: a.autoplay === false };
     case "next":
       // На последнем слайде дальше некуда: останавливаемся на нём.
       if (s.index >= s.count - 1) return s.ended ? s : { ...s, started: true, ended: true };

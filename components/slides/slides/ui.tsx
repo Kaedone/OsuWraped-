@@ -1,88 +1,136 @@
 /**
- * Общие куски слайдов. Стиль временный и нейтральный: финальный придёт из треда
- * дизайна, поэтому цвета и шрифты держим в нескольких классах здесь.
+ * Общие куски слайдов в стиле «Пульс 2». Классы в slides.module.css, цвета слайда
+ * приходят переменными --bg/--ink/--acc/--acc2 от плеера (palette.ts).
  */
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { comparisonLine, type Dictionary, type Locale } from "@/i18n";
-import type { Comparison, MapRef, Reliability } from "@/types";
-import { starsValue } from "../format";
-import styles from "../player/player.module.css";
+import type { Comparison, Reliability } from "@/types";
+import { percentParts } from "../format";
+import { Mark as MotifMark, SliderMotif } from "@/app/_components/Motif";
+import { cls } from "../cls";
+import { arrowPath, SLIDE_VIEWBOX, type SliderShape } from "../slider";
+import "./slides.css";
 
-export function SlideFrame({
-  kicker,
-  children,
-  footer,
-  background,
+const s = cls("ra-s-");
+export { s as css };
+
+/** Класс появления с задержкой: rise(2) → «rise d2». */
+export const rise = (step: 1 | 2 | 3 | 4 = 1) =>
+  step === 1 ? s.rise : `${s.rise} ${s[`d${step}` as "d2"]}`;
+
+export function Slide({ children }: { children: ReactNode }) {
+  return <article className={s.slide}>{children}</article>;
+}
+
+/**
+ * Толстый слайдер с обратной стрелкой (мотив из app/_components/Motif.tsx).
+ * Рисуется под текстом, в пустой зоне. Для другой сетки (шапка карточки) — свой viewBox.
+ */
+export function Slider({
+  shape,
+  viewBox = SLIDE_VIEWBOX,
+  r = 7.4,
 }: {
-  kicker?: ReactNode;
-  children: ReactNode;
-  footer?: ReactNode;
-  background?: string;
+  shape: SliderShape;
+  viewBox?: { w: number; h: number };
+  r?: number;
 }) {
+  if (viewBox === SLIDE_VIEWBOX && r === 7.4) return <SliderMotif d={shape.d} head={shape.head} />;
   return (
-    <div className="relative flex h-full flex-col px-6 pt-16 pb-14">
-      {background && <Backdrop url={background} />}
-      {kicker && (
-        <p
-          className={`${styles.enter} relative text-sm font-semibold tracking-wide text-pink-300 uppercase`}
-        >
-          {kicker}
-        </p>
-      )}
-      <div className={`${styles.enter} relative flex flex-1 flex-col justify-center gap-5`}>
-        {children}
-      </div>
-      {footer && <div className={`${styles.enter} relative text-sm text-zinc-300`}>{footer}</div>}
-    </div>
+    <svg
+      className="ra-slider"
+      viewBox={`0 0 ${viewBox.w} ${viewBox.h}`}
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <path className="ra-slider-edge" d={shape.d} />
+      <path className="ra-slider-body" d={shape.d} />
+      <g className="ra-slider-head">
+        <circle cx={shape.head[0]} cy={shape.head[1]} r={r} />
+        <path d={arrowPath(shape.head, r)} />
+      </g>
+    </svg>
   );
 }
 
-/** Картинка (обложка карты) на фон с затемнением. Через CSS, без next/image: хосты чужие. */
-export function Backdrop({ url }: { url: string }) {
-  return (
-    <div aria-hidden className="absolute inset-0 -z-0">
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-40"
-        style={{ backgroundImage: `url("${url}")` }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/80 to-zinc-950" />
-    </div>
-  );
+/** Знак Reverse Arrow (из app/_components/Motif.tsx) по размеру текста. */
+export function Mark() {
+  return <MotifMark className={s.mark} />;
 }
 
-export function BigNumber({ children, unit }: { children: ReactNode; unit?: ReactNode }) {
-  return (
-    <p className="text-6xl leading-none font-black tracking-tight tabular-nums sm:text-7xl">
-      {children}
-      {unit && <span className="ml-2 text-2xl font-bold text-zinc-300">{unit}</span>}
-    </p>
-  );
+/** Фраза с процентами, выделенными акцентом. */
+export function Emph({ text }: { text: string }) {
+  return <>{percentParts(text).map((p, i) => (p.strong ? <b key={i}>{p.text}</b> : p.text))}</>;
 }
 
-export function Lead({ children }: { children: ReactNode }) {
-  return <p className="text-xl leading-snug text-zinc-100">{children}</p>;
-}
-
-/** Заголовок слайда: фраза из словаря. */
-export function Headline({ children }: { children: ReactNode }) {
-  return <h2 className="text-4xl leading-tight font-black text-balance">{children}</h2>;
-}
-
-/** Сравнение среди игроков сайта по правилам i18n (ниже 50% и при малой выборке скрыто). */
+/** Сравнение среди игроков сайта (правила i18n: ниже 50% и при малой выборке скрыто). */
 export function ComparisonLine({
   comparison,
   dict,
   locale,
+  step = 4,
 }: {
   comparison: Comparison | null;
   dict: Dictionary;
   locale: Locale;
+  step?: 1 | 2 | 3 | 4;
 }) {
   const text = comparisonLine(comparison, dict, locale);
   if (!text) return null;
-  return <p className="text-base text-emerald-300">{text}</p>;
+  return (
+    <p className={`${s.cmp} ${rise(step)}`}>
+      <Emph text={text} />
+    </p>
+  );
 }
+
+/** Показывать ли сравнительную графику: те же правила, что у строки. */
+export function showComparison(
+  c: Comparison | null,
+  dict: Dictionary,
+  locale: Locale,
+): c is Comparison {
+  return comparisonLine(c, dict, locale) != null;
+}
+
+/** Сетка из 100 точек: закрашены те, у кого меньше, кольцо — ты. */
+export function Dots({ percentile }: { percentile: number }) {
+  const p = Math.min(99, Math.max(0, Math.round(percentile)));
+  return (
+    <div className={s.dots} aria-hidden>
+      {Array.from({ length: 100 }, (_, k) => (
+        <i
+          key={k}
+          className={k < p ? s.lo : k === p ? s.me : s.hi}
+          style={{ "--k": k } as CSSProperties}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Шкала 0–100% с меткой «ты здесь». */
+export function Scale({ percentile, label }: { percentile: number; label: string }) {
+  const p = Math.min(100, Math.max(0, percentile));
+  return (
+    <div className={`${s.scale} ${rise(3)}`} aria-hidden>
+      <span className={s.pin} style={{ left: `${Math.min(Math.max(p, 8), 92)}%` }}>
+        {label}
+      </span>
+      <div className={s.bar}>
+        <i style={{ width: `${p}%` }} />
+      </div>
+      <div className={s.ax}>
+        <span>0%</span>
+        <span>50%</span>
+        <span>100%</span>
+      </div>
+    </div>
+  );
+}
+
+const RELIABILITY_KEYS = ["estimate", "all_time", "last_90_days"] as const;
 
 /** Подпись о точности данных. Для точных данных ничего не рисует. */
 export function ReliabilityNote({
@@ -93,46 +141,42 @@ export function ReliabilityNote({
   dict: Dictionary;
 }) {
   if (reliability === "exact") return null;
-  return (
-    <span className="inline-block rounded-full border border-zinc-500/60 px-2 py-0.5 text-xs text-zinc-300">
-      {dict.reliability[reliability]}
-    </span>
-  );
+  if (reliability !== "allModes" && !RELIABILITY_KEYS.includes(reliability)) return null;
+  return <span className={s.tag}>{dict.reliability[reliability]}</span>;
 }
 
-export function MapTitle({ map, locale }: { map: MapRef; locale: Locale }) {
+/** Обложка карты; без картинки остаются полосы акцентов. */
+export function Cover({ url }: { url: string }) {
   return (
-    <div className="space-y-1">
-      <p className="text-3xl leading-tight font-bold">{map.title}</p>
-      <p className="text-lg text-zinc-300">{map.artist}</p>
-      <p className="text-sm text-zinc-400">
-        [{map.version}] · {starsValue(map.starRating, locale)} · {map.mapperName}
-      </p>
+    <div className={s.cover} aria-hidden>
+      <div style={{ backgroundImage: `url("${url}")` }} />
     </div>
   );
 }
 
-export function Pill({ children }: { children: ReactNode }) {
+/** Круг-аватар: картинка поверх инициалов. */
+export function Avatar({
+  url,
+  fallback,
+  className = "",
+}: {
+  url: string;
+  fallback: string;
+  className?: string;
+}) {
   return (
-    <span className="rounded-md bg-white/10 px-2 py-1 text-sm font-semibold tabular-nums">
-      {children}
-    </span>
+    <div className={`${s.av} ${className}`} aria-hidden>
+      <span>{fallback}</span>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "50%",
+          backgroundImage: `url("${url}")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
+    </div>
   );
-}
-
-export function Avatar({ url, size = 96 }: { url: string; size?: number }) {
-  return (
-    <div
-      aria-hidden
-      className="shrink-0 rounded-2xl bg-zinc-800 bg-cover bg-center"
-      style={{ width: size, height: size, backgroundImage: `url("${url}")` }}
-    />
-  );
-}
-
-/** Флаг из кода страны (региональные индикаторы Unicode). */
-export function flag(countryCode: string): string {
-  const cc = countryCode.toUpperCase();
-  if (!/^[A-Z]{2}$/.test(cc)) return "";
-  return String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }

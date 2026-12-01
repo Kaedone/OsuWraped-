@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/i18n";
 
 /** Собрать адрес карточки: к базовому URL добавляем формат и язык. */
@@ -14,20 +14,25 @@ export function cardHref(base: string, locale: Locale, format: "story" | "og" = 
 type State = { status: "loading" } | { status: "ready"; file: File } | { status: "error" };
 
 /**
- * «Поделиться»: картинка-сторис через Web Share API, если браузер умеет делиться файлами,
- * иначе скачивание PNG. Картинку грузим заранее, при показе слайда: Safari разрешает
+ * «Скачать» PNG и «Поделиться» картинкой-сторис через Web Share API (вторая кнопка есть,
+ * только если браузер умеет делиться файлами). Картинку грузим заранее, при показе слайда: Safari разрешает
  * share() только сразу после тапа, долгий запрос между тапом и share() он не простит.
  */
-export function ShareButton({
+export function ShareButtons({
   cardUrl,
   locale,
   dict,
   year,
+  classes,
+  extra,
 }: {
   cardUrl: string;
   locale: Locale;
   dict: Dictionary;
   year: number;
+  classes: { row: string; primary: string; secondary: string };
+  /** Ещё кнопки в тот же ряд (например «Смотреть сначала»). */
+  extra?: ReactNode;
 }) {
   const href = cardHref(cardUrl, locale);
   const [state, setState] = useState<State>({ status: "loading" });
@@ -72,31 +77,32 @@ export function ShareButton({
     }
   };
 
-  const onClick = async () => {
-    if (canShareFile && state.status === "ready") {
-      try {
-        await navigator.share({ files: [state.file], title: dict.meta.title });
-        return;
-      } catch (e) {
-        // Пользователь закрыл меню «Поделиться»: ничего не делаем.
-        if (e instanceof DOMException && e.name === "AbortError") return;
-      }
+  const share = async () => {
+    if (state.status !== "ready") return;
+    try {
+      await navigator.share({ files: [state.file], title: dict.meta.title });
+    } catch (e) {
+      // Пользователь закрыл меню «Поделиться»: ничего не делаем; иначе скачиваем.
+      if (!(e instanceof DOMException && e.name === "AbortError")) download();
     }
-    download();
   };
 
-  const btn =
-    "rounded-full px-5 py-2 font-semibold transition-colors disabled:cursor-wait disabled:opacity-60";
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className={classes.row}>
       <button
         type="button"
-        onClick={onClick}
+        onClick={download}
         disabled={state.status === "loading"}
-        className={`${btn} bg-pink-500 text-white hover:bg-pink-400`}
+        className={classes.primary}
       >
-        {canShareFile ? dict.slides.summary.share : dict.slides.summary.download}
+        {dict.slides.summary.download}
       </button>
+      {canShareFile && (
+        <button type="button" onClick={share} className={classes.secondary}>
+          {dict.slides.summary.share}
+        </button>
+      )}
+      {extra}
     </div>
   );
 }

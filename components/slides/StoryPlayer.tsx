@@ -14,6 +14,8 @@ import {
   useReducer,
   useRef,
   useState,
+  useSyncExternalStore,
+  type CSSProperties,
   type PointerEvent,
   type ReactNode,
 } from "react";
@@ -21,10 +23,21 @@ import { fill, getDictionary, type Locale } from "@/i18n";
 import type { WrappedData } from "@/types";
 import { LoopPlayer, type AudioStatus } from "./audio/loop-player";
 import { trackForSlide } from "./audio/tracks";
-import styles from "./player/player.module.css";
-import { HOLD_MS, initialPlayerState, isRunning, playerReducer, tapAction } from "./player/state";
+import { cls } from "./cls";
+import "./player/player.css";
+import {
+  HOLD_MS,
+  initialPlayerState,
+  isRunning,
+  playerReducer,
+  tapAction,
+  type PlayerAction,
+} from "./player/state";
+import { slideVars } from "./palette";
 import { SLIDES } from "./registry";
 import { playerStrings } from "./strings";
+
+const styles = cls("ra-p-");
 
 export interface StoryPlayerProps {
   data: WrappedData;
@@ -42,7 +55,11 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
   const dict = getDictionary(locale);
   const ui = playerStrings(locale);
   const slides = data.slides;
-  const [state, dispatch] = useReducer(playerReducer, slides.length, initialPlayerState);
+  const [state, rawDispatch] = useReducer(playerReducer, slides.length, initialPlayerState);
+  const reducedMotion = useReducedMotion();
+  // При prefers-reduced-motion автопрокрутка стоит на паузе (design/STYLE.md).
+  const dispatch = (a: PlayerAction) =>
+    rawDispatch(a.type === "start" ? { ...a, autoplay: !reducedMotion } : a);
   const [muted, setMuted] = useState(initiallyMuted);
   const [audioStatus, setAudioStatus] = useState<AudioStatus>("idle");
   const audio = useRef<LoopPlayer | null>(null);
@@ -74,7 +91,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
 
   // Вкладка скрыта: пауза.
   useEffect(() => {
-    const onVis = () => dispatch({ type: "visibility", hidden: document.hidden });
+    const onVis = () => rawDispatch({ type: "visibility", hidden: document.hidden });
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
@@ -147,7 +164,8 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
       role="region"
       aria-roledescription="stories"
       aria-label={fill(ui.region, { year: String(data.year) }, locale)}
-      className={`${styles.player} relative isolate flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-50 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-3xl sm:shadow-2xl`}
+      style={slideVars(slideId) as CSSProperties}
+      className={`${styles.player} relative isolate flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg)] font-sans text-[var(--ink)] transition-colors duration-300 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-[22px] sm:shadow-2xl`}
       onPointerDown={onPointerDown}
       onPointerUp={(e) => endPress(e, false)}
       onPointerCancel={(e) => endPress(e, true)}
@@ -155,15 +173,21 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
       onContextMenu={(e) => e.preventDefault()}
     >
       {/* Полоски прогресса */}
-      <div className="absolute inset-x-0 top-0 z-20 flex gap-1 px-3 pt-3" aria-hidden>
+      <div
+        className="absolute top-[3cqw] right-[26cqw] left-[4cqw] z-20 flex gap-[1.2cqw]"
+        aria-hidden
+      >
         {slides.map((id, i) => (
-          <div key={id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/25">
+          <div
+            key={id}
+            className="h-[0.8cqw] min-h-[3px] flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--ink)_25%,transparent)]"
+          >
             {i < state.index || (i === state.index && state.ended) ? (
-              <div className="h-full w-full bg-white" />
+              <div className="h-full w-full bg-[var(--ink)]" />
             ) : i === state.index ? (
               <div
                 key={state.epoch}
-                className={`${styles.fill} h-full w-full bg-white`}
+                className={`${styles.fill} h-full w-full bg-[var(--ink)]`}
                 style={{
                   animationDuration: `${SLIDES[id].durationMs}ms`,
                   animationPlayState: running ? "running" : "paused",
@@ -176,7 +200,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
       </div>
 
       {/* Кнопки: пауза и звук, всегда сверху */}
-      <div className="absolute top-6 right-3 z-30 flex gap-2" data-no-tap>
+      <div className="absolute top-[1.2cqw] right-[3cqw] z-30 flex gap-[1.6cqw]" data-no-tap>
         <IconButton
           label={state.paused || !state.started ? ui.resume : ui.pause}
           onClick={() => {
@@ -215,16 +239,13 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
       </div>
 
       {/* Подписи внизу: трек и подсказка */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-4 pb-4 text-xs text-zinc-400">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-[7cqw] pb-[3.4cqw] text-[3cqw] text-[color-mix(in_srgb,var(--ink)_70%,transparent)]">
         <span className="truncate">
           {track && audioStatus !== "error" ? `♪ ${track.artist} — ${track.title}` : ""}
         </span>
-        {!state.started && (
-          <span className="shrink-0 animate-pulse font-semibold text-zinc-100">
-            {dict.slides.intro.body}
-          </span>
+        {state.paused && (
+          <span className="shrink-0 font-semibold text-[var(--ink)]">{ui.paused}</span>
         )}
-        {state.paused && <span className="shrink-0 font-semibold text-zinc-100">{ui.paused}</span>}
       </div>
 
       {/* Для клавиатуры и экранного диктора */}
@@ -258,7 +279,7 @@ function IconButton({
       title={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className="grid size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-white"
+      className="grid size-[max(10cqw,36px)] place-items-center rounded-full bg-[color-mix(in_srgb,var(--ink)_14%,transparent)] text-[var(--ink)] transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_24%,transparent)] focus-visible:outline-2 focus-visible:outline-[var(--ink)]"
     >
       {children}
     </button>
@@ -299,5 +320,20 @@ function MutedIcon() {
     <svg {...svg}>
       <path d="M4 9v6h4l5 4V5L8 9zM16.3 9.7l1.4-1.4L20 10.6l2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z" />
     </svg>
+  );
+}
+
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+/** prefers-reduced-motion с подпиской на изменения; на сервере false. */
+function useReducedMotion(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(REDUCED);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(REDUCED).matches,
+    () => false,
   );
 }

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { accuracyValue, monthShort, percentValue, splitMods } from "./format";
+import {
+  accuracyValue,
+  capitalize,
+  fitSize,
+  monthShort,
+  percentParts,
+  percentValue,
+  splitMods,
+  splitTemplate,
+} from "./format";
 
 describe("форматирование слайдов", () => {
   it("проценты и точность", () => {
@@ -17,5 +26,35 @@ describe("форматирование слайдов", () => {
   it("моды", () => {
     expect(splitMods("HDDT")).toEqual(["HD", "DT"]);
     expect(splitMods("")).toEqual([]);
+  });
+});
+
+describe("шаблоны и выделение", () => {
+  it("делит шаблон по подстановке", () => {
+    expect(splitTemplate("Ты сыграл {maps}.", "maps")).toEqual(["Ты сыграл", "."]);
+    expect(splitTemplate("{medals} в 2026.", "medals")).toEqual(["", "в 2026."]);
+    expect(
+      splitTemplate("Ты в топ-{y}% всех игроков {mode}.", "y", (s) => s.replace("{mode}", "std")),
+    ).toEqual(["Ты в топ-", "% всех игроков std."]);
+    expect(capitalize("новых")).toBe("Новых");
+  });
+
+  it("выделяет проценты", () => {
+    expect(percentParts("Ты в топ-13% игроков Reverse Arrow.")).toEqual([
+      { text: "Ты в ", strong: false },
+      { text: "топ-13%", strong: true },
+      { text: " игроков Reverse Arrow.", strong: false },
+    ]);
+    expect(percentParts("More than 72% of players.").filter((p) => p.strong)).toEqual([
+      { text: "72%", strong: true },
+    ]);
+  });
+});
+
+describe("fitSize", () => {
+  it("keeps short text at max and shrinks long text", () => {
+    expect(fitSize("14", 34)).toBe("34cqw");
+    expect(fitSize("0,06%", 34)).toBe("22cqw");
+    expect(fitSize("AVeryLongMapperNameHere", 12)).toBe("7cqw");
   });
 });

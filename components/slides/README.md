@@ -1,7 +1,14 @@
 # components/slides
 
-Плеер сторис и 13 слайдов итога года. Задача T6. Стиль пока нейтральный: финальный придёт
-из треда дизайна, цвета и шрифты собраны в `slides/ui.tsx` и `player/player.module.css`.
+Плеер сторис и 13 слайдов итога года. Задача T6. Стиль «Пульс 2» (спека design/STYLE.md):
+
+- цвета и шрифты берём из CSS-переменных `--ra-*` в `app/globals.css`, раскладка цветов по
+  слайдам в `palette.ts` (каждый слайд ставит `--bg/--ink/--acc/--acc2`);
+- стили лежат в обычных CSS-файлах с префиксом (`slides/slides.css` → `ra-s-`,
+  `player/player.css` → `ra-p-`), имена классов даёт `cls()`. CSS-модули не используем:
+  правило turbopack для `*.css` в next.config.ts их ломает;
+- мотив слайдера: `SliderMotif` из `app/_components/Motif.tsx`, формы для графика ранга в `slider.ts`;
+- при prefers-reduced-motion анимаций нет и автопрокрутка стоит на паузе.
 
 ```tsx
 import { StoryPlayer } from "@/components/slides";
