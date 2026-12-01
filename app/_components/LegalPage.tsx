@@ -6,6 +6,7 @@ import { getRequestLocale } from "@/i18n/server";
 import { legalEnv } from "@/lib/env";
 import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
 import { Logo } from "@/app/_components/Motif";
+import { HtmlLang } from "@/app/_components/HtmlLang";
 import { SiteFooter } from "@/app/_components/SiteFooter";
 
 /** Страница /privacy или /terms: язык из cookie, поэтому внутри <Suspense>. */
@@ -38,6 +39,7 @@ async function LegalContent({ kind }: { kind: LegalKind }) {
 
   return (
     <div lang={locale} className="relative flex flex-1 flex-col">
+      <HtmlLang locale={locale} />
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 pt-5 sm:px-8">
         <Link href="/" aria-label={dict.legal.back}>
           <Logo name={dict.brand.name} />

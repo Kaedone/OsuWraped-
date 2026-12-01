@@ -5,6 +5,7 @@ import { StoryPlayer } from "@/components/slides";
 import { getDictionary, type Locale } from "@/i18n";
 import { getRequestLocale } from "@/i18n/server";
 import { AuthNotice } from "@/app/_components/AuthNotice";
+import { HtmlLang } from "@/app/_components/HtmlLang";
 import { LoadingScreen } from "@/app/_components/LoadingScreen";
 import { parseRuleset } from "@/lib/wrapped/config";
 import { getCurrentWrapped, wrappedErrorKind } from "@/lib/wrapped/server";
@@ -39,21 +40,32 @@ export default function YearPage({ searchParams }: PageProps<"/year">) {
 }
 
 async function Loading() {
-  const dict = getDictionary(await getRequestLocale());
-  return <LoadingScreen {...dict.loading} />;
+  const locale = await getRequestLocale();
+  return (
+    <>
+      <HtmlLang locale={locale} />
+      <LoadingScreen {...getDictionary(locale).loading} />
+    </>
+  );
 }
 
 async function Wrapped({ searchParams }: { searchParams: Promise<WrappedSearchParams> }) {
   const [locale, { ruleset }] = await Promise.all([getRequestLocale(), searchParams]);
   const result = await load(parseRuleset(ruleset));
   if (result.kind === "expired") redirect("/?auth=expired");
-  if (result.kind === "unavailable") return <Unavailable locale={locale} />;
   return (
-    <StoryPlayer
-      data={result.data}
-      locale={locale}
-      cardUrl={`/api/card?ruleset=${result.data.ruleset}`}
-    />
+    <>
+      <HtmlLang locale={locale} />
+      {result.kind === "unavailable" ? (
+        <Unavailable locale={locale} />
+      ) : (
+        <StoryPlayer
+          data={result.data}
+          locale={locale}
+          cardUrl={`/api/card?ruleset=${result.data.ruleset}`}
+        />
+      )}
+    </>
   );
 }
 
