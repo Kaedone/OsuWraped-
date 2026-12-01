@@ -1,8 +1,8 @@
 {
-  "avatar_url": "https://a.ppy.sh/24872087?1684595126.jpeg",
+  "avatar_url": "https://osu.ppy.sh/images/layout/avatar-guest@2x.png",
   "country_code": "FR",
   "default_group": "default",
-  "id": 24872087,
+  "id": 9100002,
   "is_active": true,
   "is_bot": false,
   "is_deleted": false,
@@ -13,7 +13,7 @@
   "profile_colour": null,
   "profile_hue": null,
   "username": "fixture_rank10k",
-  "cover_url": "https://assets.ppy.sh/user-cover-presets/21/4e70615c027f579b2a887ec492857fb342fc0fc7f5586db62a9a67f115638c94.jpeg",
+  "cover_url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
   "discord": null,
   "has_supported": true,
   "interests": null,
@@ -47,9 +47,9 @@
     "name": "France"
   },
   "cover": {
+    "url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
     "custom_url": null,
-    "url": "https://assets.ppy.sh/user-cover-presets/21/4e70615c027f579b2a887ec492857fb342fc0fc7f5586db62a9a67f115638c94.jpeg",
-    "id": "21"
+    "id": null
   },
   "kudosu": {
     "available": 0,
@@ -71,7 +71,7 @@
     "playcount": 22,
     "top_10p_placements": 3,
     "top_50p_placements": 22,
-    "user_id": 24872087,
+    "user_id": 9100002,
     "weekly_streak_best": 4,
     "weekly_streak_current": 0
   },
@@ -89,10 +89,10 @@
       "plays": 45,
       "pool_id": 38,
       "rank": 116,
-      "rank_percent": 0.0005995482713886262,
+      "rank_percent": 0.0005995327779041161,
       "rating": 1862,
       "total_points": 0,
-      "user_id": 24872087,
+      "user_id": 9100002,
       "pool": {
         "active": true,
         "id": 38,

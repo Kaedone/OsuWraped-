@@ -1,8 +1,8 @@
 {
-  "avatar_url": "https://a.ppy.sh/12952320?1793444297.png",
+  "avatar_url": "https://osu.ppy.sh/images/layout/avatar-guest@2x.png",
   "country_code": "DE",
   "default_group": "default",
-  "id": 12952320,
+  "id": 9100001,
   "is_active": true,
   "is_bot": false,
   "is_deleted": false,
@@ -13,7 +13,7 @@
   "profile_colour": null,
   "profile_hue": null,
   "username": "fixture_top100",
-  "cover_url": "https://assets.ppy.sh/user-profile-covers/12952320/c9d4d66635475a3e174e9a65513f05064309c5f476e88817fec716193c4203ad.jpeg",
+  "cover_url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
   "discord": null,
   "has_supported": true,
   "interests": null,
@@ -47,8 +47,8 @@
     "name": "Germany"
   },
   "cover": {
-    "custom_url": "https://assets.ppy.sh/user-profile-covers/12952320/c9d4d66635475a3e174e9a65513f05064309c5f476e88817fec716193c4203ad.jpeg",
-    "url": "https://assets.ppy.sh/user-profile-covers/12952320/c9d4d66635475a3e174e9a65513f05064309c5f476e88817fec716193c4203ad.jpeg",
+    "url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
+    "custom_url": null,
     "id": null
   },
   "kudosu": {
@@ -111,7 +111,7 @@
     "playcount": 0,
     "top_10p_placements": 0,
     "top_50p_placements": 0,
-    "user_id": 12952320,
+    "user_id": 9100001,
     "weekly_streak_best": 0,
     "weekly_streak_current": 0
   },
@@ -129,10 +129,10 @@
       "plays": 23,
       "pool_id": 38,
       "rank": 15,
-      "rank_percent": 0.00007752779371404649,
+      "rank_percent": 0.00007752579024622191,
       "rating": 2152,
       "total_points": 0,
-      "user_id": 12952320,
+      "user_id": 9100001,
       "pool": {
         "active": true,
         "id": 38,
@@ -990,10 +990,10 @@
   },
   "support_level": 2,
   "team": {
-    "flag_url": "https://assets.ppy.sh/teams/flag/31189/ec100263aee7fd13cf60a67f6c4cadfe270c83ee1087252fdfe94f439963d4b3.jpeg",
-    "id": 31189,
-    "name": "Donkey Kong",
-    "short_name": "DKK"
+    "id": 1,
+    "name": "Fixture Team",
+    "short_name": "FIX",
+    "flag_url": null
   },
   "user_achievements": [
     {

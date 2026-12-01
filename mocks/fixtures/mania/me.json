@@ -2,7 +2,7 @@
   "avatar_url": "https://osu.ppy.sh/images/layout/avatar-guest@2x.png",
   "country_code": "US",
   "default_group": "default",
-  "id": 14022834,
+  "id": 9100005,
   "is_active": true,
   "is_bot": false,
   "is_deleted": false,
@@ -13,7 +13,7 @@
   "profile_colour": null,
   "profile_hue": 224,
   "username": "fixture_mania",
-  "cover_url": "https://assets.ppy.sh/user-cover-presets/20/7be0bc7d933b0b5fefb043fbd11e5018d75f7f64c2a78a8a50148d96ed6745b5.jpeg",
+  "cover_url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
   "discord": null,
   "has_supported": true,
   "interests": null,
@@ -46,9 +46,9 @@
     "name": "United States"
   },
   "cover": {
+    "url": "https://osu.ppy.sh/images/headers/profile-covers/c1.jpg",
     "custom_url": null,
-    "url": "https://assets.ppy.sh/user-cover-presets/20/7be0bc7d933b0b5fefb043fbd11e5018d75f7f64c2a78a8a50148d96ed6745b5.jpeg",
-    "id": "20"
+    "id": null
   },
   "kudosu": {
     "available": 0,
@@ -70,7 +70,7 @@
     "playcount": 0,
     "top_10p_placements": 0,
     "top_50p_placements": 0,
-    "user_id": 14022834,
+    "user_id": 9100005,
     "weekly_streak_best": 0,
     "weekly_streak_current": 0
   },
