@@ -1,44 +1,80 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
+import { fill, getDictionary, type Dictionary, type Locale } from "@/i18n";
+import { getRequestLocale } from "@/i18n/server";
+import { parseAuthError } from "@/app/_lib/auth-notice";
+import { AuthNotice } from "@/app/_components/AuthNotice";
+import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
+import { LoginButton } from "@/app/_components/LoginButton";
 
-const MESSAGES: Record<string, string> = {
-  cancelled: "Вход отменён.",
-  invalid: "Не получилось проверить вход, попробуй ещё раз.",
-  error: "osu! не ответил или ключи приложения неверные.",
-};
+type HomeSearchParams = { auth?: string | string[] };
 
-async function AuthStatus({ searchParams }: { searchParams: Promise<{ auth?: string }> }) {
-  const { auth } = await searchParams;
-  if (!auth) return null;
-  if (auth === "ok") {
-    const username = (await cookies()).get("osu_stub_user")?.value;
-    return (
-      <p className="text-emerald-400">Вход работает{username ? `: привет, ${username}!` : "."}</p>
-    );
-  }
-  return <p className="text-rose-400">{MESSAGES[auth] ?? MESSAGES.error}</p>;
-}
-
-/** Временная главная из каркаса (T1). Настоящую главную делает T8. */
+/** Главная Reverse Arrow: название, слоган, «Войти через osu!» и экраны ошибок входа. */
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-        Твой 2026 год в <span className="text-pink-400">osu!</span>
-      </h1>
-      <p className="max-w-md text-zinc-400">
-        Сайт в разработке. Скоро здесь будут твои итоги года.
-      </p>
-      {/* Обычная ссылка, не <Link>: это переход на роут-обработчик с редиректом на osu.ppy.sh. */}
-      <a
-        href="/api/auth/login"
-        className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-pink-400"
-      >
-        Войти через osu!
-      </a>
-      <Suspense>
-        <AuthStatus searchParams={searchParams as Promise<{ auth?: string }>} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<main className="flex-1" />}>
+      <Landing searchParams={searchParams as Promise<HomeSearchParams>} />
+    </Suspense>
+  );
+}
+
+async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParams> }) {
+  const [locale, { auth }] = await Promise.all([getRequestLocale(), searchParams]);
+  const dict = getDictionary(locale);
+  const error = parseAuthError(auth);
+
+  return (
+    <div lang={locale} className="flex flex-1 flex-col">
+      <header className="flex justify-end px-4 pt-4 sm:px-8">
+        <LanguageSwitch current={locale} label={dict.home.languageLabel} />
+      </header>
+
+      <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 py-12 text-center">
+        {error ? (
+          <AuthNotice error={error} dict={dict} />
+        ) : (
+          <Hero dict={dict} locale={locale} signedIn={auth === "ok"} />
+        )}
+      </main>
+
+      <footer className="px-4 pb-6 text-center text-xs text-zinc-500">
+        {dict.footer.disclaimer}
+      </footer>
+    </div>
+  );
+}
+
+async function Hero({
+  dict,
+  locale,
+  signedIn,
+}: {
+  dict: Dictionary;
+  locale: Locale;
+  signedIn: boolean;
+}) {
+  // Временный привет от заглушки входа (cookie живёт минуту). Уйдёт, когда появятся сессии.
+  const stubUser = signedIn ? (await cookies()).get("osu_stub_user")?.value : undefined;
+
+  return (
+    <>
+      <div className="flex flex-col items-center gap-3">
+        <p className="text-sm tracking-[0.2em] text-pink-400 uppercase">{dict.brand.tagline}</p>
+        <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">{dict.brand.name}</h1>
+        <p className="text-2xl font-semibold text-zinc-200 sm:text-3xl">{dict.brand.slogan}</p>
+      </div>
+      <p className="max-w-md text-zinc-400">{dict.home.lead}</p>
+      {stubUser ? (
+        <p role="status" className="text-emerald-400">
+          {fill(dict.home.signedIn, { name: stubUser }, locale)}
+        </p>
+      ) : (
+        <div className="flex flex-col items-center gap-3">
+          <LoginButton>{dict.home.login}</LoginButton>
+          <p className="text-sm text-zinc-500">{dict.home.loginHint}</p>
+        </div>
+      )}
+      <p className="max-w-sm text-xs text-zinc-500">{dict.home.privacy}</p>
+    </>
   );
 }

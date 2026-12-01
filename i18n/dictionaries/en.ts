@@ -1,0 +1,161 @@
+/**
+ * Английский словарь: основной язык и источник формы для остальных.
+ * Тексты из документа «Название и тексты osu! итогов 2026» (тред нейминга).
+ * В фигурных скобках подставляемые значения, см. fill() в i18n/format.ts.
+ * Слово Wrapped в интерфейсе не используем (товарный знак Spotify).
+ */
+export const en = {
+  meta: {
+    title: "Reverse Arrow: your osu! year 2026",
+    description: "Play back your year. Your 2026 in osu! as a story you can share.",
+  },
+  brand: {
+    name: "Reverse Arrow",
+    tagline: "your osu! year 2026",
+    slogan: "Play back your year.",
+  },
+  rulesets: {
+    osu: "osu!standard",
+    taiko: "osu!taiko",
+    fruits: "osu!catch",
+    mania: "osu!mania",
+  },
+  home: {
+    lead: "Your 2026 in osu! as a story: maps, hours, your best play, mods and the player you became.",
+    login: "Sign in with osu!",
+    loginHint: "Hit the year.",
+    privacy:
+      "We only read your public osu! profile. We never see your password, and you can delete your data at any time.",
+    languageLabel: "Language",
+    signedIn: "Signed in as {name}. Your year is on its way.",
+  },
+  footer: {
+    disclaimer: "Unofficial fan project. Not affiliated with ppy Pty Ltd or Spotify.",
+  },
+  loading: {
+    title: "Building your year…",
+    phrases: [
+      "Counting your misses…",
+      "Finding that one sliderbreak…",
+      "Warming up your wrist…",
+      "Every click counted.",
+    ],
+    slow: "osu! is busy right now. This can take up to a minute.",
+  },
+  errors: {
+    cancelled: {
+      title: "Sign-in cancelled",
+      body: "No worries. When you're ready, sign in with osu! and we'll build your year.",
+    },
+    expired: {
+      title: "Your session has expired",
+      body: "Sign in with osu! again and we'll pick up where you left off.",
+    },
+    unavailable: {
+      title: "osu! isn't answering",
+      body: "The osu! servers are busy or down for a moment. Try again in a minute.",
+    },
+    invalid: {
+      title: "Sign-in didn't go through",
+      body: "Something went wrong on the way back from osu!. Please try once more.",
+    },
+    retry: "Try again",
+    dismiss: "Close",
+  },
+  reliability: {
+    estimate: "about",
+    all_time: "all-time",
+    last_90_days: "last 90 days",
+    allModes: "across all osu! modes",
+  },
+  comparison: {
+    moreThan: "More than {x}% of Reverse Arrow players.",
+    top: "You're in the top {y}% of Reverse Arrow players.",
+  },
+  units: {
+    maps: ["map", "maps"],
+    hours: ["hour", "hours"],
+    days: ["day", "days"],
+    times: ["time", "times"],
+    spots: ["spot", "spots"],
+    newMedals: ["new medal", "new medals"],
+  },
+  months: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ],
+  slides: {
+    intro: { title: "{name}, your 2026 in osu! is ready.", body: "Tap to start." },
+    plays: {
+      title: "You played {maps}.",
+      body: "That's {delta}% more than in 2025.",
+      bodyDown: "Every one of them on your own terms.",
+    },
+    peakMonth: { title: "{month} was your month.", body: "{maps} in 30 days." },
+    hours: { title: "About {hours} in osu!", body: "That's {days} straight." },
+    topPlay: { title: "Your best play of 2026.", body: "{pp}pp · {mods} · {acc}% · {date}" },
+    newTopPlays: {
+      title: "{n} of your top 100 were set this year.",
+      body: "A growth year, no doubt.",
+    },
+    mods: { title: "{mods} in {p}% of your top plays.", body: "You know what you like." },
+    mostPlayed: { title: "You played it {times}.", body: "You know this one by heart." },
+    favourites: {
+      title: "Your mapper of the year: {mapper}.",
+      body: "And {artist} owned your headphones.",
+    },
+    rank: {
+      title: "Your rank: #{rank}.",
+      body: "Up {spots} in 90 days.",
+      peak: "New personal best: #{peak}.",
+      /** Точный топ по рангу среди всех игроков режима (из API), не путать с comparison. */
+      topAll: "You're in the top {y}% of all {mode} players.",
+      bodyDown: "This year's peak: #{peak}. Room to climb back.",
+    },
+    medals: {
+      title: "{medals} in 2026.",
+      body: "Rarest: {medal}, held by {r}% of players.",
+      comparisonPrefix: "More medals than {x}% of Reverse Arrow players.",
+    },
+    archetype: { title: "You're a {archetype}.", body: "{why}" },
+    summary: {
+      title: "Your 2026 in osu!",
+      body: "{n} maps · ~{h} h · best play {pp}pp · {archetype}",
+      download: "Download",
+      share: "Share",
+    },
+    short: {
+      title: "osu! missed you this year.",
+      body: "The maps are waiting.",
+    },
+    noMods: "No mods",
+  },
+  /** id архетипов совпадают с конфигом архетипов в lib/stats (T4). */
+  archetypes: {
+    speedDemon: { name: "Speed demon", why: "DT in most of your top plays." },
+    aimFarmer: { name: "Aim farmer", why: "Jump maps and big pp numbers." },
+    marathoner: { name: "Marathoner", why: "Long maps don't scare you." },
+    precisionSurgeon: { name: "Precision surgeon", why: "98%+ average accuracy." },
+    hiddenEnjoyer: { name: "Hidden enjoyer", why: "HD on almost everything." },
+    explorer: { name: "Explorer", why: "So many different mappers." },
+  },
+};
+
+/** Форма словаря: строки любые, ключи как в английском. */
+type Widen<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly Widen<U>[]
+    : { [K in keyof T]: Widen<T[K]> };
+
+export type Dictionary = Widen<typeof en>;
