@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FIXTURE_LABELS, loadFixture, type FixtureLabel } from "@/mocks/fixtures";
-import { contractProblems } from "@/types/wrapped.test";
+import { contractProblems } from "@/types";
 import { buildWrapped } from "./build";
 import { neededUserIds } from "./blocks";
 import type { WrappedInput } from "./input";

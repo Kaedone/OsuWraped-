@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contractProblems } from "@/types/wrapped.test";
+import { contractProblems } from "@/types";
 import { buildWrapped } from "./build";
 import { neededUserIds } from "./blocks";
 import { displayMods, modComboKey, speedMultiplier } from "./mods";
