@@ -1,28 +1,53 @@
 import { count, fill, formatNumber } from "@/i18n";
-import { monthShort } from "../format";
+import { monthShort, splitTemplate } from "../format";
 import type { SlideProps } from "./types";
-import { BigNumber, ComparisonLine, Headline, Lead, ReliabilityNote, SlideFrame } from "./ui";
+import {
+  ComparisonLine,
+  css,
+  Dots,
+  ReliabilityNote,
+  rise,
+  Scale,
+  showComparison,
+  Slide,
+  Slider,
+} from "./ui";
 
 /** Плейкаунт по месяцам osu! общий для всех режимов: при доле режима < 90% подписываем. */
 const mixedModes = (share: number) => share < 0.9;
 
-export function PlaysSlide({ data, dict, locale, ui }: SlideProps) {
+export function PlaysSlide({ data, dict, locale }: SlideProps) {
   const p = data.plays;
   if (!p) return null;
   const t = dict.slides.plays;
   const up = p.changePercent != null && p.changePercent > 0;
+  const [before, after] = splitTemplate(t.title, "maps");
+  const word = count(p.total, locale, dict.units.maps)
+    .replace(formatNumber(p.total, locale), "")
+    .trim();
+  const cmp = showComparison(p.comparison, dict, locale) ? p.comparison : null;
   return (
-    <SlideFrame
-      kicker={ui.labels.plays}
-      footer={mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
-    >
-      <BigNumber>{formatNumber(p.total, locale)}</BigNumber>
-      <Headline>
-        {fill(t.title, { maps: count(p.total, locale, dict.units.maps) }, locale)}
-      </Headline>
-      <Lead>{up ? fill(t.body, { delta: p.changePercent! }, locale) : t.bodyDown}</Lead>
+    <Slide>
+      {!cmp && (
+        <Slider
+          shape={{ d: "M12 132 C30 106 52 140 70 114 C78 102 84 104 88 108", head: [88, 108] }}
+        />
+      )}
+      <p className={`${css.k} ${rise()}`}>{before}</p>
+      <p className={`${css.big} ${rise(2)}`} style={{ fontSize: "19cqw" }}>
+        {formatNumber(p.total, locale)}
+      </p>
+      <p className={`${css.t} ${rise(2)}`}>
+        {word}
+        {after}
+      </p>
+      <p className={`${css.note2} ${rise(3)}`}>
+        {up ? fill(t.body, { delta: p.changePercent! }, locale) : t.bodyDown}
+      </p>
+      {mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
+      {cmp ? <Dots percentile={cmp.percentile} /> : <div className={css.bottom} />}
       <ComparisonLine comparison={p.comparison} dict={dict} locale={locale} />
-    </SlideFrame>
+    </Slide>
   );
 }
 
@@ -32,32 +57,34 @@ export function PeakMonthSlide({ data, dict, locale, ui }: SlideProps) {
   const t = dict.slides.peakMonth;
   const max = Math.max(...p.byMonth, 1);
   const peak = p.byMonth[p.peakMonth];
+  const [, after] = splitTemplate(t.title, "month");
   return (
-    <SlideFrame
-      kicker={ui.labels.peakMonth}
-      footer={
-        <div className="flex flex-wrap items-center gap-2">
-          {mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
-          {p.currentMonthPartial && p.peakMonth === 11 && <span>{ui.decemberPartial}</span>}
-        </div>
-      }
-    >
-      <Headline>{fill(t.title, { month: dict.months[p.peakMonth] }, locale)}</Headline>
-      <Lead>{fill(t.body, { maps: count(peak, locale, dict.units.maps) }, locale)}</Lead>
-      <div className="flex h-40 gap-1" role="img" aria-label={ui.labels.peakMonth}>
+    <Slide>
+      <Slider shape={{ d: "M88 112 C72 88 48 118 32 94 C26 86 20 86 12 90", head: [12, 90] }} />
+      <p className={`${css.k} ${rise()}`}>{ui.labels.peakMonth}</p>
+      <p className={`${css.big} ${rise(2)}`} style={{ fontSize: "15cqw" }}>
+        {dict.months[p.peakMonth]}
+      </p>
+      <p className={`${css.mid} ${rise(2)}`}>{after}</p>
+      <p className={`${css.note2} ${rise(3)}`}>
+        {fill(t.body, { maps: count(peak, locale, dict.units.maps) }, locale)}
+        {p.currentMonthPartial && p.peakMonth === 11 ? ` ${ui.decemberPartial}` : ""}
+      </p>
+      {mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
+      <div className={`${css.months} ${rise(3)}`} role="img" aria-label={ui.labels.peakMonth}>
         {p.byMonth.map((v, m) => (
-          <div key={m} className="flex h-full flex-1 flex-col items-center gap-1">
-            <div className="flex w-full flex-1 items-end">
-              <div
-                className={`w-full rounded-t ${m === p.peakMonth ? "bg-pink-400" : "bg-white/25"}`}
-                style={{ height: `${Math.max((v / max) * 100, v > 0 ? 3 : 0)}%` }}
+          <div key={m}>
+            <div>
+              <i
+                className={m === p.peakMonth ? css.peak : undefined}
+                style={{ height: `${Math.max((v / max) * 100, v > 0 ? 4 : 0)}%` }}
               />
             </div>
-            <span className="text-[10px] text-zinc-400">{monthShort(m, locale)}</span>
+            <span>{monthShort(m, locale).slice(0, 1).toUpperCase()}</span>
           </div>
         ))}
       </div>
-    </SlideFrame>
+    </Slide>
   );
 }
 
@@ -66,19 +93,30 @@ export function HoursSlide({ data, dict, locale, ui }: SlideProps) {
   if (!h) return null;
   const t = dict.slides.hours;
   const days = Math.floor(h.value / 24);
+  const [before, after] = splitTemplate(t.title, "hours");
+  const word = count(h.value, locale, dict.units.hours)
+    .replace(formatNumber(h.value, locale), "")
+    .trim();
+  const cmp = showComparison(h.comparison, dict, locale) ? h.comparison : null;
   return (
-    <SlideFrame
-      kicker={ui.labels.hours}
-      footer={<ReliabilityNote reliability={h.reliability} dict={dict} />}
-    >
-      <BigNumber>≈ {formatNumber(h.value, locale)}</BigNumber>
-      <Headline>
-        {fill(t.title, { hours: count(h.value, locale, dict.units.hours) }, locale)}
-      </Headline>
+    <Slide>
+      <Slider shape={{ d: "M12 116 C14 82 40 124 56 96 C66 78 74 82 86 86", head: [86, 86] }} />
+      <p className={`${css.k} ${rise()}`}>{before}</p>
+      <p className={`${css.big} ${rise(2)}`}>{formatNumber(h.value, locale)}</p>
+      <p className={`${css.mid} ${rise(2)}`}>
+        {word} {after}
+      </p>
       {days >= 1 && (
-        <Lead>{fill(t.body, { days: count(days, locale, dict.units.days) }, locale)}</Lead>
+        <p className={`${css.t} ${rise(3)}`}>
+          {fill(t.body, { days: count(days, locale, dict.units.days) }, locale)}
+        </p>
+      )}
+      {cmp ? (
+        <Scale percentile={cmp.percentile} label={ui.youAreHere} />
+      ) : (
+        <div className={css.bottom} />
       )}
       <ComparisonLine comparison={h.comparison} dict={dict} locale={locale} />
-    </SlideFrame>
+    </Slide>
   );
 }

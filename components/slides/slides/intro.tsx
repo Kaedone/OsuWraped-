@@ -1,23 +1,26 @@
 import { fill } from "@/i18n";
+import { initials } from "../summary-stats";
 import type { SlideProps } from "./types";
-import { Avatar, flag, Headline, Lead, SlideFrame } from "./ui";
+import { Avatar, css, Mark, rise, Slide, Slider } from "./ui";
 
 export function IntroSlide({ data, dict, locale }: SlideProps) {
   const { user } = data;
   return (
-    <SlideFrame kicker={dict.brand.name} background={user.coverUrl}>
-      <div className="flex items-center gap-4">
-        <Avatar url={user.avatarUrl} />
-        <div className="min-w-0">
-          <p className="truncate text-3xl font-bold">{user.username}</p>
-          <p className="text-zinc-300">
-            {flag(user.countryCode)} {user.countryCode}
-            {user.teamName && <> · {user.teamName}</>}
-          </p>
-        </div>
+    <Slide>
+      <Slider shape={{ d: "M14 104 C10 70 46 92 48 62 C49 50 60 44 70 54", head: [14, 104] }} />
+      <p className={`${css.logo} ${rise()}`}>
+        <Mark />
+        {dict.brand.name}
+      </p>
+      <Avatar url={user.avatarUrl} fallback={initials(user.username)} className={css.introAv} />
+      <div className={css.bottom}>
+        <p className={`${css.big} ${css.bigWrap} ${rise(2)}`} style={{ fontSize: "9.8cqw" }}>
+          {fill(dict.slides.intro.title, { name: user.username }, locale)}
+        </p>
+        <p className={`${css.t} ${rise(3)}`}>
+          {dict.slides.intro.body} {dict.brand.slogan}
+        </p>
       </div>
-      <Headline>{fill(dict.slides.intro.title, { name: user.username }, locale)}</Headline>
-      <Lead>{dict.brand.slogan}</Lead>
-    </SlideFrame>
+    </Slide>
   );
 }

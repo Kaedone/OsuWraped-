@@ -2,6 +2,7 @@
    animationend плеер переходит дальше, а пауза = animation-play-state. */
 
 .player {
+  container-type: size;
   -webkit-touch-callout: none;
   touch-action: manipulation;
   user-select: none;

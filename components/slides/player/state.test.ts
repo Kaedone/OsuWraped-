@@ -87,6 +87,12 @@ describe("тап", () => {
     expect(isRunning(started)).toBe(true);
   });
 
+  it("без автопрокрутки (reduced motion) стартуем на паузе", () => {
+    const s = playerReducer(initialPlayerState(3), { type: "start", autoplay: false });
+    expect(s).toMatchObject({ started: true, paused: true });
+    expect(isRunning(s)).toBe(false);
+  });
+
   it("стрелка до старта тоже запускает", () => {
     const s = playerReducer(initialPlayerState(3), { type: "next" });
     expect(s).toMatchObject({ index: 1, started: true });

@@ -1,24 +1,35 @@
 import { count, fill, formatNumber } from "@/i18n";
+import { splitTemplate } from "../format";
 import type { SlideProps } from "./types";
-import { BigNumber, Headline, Lead, MapTitle, ReliabilityNote, SlideFrame } from "./ui";
+import { Cover, css, ReliabilityNote, rise, Slide, Slider } from "./ui";
 
 export function MostPlayedSlide({ data, dict, locale, ui }: SlideProps) {
   const m = data.mostPlayed;
   if (!m) return null;
   const t = dict.slides.mostPlayed;
+  const [before, after] = splitTemplate(t.title, "times");
+  const word = count(m.count, locale, dict.units.times)
+    .replace(formatNumber(m.count, locale), "")
+    .trim();
   return (
-    <SlideFrame
-      kicker={ui.labels.mostPlayed}
-      background={m.map.coverUrl}
-      footer={<ReliabilityNote reliability={m.reliability} dict={dict} />}
-    >
-      <MapTitle map={m.map} locale={locale} />
-      <BigNumber unit="×">{formatNumber(m.count, locale)}</BigNumber>
-      <Headline>
-        {fill(t.title, { times: count(m.count, locale, dict.units.times) }, locale)}
-      </Headline>
-      <Lead>{t.body}</Lead>
-    </SlideFrame>
+    <Slide>
+      <p className={`${css.k} ${rise()}`}>{ui.labels.mostPlayed}</p>
+      <Cover url={m.map.coverUrl} />
+      <p className={`${css.mid} ${rise(2)}`}>{m.map.title}</p>
+      <p className={`${css.t} ${rise(2)}`} style={{ marginTop: "1cqw" }}>
+        {m.map.artist} · [{m.map.version}]
+      </p>
+      <div className={css.bottom}>
+        <p className={`${css.k} ${rise(3)}`}>{before}</p>
+        <p className={`${css.big} ${rise(3)}`}>{formatNumber(m.count, locale)}</p>
+        <p className={`${css.mid} ${rise(3)}`}>
+          {word}
+          {after}
+        </p>
+        <p className={`${css.t} ${rise(4)}`}>{t.body}</p>
+        <ReliabilityNote reliability={m.reliability} dict={dict} />
+      </div>
+    </Slide>
   );
 }
 
@@ -26,13 +37,31 @@ export function FavouritesSlide({ data, dict, locale, ui }: SlideProps) {
   const f = data.favourites;
   if (!f) return null;
   const t = dict.slides.favourites;
+  const [before, after] = splitTemplate(t.title, "mapper");
   return (
-    <SlideFrame
-      kicker={ui.labels.favourites}
-      footer={<ReliabilityNote reliability={f.reliability} dict={dict} />}
-    >
-      {f.mapper && <Headline>{fill(t.title, { mapper: f.mapper.name }, locale)}</Headline>}
-      {f.artist && <Lead>{fill(t.body, { artist: f.artist.name }, locale)}</Lead>}
-    </SlideFrame>
+    <Slide>
+      <Slider
+        shape={{ d: "M12 150 C30 124 52 156 70 128 C78 116 84 118 88 122", head: [88, 122] }}
+      />
+      {f.mapper ? (
+        <>
+          <p className={`${css.k} ${rise()}`}>{before}</p>
+          <p className={`${css.big} ${css.bigWrap} ${rise(2)}`} style={{ fontSize: "12cqw" }}>
+            {f.mapper.name}
+            {after}
+          </p>
+        </>
+      ) : (
+        <p className={`${css.k} ${rise()}`}>{ui.labels.favourites}</p>
+      )}
+      {f.artist && (
+        <p className={`${css.mid} ${rise(3)}`} style={{ marginTop: "6cqw" }}>
+          {fill(t.body, { artist: f.artist.name }, locale)}
+        </p>
+      )}
+      <div className={css.bottom}>
+        <ReliabilityNote reliability={f.reliability} dict={dict} />
+      </div>
+    </Slide>
   );
 }

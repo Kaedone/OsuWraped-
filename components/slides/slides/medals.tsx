@@ -1,47 +1,52 @@
-import { count, fill, formatDate } from "@/i18n";
-import { percentValue } from "../format";
+import type { CSSProperties } from "react";
+import { count, fill, formatDate, formatNumber } from "@/i18n";
+import { capitalize, percentValue, splitTemplate } from "../format";
 import type { SlideProps } from "./types";
-import { ComparisonLine, Headline, Lead, SlideFrame } from "./ui";
+import { ComparisonLine, css, rise, Slide } from "./ui";
 
-export function MedalsSlide({ data, dict, locale, ui }: SlideProps) {
+export function MedalsSlide({ data, dict, locale }: SlideProps) {
   const m = data.medals;
   if (!m) return null;
   const t = dict.slides.medals;
+  const [before, after] = splitTemplate(t.title, "medals");
+  const word = count(m.countInYear, locale, dict.units.newMedals)
+    .replace(formatNumber(m.countInYear, locale), "")
+    .trim();
   const rarest = m.rarest[0];
   return (
-    <SlideFrame kicker={ui.labels.medals}>
-      <Headline>
-        {fill(t.title, { medals: count(m.countInYear, locale, dict.units.newMedals) }, locale)}
-      </Headline>
+    <Slide>
+      <p className={`${css.k} ${rise()}`}>
+        {capitalize(`${before} ${word} ${after}`.trim().replace(/\.$/, ""))}
+      </p>
+      <p className={`${css.big} ${rise(2)}`} style={{ fontSize: "34cqw" }}>
+        {formatNumber(m.countInYear, locale)}
+      </p>
       {rarest && (
-        <Lead>
+        <p className={`${css.t} ${rise(3)}`}>
           {fill(
             t.body,
             { medal: rarest.name, r: percentValue(rarest.achievedPercent, locale) },
             locale,
           )}
-        </Lead>
+        </p>
       )}
       {m.rarest.length > 0 && (
-        <ul className="space-y-3">
-          {m.rarest.map((x) => (
-            <li key={x.id} className="flex items-center gap-3">
-              <div
-                aria-hidden
-                className="size-14 shrink-0 bg-contain bg-center bg-no-repeat"
-                style={{ backgroundImage: `url("${x.iconUrl}")` }}
-              />
-              <div>
-                <p className="font-semibold">{x.name}</p>
-                <p className="text-sm text-zinc-300">
-                  {percentValue(x.achievedPercent, locale)}% · {formatDate(x.date, locale)}
-                </p>
-              </div>
-            </li>
+        <div className={css.lb}>
+          {m.rarest.map((x, k) => (
+            <div key={x.id} style={{ "--k": k } as CSSProperties}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- иконки медалей с CDN osu! */}
+              <img src={x.iconUrl} alt="" />
+              <span style={{ flex: 1, font: "inherit", whiteSpace: "normal" }}>
+                {x.name}
+                <br />
+                <small style={{ opacity: 0.7 }}>{formatDate(x.date, locale)}</small>
+              </span>
+              <span>{percentValue(x.achievedPercent, locale)}%</span>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
       <ComparisonLine comparison={m.comparison} dict={dict} locale={locale} />
-    </SlideFrame>
+    </Slide>
   );
 }
