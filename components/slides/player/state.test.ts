@@ -33,6 +33,13 @@ describe("плеер: переходы", () => {
     expect(back.index).toBe(0);
   });
 
+  it("на итоге (последнем слайде) таймера нет: конец сразу, повторно его не показываем", () => {
+    const last = run(3, { type: "next" }, { type: "next" });
+    expect(last.index).toBe(2);
+    expect(last.ended).toBe(true);
+    expect(isRunning(last)).toBe(false);
+  });
+
   it("goto зажимается в границы", () => {
     expect(run(4, { type: "goto", index: 99 }).index).toBe(3);
     expect(run(4, { type: "goto", index: -5 }).index).toBe(0);
