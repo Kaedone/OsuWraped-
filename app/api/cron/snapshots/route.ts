@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db/client";
 import { purgeExpiredWrapped } from "@/lib/db/cache";
 import { purgeExpiredSessions } from "@/lib/db/sessions";
 import { runSnapshotJob } from "@/lib/db/snapshot-job";
-import { createFetchStats } from "./osu-stats";
+import { appClient, getUserStatistics } from "@/lib/osu";
 
 /** Лимит функции на бесплатном Vercel. Работу заканчиваем с запасом. */
 export const maxDuration = 60;
@@ -27,9 +27,11 @@ export async function GET(request: NextRequest) {
     wrapped: await purgeExpiredWrapped(db),
     sessions: await purgeExpiredSessions(db),
   };
+  // Токен приложения и общий ограничитель запросов из lib/osu; 404 (игрок удалён) → null.
+  const client = appClient();
   const snapshots = await runSnapshotJob({
     db,
-    fetchStats: createFetchStats(),
+    fetchStats: (userId, ruleset) => getUserStatistics(client, userId, ruleset),
     deadline: startedAt + BUDGET_MS,
   });
   return Response.json({ purged, snapshots });
