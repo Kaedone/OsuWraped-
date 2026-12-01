@@ -5,11 +5,17 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
     <footer className="text-cream/60 relative z-10 flex flex-col gap-2 px-4 pb-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
       <p>{dict.footer.disclaimer}</p>
-      <nav className="flex gap-4">
-        <a href="/privacy" className="hover:text-cream underline-offset-4 hover:underline">
+      <nav className="-ml-2 flex gap-2 sm:ml-0">
+        <a
+          href="/privacy"
+          className="hover:text-cream inline-flex min-h-11 items-center px-2 underline-offset-4 hover:underline"
+        >
           {dict.footer.privacy}
         </a>
-        <a href="/terms" className="hover:text-cream underline-offset-4 hover:underline">
+        <a
+          href="/terms"
+          className="hover:text-cream inline-flex min-h-11 items-center px-2 underline-offset-4 hover:underline"
+        >
           {dict.footer.terms}
         </a>
       </nav>
