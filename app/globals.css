@@ -1,23 +1,65 @@
 @import "tailwindcss";
 
-/* Временная тема каркаса. Настоящие цвета и шрифты приходят из дизайна (T12). */
+/*
+ * Токены стиля «Пульс 2», палитра «Закат мягкий» (утверждено 2026-12-01, design/STYLE.md).
+ * Общие для главной, слайдов и карточек: меняем только здесь.
+ * В CSS: var(--ra-rose). В Tailwind: bg-rose, text-cream, font-display и т.д.
+ * Шрифты задаются в app/fonts.ts (--font-dela, --font-onest).
+ */
 :root {
-  --background: #0b0b12;
-  --foreground: #f4f4f7;
+  color-scheme: dark;
+
+  --ra-wine: #2b0d1a; /* фон интро, топ-плея, типа игрока, карточки, сайта */
+  --ra-card: #3d1526; /* подложка итоговой карточки, панели на сайте */
+  --ra-plum: #4a1d5e; /* фон «Часы» */
+  --ra-cream: #f6e7d8; /* текст на тёмном, фон «Игры за год» */
+  --ra-peach: #ffd9c2; /* фон «Медали» */
+  --ra-raspberry: #c2324f; /* фон «Ранг», акцент на креме */
+  --ra-rose: #e98aa0; /* главный акцент: слайдер, «ты», кнопки */
+  --ra-apricot: #ffb07a; /* слайдер на «Часах» */
+  --ra-orange: #ff7a4d; /* только акцент, фоном не заливаем */
+
+  --ra-font-display: var(--font-dela), "Dela Gothic One", sans-serif;
+  --ra-font-text: var(--font-onest), Onest, system-ui, sans-serif;
+
+  /* Зерно поверх слайдов и фона: SVG feTurbulence, статичное. */
+  --ra-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ra-grain-opacity: 0.16;
+
+  --background: var(--ra-wine);
+  --foreground: var(--ra-cream);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-wine: var(--ra-wine);
+  --color-card: var(--ra-card);
+  --color-plum: var(--ra-plum);
+  --color-cream: var(--ra-cream);
+  --color-peach: var(--ra-peach);
+  --color-raspberry: var(--ra-raspberry);
+  --color-rose: var(--ra-rose);
+  --color-apricot: var(--ra-apricot);
+  --color-orange: var(--ra-orange);
+  --font-display: var(--ra-font-display);
+  --font-sans: var(--ra-font-text);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: var(--ra-font-text);
+}
+
+/* Зерно: добавь класс ra-grain к контейнеру с position: relative. */
+@utility ra-grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--ra-grain-opacity);
+    background-image: var(--ra-grain);
+  }
 }
