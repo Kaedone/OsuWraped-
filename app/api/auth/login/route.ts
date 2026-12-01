@@ -1,10 +1,16 @@
 import { NextResponse, connection } from "next/server";
-import { requireEnv } from "@/lib/env";
+import { missingEnv, requireEnv } from "@/lib/env";
 import { STATE_COOKIE, buildAuthorizeUrl, createState } from "@/lib/auth/osu-oauth";
 
 /** «Войти через osu!»: кладём state в cookie и отправляем игрока на osu.ppy.sh. */
-export async function GET() {
+export async function GET(request: Request) {
   await connection(); // только во время запроса, не при сборке
+  // На превью-деплоях Vercel ключей osu! нет (и callback osu! туда не ведёт): вместо 500
+  // возвращаем на главную с понятной ошибкой «вход сейчас недоступен».
+  if (missingEnv(["appUrl", "osuClientId"]).length > 0) {
+    console.error("[auth/login] не заданы", missingEnv(["appUrl", "osuClientId"]).join(", "));
+    return NextResponse.redirect(new URL("/?auth=unavailable", request.url));
+  }
   const { appUrl, osuClientId } = requireEnv(["appUrl", "osuClientId"]);
   const state = createState();
   const res = NextResponse.redirect(buildAuthorizeUrl({ clientId: osuClientId, appUrl, state }));
