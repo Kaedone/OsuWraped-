@@ -8,6 +8,7 @@ import { LoginButton, PRIMARY_BUTTON } from "@/app/_components/LoginButton";
 import { AccountActions } from "@/app/_components/AccountActions";
 import { Logo, SliderMotif } from "@/app/_components/Motif";
 import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
+import { ConsentLine, SiteFooter } from "@/app/_components/SiteFooter";
 
 /** Страница итогов (T9). */
 const YEAR_PATH = "/year";
@@ -55,9 +56,7 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
         )}
       </main>
 
-      <footer className="text-cream/60 relative z-10 px-4 pb-6 text-xs sm:px-8">
-        {dict.footer.disclaimer}
-      </footer>
+      <SiteFooter dict={dict} />
     </div>
   );
 }
@@ -112,6 +111,7 @@ function Hero({
           <div className="flex flex-col items-start gap-3">
             <LoginButton>{dict.home.login}</LoginButton>
             <p className="text-cream/60 text-sm font-semibold">{dict.home.loginHint}</p>
+            <ConsentLine dict={dict} />
           </div>
           <p className="text-cream/60 max-w-sm text-xs">{dict.home.privacy}</p>
         </>

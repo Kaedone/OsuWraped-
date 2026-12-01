@@ -17,7 +17,7 @@ import { touchTrackedUser } from "./tracking";
 import { getSnapshots, insertSnapshot, listUsersDueForSnapshot } from "./snapshots";
 import { MIN_PERCENTILE_SAMPLE, getPercentile, upsertVisitorMetrics } from "./metrics";
 import { isPublished, listPublished, setPublished } from "./published";
-import { USER_TABLES, deleteAllUserData } from "./erase";
+import { USER_TABLES, deleteAllUserData, purgeInactiveUsers } from "./erase";
 import { runSnapshotJob } from "./snapshot-job";
 
 const NOW = new Date("2026-12-10T12:00:00Z");
@@ -321,5 +321,40 @@ describe("deleteAllUserData", () => {
         table,
       ).toEqual([2]);
     }
+  });
+});
+
+describe("purgeInactiveUsers", () => {
+  const DAY = 24 * HOUR;
+  it("стирает только тех, кто не заходил дольше срока и без живой сессии", async () => {
+    const old = new Date(NOW.getTime() - 400 * DAY);
+    await touchTrackedUser(db, 1, "osu", old); // давно не заходил
+    await touchTrackedUser(db, 2, "osu", new Date(NOW.getTime() - 10 * DAY)); // активный
+    await touchTrackedUser(db, 3, "osu", old); // давно, но сессия жива
+    await createSession(db, {
+      id: "s3",
+      userId: 3,
+      accessTokenEnc: "a",
+      refreshTokenEnc: "r",
+      accessExpiresAt: NOW,
+      expiresAt: new Date(NOW.getTime() + DAY),
+    });
+    await insertSnapshot(db, {
+      userId: 1,
+      ruleset: "osu",
+      date: "2025-11-01",
+      pp: 1,
+      globalRank: null,
+      countryRank: null,
+      playCount: 1,
+      accuracy: 1,
+      playTime: 1,
+    });
+    expect(await purgeInactiveUsers(db, NOW, 365)).toBe(1);
+    const tracked = await db.query<{ user_id: number }>(
+      `SELECT user_id FROM tracked_users ORDER BY user_id`,
+    );
+    expect(tracked.map((r) => Number(r.user_id))).toEqual([2, 3]);
+    expect(await db.query(`SELECT 1 FROM stat_snapshots WHERE user_id = 1`)).toEqual([]);
   });
 });

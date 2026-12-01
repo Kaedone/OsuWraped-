@@ -36,10 +36,19 @@ export const en = {
     deleteExplain:
       "We'll sign you out, revoke our access to your osu! account and erase everything we stored about you. This can't be undone.",
     deleteConfirm: "Yes, delete everything",
+    consent: "By signing in with osu!, you accept the {terms} and {privacy}.",
+    consentTerms: "Terms of Use",
+    consentPrivacy: "Privacy Policy",
     deleted: "Done. Your data has been deleted.",
+  },
+  legal: {
+    back: "Home",
+    notSet: "[not set]",
   },
   footer: {
     disclaimer: "Unofficial fan project. Not affiliated with ppy Pty Ltd or Spotify.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Use",
   },
   loading: {
     title: "Building your year…",
