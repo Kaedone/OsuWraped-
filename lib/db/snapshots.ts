@@ -43,8 +43,9 @@ export async function insertSnapshot(db: Db, s: StatSnapshot): Promise<boolean> 
 }
 
 /**
- * Игроки, у которых ещё нет снимка за дату. Сначала те, кто заходил недавно:
- * если лимита на всех не хватит, свежие посетители важнее.
+ * Игроки, у которых ещё нет снимка за дату. Порядок обхода: сначала те, у кого
+ * снимков не было вовсе, потом по давности последнего снимка, при равенстве
+ * недавние посетители первыми. Так при нехватке лимита никто не застревает надолго.
  */
 export async function listUsersDueForSnapshot(
   db: Db,
@@ -54,10 +55,13 @@ export async function listUsersDueForSnapshot(
   const rows = await db.query<{ user_id: number | string; ruleset: Ruleset }>(
     `SELECT t.user_id, t.ruleset
      FROM tracked_users t
-     LEFT JOIN stat_snapshots s
-       ON s.user_id = t.user_id AND s.ruleset = t.ruleset AND s.snapshot_date = $1
-     WHERE s.user_id IS NULL
-     ORDER BY t.last_seen_at DESC
+     LEFT JOIN (
+       SELECT user_id, ruleset, max(snapshot_date) AS last_date
+       FROM stat_snapshots
+       GROUP BY user_id, ruleset
+     ) s ON s.user_id = t.user_id AND s.ruleset = t.ruleset
+     WHERE s.last_date IS NULL OR s.last_date < $1
+     ORDER BY COALESCE(s.last_date, DATE '1970-01-01'), t.last_seen_at DESC
      LIMIT $2`,
     [date, limit],
   );
