@@ -47,3 +47,81 @@
     transform: none;
   }
 }
+
+/* «Лента» на ПК (от 1024 px): живой плеер в центре, по бокам превью соседей.
+   Фон страницы — цвет текущего слайда, чуть темнее, чтобы карточки читались. */
+.ra-p-stage {
+  --ra-h: min(calc(100dvh - 6rem), 52rem);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 82%, #000);
+  transition: background-color 0.5s;
+}
+.ra-p-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5vw;
+}
+.ra-p-peek {
+  position: relative;
+  flex-shrink: 0;
+  height: var(--ra-h);
+  aspect-ratio: 9 / 16;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ra-font-text);
+  transform: scale(0.84);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.ra-p-peek:hover {
+  opacity: 0.6;
+}
+/* Превью показывают конечное состояние слайда: без появления цифр и слайдеров. */
+.ra-p-peek * {
+  animation: none !important;
+}
+.ra-p-dots {
+  display: flex;
+  gap: 8px;
+}
+.ra-p-dot,
+.ra-p-dotOn {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  cursor: pointer;
+  transition:
+    width 0.3s,
+    background-color 0.3s;
+}
+.ra-p-dotOn {
+  width: 28px;
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ra-p-peekIn {
+    animation: ra-p-peek-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes ra-p-peek-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 30%)) scale(0.84);
+  }
+}

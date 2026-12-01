@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { localizedMetadata } from "@/app/_lib/metadata";
 import { LegalPage } from "@/app/_components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy Policy · Reverse Arrow" };
+export function generateMetadata(): Promise<Metadata> {
+  return localizedMetadata((dict) => dict.footer.privacy);
+}
 
 export default function PrivacyPage() {
   return <LegalPage kind="privacy" />;
