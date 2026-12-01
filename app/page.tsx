@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { fill, getDictionary, type Dictionary, type Locale } from "@/i18n";
-import { getRequestLocale } from "@/i18n/server";
+import { fill, getDictionary, withLocale, type Dictionary, type Locale } from "@/i18n";
+import { getRequestLocale, getUrlLocale } from "@/i18n/server";
 import { parseAuthError } from "@/app/_lib/auth-notice";
 import { AuthNotice } from "@/app/_components/AuthNotice";
 import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
@@ -32,8 +32,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
 }
 
 async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParams> }) {
-  const [locale, { auth, deleted }, user] = await Promise.all([
+  const [locale, urlLocale, { auth, deleted }, user] = await Promise.all([
     getRequestLocale(),
+    getUrlLocale(),
     searchParams,
     currentUserOrNull(),
   ]);
@@ -58,13 +59,19 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
 
       <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 max-sm:pt-24 sm:px-8">
         {error ? (
-          <AuthNotice error={error} dict={dict} />
+          <AuthNotice error={error} dict={dict} urlLocale={urlLocale} />
         ) : (
-          <Hero dict={dict} locale={locale} user={user} deleted={!!deleted && !user} />
+          <Hero
+            dict={dict}
+            locale={locale}
+            urlLocale={urlLocale}
+            user={user}
+            deleted={!!deleted && !user}
+          />
         )}
       </main>
 
-      <SiteFooter dict={dict} />
+      <SiteFooter dict={dict} urlLocale={urlLocale} />
     </div>
   );
 }
@@ -72,11 +79,13 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
 function Hero({
   dict,
   locale,
+  urlLocale,
   user,
   deleted,
 }: {
   dict: Dictionary;
   locale: Locale;
+  urlLocale: Locale | null;
   user: CurrentUser | null;
   deleted: boolean;
 }) {
@@ -103,10 +112,10 @@ function Hero({
             <p className="text-cream/80">{dict.home.signedInBody}</p>
           </div>
           {/* Обычная ссылка: страница итогов сама уводит на /?auth=expired, если сессия кончилась. */}
-          <a href={YEAR_PATH} className={PRIMARY_BUTTON}>
+          <a href={withLocale(YEAR_PATH, urlLocale)} className={PRIMARY_BUTTON}>
             {dict.home.openYear}
           </a>
-          <AccountActions dict={dict} />
+          <AccountActions dict={dict} urlLocale={urlLocale} />
         </div>
       ) : (
         <>
@@ -117,9 +126,9 @@ function Hero({
           )}
           <p className="text-cream/85 max-w-md text-lg">{dict.home.lead}</p>
           <div className="flex flex-col items-start gap-3">
-            <LoginButton>{dict.home.login}</LoginButton>
+            <LoginButton urlLocale={urlLocale}>{dict.home.login}</LoginButton>
             <p className="text-cream/60 text-sm font-semibold">{dict.home.loginHint}</p>
-            <ConsentLine dict={dict} />
+            <ConsentLine dict={dict} urlLocale={urlLocale} />
           </div>
           <p className="text-cream/60 max-w-sm text-xs">{dict.home.privacy}</p>
         </>
