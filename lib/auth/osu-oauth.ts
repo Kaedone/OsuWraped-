@@ -1,14 +1,15 @@
+import { OSU_API_BASE } from "@/lib/osu/client";
+import { OsuApiError } from "@/lib/osu/errors";
+
 /**
  * Минимальный клиент OAuth 2.0 (authorization code) для osu! API v2.
  * Документация: https://osu.ppy.sh/docs/index.html#authorization-code-grant
  *
- * Это заглушка из каркаса (T1): вход проверяется до конца (обмен кода на токен и GET /me),
- * но сессии и хранение токенов делает задача T8.
+ * Обмен code на токены, refresh и отзыв токена. Сессии и шифрование лежат в lib/auth/session.ts.
  */
 
 export const OSU_AUTHORIZE_URL = "https://osu.ppy.sh/oauth/authorize";
 export const OSU_TOKEN_URL = "https://osu.ppy.sh/oauth/token";
-export const OSU_API_BASE = "https://osu.ppy.sh/api/v2";
 
 /** identify: кто вошёл (GET /me); public: чтение профилей и скоров. */
 export const OSU_SCOPES = ["identify", "public"] as const;
@@ -47,44 +48,78 @@ export type OsuTokenResponse = {
   refresh_token: string;
 };
 
-export async function exchangeCode(params: {
+async function postToken(
+  body: Record<string, string>,
+  fetchImpl: typeof fetch,
+): Promise<OsuTokenResponse> {
+  const res = await fetchImpl(OSU_TOKEN_URL, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(body),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new OsuApiError(
+      res.status,
+      "/oauth/token",
+      `osu! token request failed: HTTP ${res.status}`,
+    );
+  }
+  return (await res.json()) as OsuTokenResponse;
+}
+
+/** Меняет code из callback на токены игрока. */
+export function exchangeCode(params: {
   clientId: string;
   clientSecret: string;
   appUrl: string;
   code: string;
   fetchImpl?: typeof fetch;
 }): Promise<OsuTokenResponse> {
-  const fetchImpl = params.fetchImpl ?? fetch;
-  const res = await fetchImpl(OSU_TOKEN_URL, {
-    method: "POST",
-    headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
+  return postToken(
+    {
       client_id: params.clientId,
       client_secret: params.clientSecret,
       code: params.code,
       grant_type: "authorization_code",
       redirect_uri: redirectUri(params.appUrl),
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`osu! token exchange failed: HTTP ${res.status}`);
-  }
-  return (await res.json()) as OsuTokenResponse;
+    },
+    params.fetchImpl ?? fetch,
+  );
 }
 
-/** Минимум полей из GET /me, который нужен заглушке. Полный тип делает T2. */
-export type OsuMe = { id: number; username: string };
+/** Новый access token по refresh token. osu! выдаёт и новый refresh token, старый сгорает. */
+export function refreshTokens(params: {
+  clientId: string;
+  clientSecret: string;
+  refreshToken: string;
+  fetchImpl?: typeof fetch;
+}): Promise<OsuTokenResponse> {
+  return postToken(
+    {
+      client_id: params.clientId,
+      client_secret: params.clientSecret,
+      refresh_token: params.refreshToken,
+      grant_type: "refresh_token",
+      scope: OSU_SCOPES.join(" "),
+    },
+    params.fetchImpl ?? fetch,
+  );
+}
 
-export async function fetchMe(
+/** Отзывает токен на стороне osu! (выход, удаление данных). Ошибки не бросает. */
+export async function revokeToken(
   accessToken: string,
   fetchImpl: typeof fetch = fetch,
-): Promise<OsuMe> {
-  const res = await fetchImpl(`${OSU_API_BASE}/me`, {
-    headers: { Accept: "application/json", Authorization: `Bearer ${accessToken}` },
-  });
-  if (!res.ok) {
-    throw new Error(`osu! GET /me failed: HTTP ${res.status}`);
+): Promise<boolean> {
+  try {
+    const res = await fetchImpl(`${OSU_API_BASE}/oauth/tokens/current`, {
+      method: "DELETE",
+      headers: { Accept: "application/json", Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
-  const me = (await res.json()) as OsuMe;
-  return { id: me.id, username: me.username };
 }
