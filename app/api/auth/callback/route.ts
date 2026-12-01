@@ -2,7 +2,12 @@ import { NextResponse, connection, type NextRequest } from "next/server";
 import { requireEnv } from "@/lib/env";
 import { STATE_COOKIE, exchangeCode } from "@/lib/auth/osu-oauth";
 import { SESSION_COOKIE, startSession } from "@/lib/auth/session";
-import { authDeps, sessionCookieOptions } from "@/lib/auth/server";
+import {
+  USERNAME_COOKIE,
+  authDeps,
+  sessionCookieOptions,
+  usernameCookieValue,
+} from "@/lib/auth/server";
 import { createOsuClient } from "@/lib/osu/client";
 import { OsuApiError } from "@/lib/osu/errors";
 
@@ -44,8 +49,12 @@ export async function GET(request: NextRequest) {
 
     const res = done("ok");
     res.cookies.set(SESSION_COOKIE, cookieValue, sessionCookieOptions(appUrl));
-    // Имя для приветствия на главной (не секрет, живёт минуту). Уберём, когда главная
-    // начнёт брать игрока из сессии.
+    res.cookies.set(
+      USERNAME_COOKIE,
+      usernameCookieValue(me.id, me.username),
+      sessionCookieOptions(appUrl),
+    );
+    // Старый привет главной (живёт минуту). Уберём, когда главная перейдёт на getCurrentUser().
     res.cookies.set("osu_stub_user", me.username, { maxAge: 60, sameSite: "lax", path: "/" });
     return res;
   } catch (err) {
