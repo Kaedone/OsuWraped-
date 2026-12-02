@@ -89,3 +89,19 @@ export function seoEnv(source: Source = process.env): Record<keyof typeof SEO_KE
   const read = (name: string) => source[name]?.trim() || null;
   return { google: read(SEO_KEYS.google), yandex: read(SEO_KEYS.yandex) };
 }
+
+/**
+ * Telegram-бот для алертов об ошибках (lib/monitoring). Не обязательны: без них ошибки
+ * всё равно пишутся в журнал, просто алерт не уходит. Токен бота секретный, только в Vercel.
+ */
+export const TELEGRAM_KEYS = {
+  botToken: "TELEGRAM_BOT_TOKEN",
+  chatId: "TELEGRAM_CHAT_ID",
+} as const;
+
+export function telegramEnv(
+  source: Source = process.env,
+): Record<keyof typeof TELEGRAM_KEYS, string | null> {
+  const read = (name: string) => source[name]?.trim() || null;
+  return { botToken: read(TELEGRAM_KEYS.botToken), chatId: read(TELEGRAM_KEYS.chatId) };
+}
