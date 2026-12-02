@@ -53,9 +53,23 @@ export interface StoryPlayerProps {
   cardUrl?: string;
   /** Звук выключен с самого начала (например, по сохранённой настройке). */
   initiallyMuted?: boolean;
+  /**
+   * Адрес API капсулы времени, например "/api/capsule?ruleset=osu". Слайд капсулы нужен вошедшему
+   * игроку (ему есть куда сохранить цели): без адреса (превью, макеты) плеер его пропускает.
+   */
+  capsuleUrl?: string;
 }
 
-export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: StoryPlayerProps) {
+export function StoryPlayer({
+  data: fullData,
+  locale,
+  cardUrl,
+  initiallyMuted = false,
+  capsuleUrl,
+}: StoryPlayerProps) {
+  const data = capsuleUrl
+    ? fullData
+    : { ...fullData, slides: fullData.slides.filter((s) => s !== "capsule") };
   const dict = getDictionary(locale);
   const ui = playerStrings(locale);
   const slides = data.slides;
@@ -188,6 +202,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
     dict,
     ui,
     cardUrl,
+    capsuleUrl,
     onRestart: () => dispatch({ type: "restart" }),
   };
 
@@ -217,7 +232,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
           >
             {i < state.index || (i === state.index && state.ended) ? (
               <div className="h-full w-full bg-[var(--ink)]" />
-            ) : i === state.index ? (
+            ) : i === state.index && SLIDES[id].manual ? null : i === state.index ? (
               <div
                 key={state.epoch}
                 className={`${styles.fill} h-full w-full bg-[var(--ink)]`}
@@ -305,7 +320,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
         title={ui.labels[id]}
       >
         <div inert aria-hidden className="h-full">
-          <Peek {...slideProps} />
+          <Peek {...slideProps} capsuleUrl={undefined} />
         </div>
       </div>
     );

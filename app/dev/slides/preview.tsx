@@ -80,6 +80,7 @@ export function SlidesPreview() {
         data={withRealMaps(allMocks[name])}
         locale={locale}
         cardUrl={`/api/card?mock=${name}`}
+        capsuleUrl="/api/capsule?ruleset=osu"
       />
     </main>
   );

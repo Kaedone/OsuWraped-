@@ -134,7 +134,7 @@ describe("плейлист сторис", () => {
 });
 
 describe("пороги пустых данных", () => {
-  it("< 50 игр: короткая версия (интро, игры, итог)", () => {
+  it("< 50 игр: короткая версия (интро, игры, капсула, итог)", () => {
     const d = buildWrapped(
       input({
         me: me({
@@ -144,16 +144,16 @@ describe("пороги пустых данных", () => {
       }),
     );
     expect(d.isShortVersion).toBe(true);
-    expect(d.slides).toEqual(["intro", "plays", "summary"]);
+    expect(d.slides).toEqual(["intro", "plays", "capsule", "summary"]);
     expect(d.plays?.previousYearTotal).toBeNull();
     expect(d.plays?.changePercent).toBeNull();
     expect(d.topPlays).toBeNull();
     expect(contractProblems(d)).toEqual([]);
   });
 
-  it("0 игр: только интро и итог", () => {
+  it("0 игр: только интро, капсула и итог", () => {
     const d = buildWrapped(input({ me: me({ monthly_playcounts: [] }) }));
-    expect(d.slides).toEqual(["intro", "summary"]);
+    expect(d.slides).toEqual(["intro", "capsule", "summary"]);
     expect(d.plays).toBeNull();
     expect(contractProblems(d)).toEqual([]);
   });

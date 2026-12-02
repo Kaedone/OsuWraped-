@@ -8,6 +8,7 @@ export const USER_TABLES = [
   "stat_snapshots",
   "visitor_metrics",
   "published",
+  "capsules",
 ] as const;
 
 /**

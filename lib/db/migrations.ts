@@ -104,6 +104,25 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
       `ALTER TABLE published ADD COLUMN consent_version text`,
     ],
   },
+  {
+    // Капсула времени «Цели на 2027»: игрок сам пишет 1–3 цели, запечатывает их, а вскрывает
+    // в итогах 2027. Одна капсула на игрока, режим и год. Текст видит только владелец и
+    // только после даты вскрытия. consent_*: согласие на хранение текста и редакция текста.
+    id: "004_capsules",
+    statements: [
+      `CREATE TABLE capsules (
+        user_id bigint NOT NULL,
+        ruleset text NOT NULL CHECK (ruleset IN ('osu', 'taiko', 'fruits', 'mania')),
+        year integer NOT NULL,
+        goals jsonb NOT NULL,
+        locale text NOT NULL,
+        sealed_at timestamptz NOT NULL DEFAULT now(),
+        consent_at timestamptz NOT NULL,
+        consent_version text NOT NULL,
+        PRIMARY KEY (user_id, ruleset, year)
+      )`,
+    ],
+  },
 ];
 
 /** Применяет недостающие миграции по порядку. Возвращает id применённых. */

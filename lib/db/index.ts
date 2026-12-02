@@ -6,5 +6,6 @@ export * from "./tracking";
 export * from "./snapshots";
 export * from "./metrics";
 export * from "./published";
+export * from "./capsules";
 export * from "./erase";
 export * from "./snapshot-job";
