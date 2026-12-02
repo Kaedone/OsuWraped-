@@ -13,6 +13,7 @@ export function ErrorScreen({
   title,
   body,
   note,
+  footer,
   children,
 }: {
   brand: string;
@@ -22,6 +23,8 @@ export function ErrorScreen({
   title: string;
   body: string;
   note?: string;
+  /** Подвал внутри того же фона, чтобы между экраном и подвалом не было шва. */
+  footer?: ReactNode;
   /** Кнопки. */
   children: ReactNode;
 }) {
@@ -41,6 +44,7 @@ export function ErrorScreen({
         {note && <p className="text-cream/50 text-sm">{note}</p>}
         <div className="mt-2 flex flex-wrap gap-3">{children}</div>
       </main>
+      {footer}
     </div>
   );
 }

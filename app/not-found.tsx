@@ -28,12 +28,12 @@ async function NotFoundContent() {
         frame={t.frame}
         title={t.title}
         body={t.body}
+        footer={<SiteFooter dict={dict} urlLocale={urlLocale} />}
       >
         <Link href={withLocale("/", urlLocale)} className={ERROR_BUTTON_PRIMARY}>
           {t.home}
         </Link>
       </ErrorScreen>
-      <SiteFooter dict={dict} urlLocale={urlLocale} />
     </div>
   );
 }
