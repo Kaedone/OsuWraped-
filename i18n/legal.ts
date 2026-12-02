@@ -119,7 +119,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                 [
                   "Публичная ссылка на итоговую карточку (только если ты сам её включил)",
                   "ник, аватар, цифры итоговой карточки, язык карточки, случайный код ссылки",
-                  "твоё согласие: ты сам нажимаешь «Поделиться ссылкой» (п. 1 ч. 1 ст. 6 152-ФЗ; ст. 6(1)(a) GDPR). Отозвать согласие можно, выключив ссылку",
+                  "твоё отдельное согласие на распространение: перед включением ссылки ты читаешь его текст и нажимаешь «Согласен, опубликовать» (ст. 10.1 152-ФЗ; ст. 6(1)(a) GDPR). Отозвать согласие можно, выключив ссылку",
                 ],
                 [
                   "Безопасность и работа сайта",
@@ -270,7 +270,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                 [
                   "Public link to your summary card (only if you turn it on)",
                   "username, avatar, the numbers on your summary card, card language, a random link code",
-                  'your consent: you press "Share link" yourself (Art. 6(1)(a) GDPR; Art. 6(1)(1) 152-FZ). You withdraw it by turning the link off',
+                  'your separate consent to make the data public: before the link is turned on you read its text and press "I agree, publish" (Art. 6(1)(a) GDPR; Art. 10.1 152-FZ). You withdraw it by turning the link off',
                 ],
                 ["Security and keeping the site running", "technical data", "legitimate interest"],
               ],
@@ -551,6 +551,116 @@ const TERMS: Record<Locale, LegalDoc> = {
     ],
   },
 };
+
+/**
+ * Согласие на публикацию карточки по ссылке /s/<токен>. По 152-ФЗ показ данных любому
+ * человеку это распространение: нужно отдельное согласие (ст. 10.1) с перечнем данных,
+ * целью, сроком и способом отзыва (приказ РКН № 18 от 24.02.2021). Показывается отдельным
+ * окном перед включением ссылки, с кнопкой accept. Меняешь смысл текста, подними версию:
+ * у тех, кто соглашался на старую редакцию, сервер попросит согласие заново при новой публикации.
+ */
+export const SHARE_CONSENT_VERSION = "2026-12-02";
+
+export type ShareConsentText = {
+  version: string;
+  title: string;
+  blocks: LegalBlock[];
+  accept: string;
+  cancel: string;
+};
+
+const SHARE_CONSENT: Record<Locale, Omit<ShareConsentText, "version">> = {
+  ru: {
+    title: "Согласие на публикацию карточки по ссылке",
+    blocks: [
+      {
+        p: "Я, владелец аккаунта osu! {username}, разрешаю {name} (оператор сайта {site}, {email}) сделать общедоступными мои персональные данные, перечисленные ниже: показывать их любому, у кого есть ссылка на мою итоговую карточку.",
+      },
+      { p: "Цель: показать мои итоги {year} года в osu! тем, кому я отправлю ссылку." },
+      { p: "Что будет видно по ссылке:" },
+      {
+        list: [
+          "ник в osu! и аватар;",
+          "итоговые цифры года: число игр, часы в игре, лучший скор в pp, ранг или топ-процент, любимые моды, число медалей, самая играемая карта, маппер года, тип игрока;",
+          "язык карточки.",
+        ],
+      },
+      {
+        p: "Что не публикуется: id аккаунта, страна, помесячная статистика, история ранга и сравнения с другими игроками.",
+      },
+      {
+        p: "Где: страница {site}/s/<код> и картинка карточки для превью в мессенджерах. Код случайный, его нельзя угадать, поисковики страницу не индексируют. Сайт не передаёт эти данные никому, кроме хостинга (Vercel) и базы данных, и не использует их для других целей.",
+      },
+      {
+        p: "Срок: пока я не выключу ссылку или не удалю свои данные, но не дольше {days} дней после моего последнего визита на сайт.",
+      },
+      {
+        p: "Отозвать согласие можно в любой момент: кнопкой «Выключить ссылку» на странице итогов, кнопкой «Удалить мои данные» на главной или письмом на {email}. Ссылка перестаёт открываться сразу, превью в мессенджерах пропадает в течение 5 минут. Копии, которые кто-то уже сохранил, сайт удалить не может.",
+      },
+    ],
+    accept: "Согласен, опубликовать",
+    cancel: "Отмена",
+  },
+  en: {
+    title: "Consent to publish your card by link",
+    blocks: [
+      {
+        p: "I, the owner of the osu! account {username}, allow {name} (operator of {site}, {email}) to make the personal data listed below public: to show it to anyone who has the link to my summary card.",
+      },
+      { p: "Purpose: to show my {year} in osu! to the people I send the link to." },
+      { p: "What the link shows:" },
+      {
+        list: [
+          "osu! username and avatar;",
+          "the year's headline numbers: plays, hours played, best play in pp, rank or top percent, favourite mods, medals, most played map, mapper of the year, player type;",
+          "the card's language.",
+        ],
+      },
+      {
+        p: "Not published: account id, country, monthly stats, rank history and comparisons with other players.",
+      },
+      {
+        p: "Where: the page {site}/s/<code> and the card image used for link previews in messengers. The code is random and can't be guessed, and search engines don't index the page. The site doesn't pass this data to anyone except its hosting (Vercel) and database, and doesn't use it for anything else.",
+      },
+      {
+        p: "How long: until I turn the link off or delete my data, and no longer than {days} days after my last visit to the site.",
+      },
+      {
+        p: 'You can withdraw this consent at any time: with the "Turn off link" button on your results page, the "Delete my data" button on the home page, or by email to {email}. The link stops opening right away, and messenger previews disappear within 5 minutes. The site can\'t remove copies someone has already saved.',
+      },
+    ],
+    accept: "I agree, publish",
+    cancel: "Cancel",
+  },
+};
+
+/**
+ * Текст согласия на публикацию по ссылке с подставленными данными оператора и игрока.
+ * Вызывать на сервере (данные оператора в окружении, см. legalEnv) и передать в окно согласия.
+ */
+export function getShareConsent(
+  locale: Locale,
+  vars: LegalVars & { username: string; year: number },
+): ShareConsentText {
+  const doc = SHARE_CONSENT[locale];
+  const values = {
+    ...vars,
+    year: String(vars.year),
+    days: String(INACTIVE_RETENTION_DAYS),
+  };
+  const f = (s: string) => fill(s, values, locale);
+  return {
+    version: SHARE_CONSENT_VERSION,
+    title: doc.title,
+    blocks: doc.blocks.map((b): LegalBlock => {
+      if ("p" in b) return { p: f(b.p) };
+      if ("list" in b) return { list: b.list.map(f) };
+      return b;
+    }),
+    accept: doc.accept,
+    cancel: doc.cancel,
+  };
+}
 
 const DOCS: Record<LegalKind, Record<Locale, LegalDoc>> = { privacy: PRIVACY, terms: TERMS };
 
