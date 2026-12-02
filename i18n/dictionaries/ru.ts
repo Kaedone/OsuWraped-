@@ -3,8 +3,9 @@ import type { Dictionary } from "./en";
 /** Русский словарь. Форма та же, что у английского: TypeScript проверит, что ключи совпадают. */
 export const ru: Dictionary = {
   meta: {
-    title: "Reverse Arrow: твой год в osu! 2026",
-    description: "Переиграй свой год. Твой 2026 в osu! в виде сторис, которой можно поделиться.",
+    title: "Reverse Arrow: итоги года в osu! 2026",
+    description:
+      "Переиграй свой год. Итоги 2026 в osu!: сыгранные карты, часы в игре, лучший скор, моды, маппер года и ранг. Войди через osu! и поделись сторис.",
   },
   brand: {
     name: "Reverse Arrow",

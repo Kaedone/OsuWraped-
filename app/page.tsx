@@ -10,14 +10,17 @@ import { AccountActions } from "@/app/_components/AccountActions";
 import { Logo, SliderMotif } from "@/app/_components/Motif";
 import { HtmlLang } from "@/app/_components/HtmlLang";
 import { localizedMetadata } from "@/app/_lib/metadata";
+import { seoMetadata } from "@/app/_lib/seo";
+import { SiteJsonLd } from "@/app/_components/SiteJsonLd";
 import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
 import { ConsentLine, SiteFooter } from "@/app/_components/SiteFooter";
 
 /** Страница итогов (T9). */
 const YEAR_PATH = "/year";
 
-export function generateMetadata(): Promise<Metadata> {
-  return localizedMetadata();
+export async function generateMetadata({ searchParams }: PageProps<"/">): Promise<Metadata> {
+  const [base, seo] = await Promise.all([localizedMetadata(), seoMetadata("/", searchParams)]);
+  return { ...base, ...seo };
 }
 
 type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] };
@@ -43,6 +46,7 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
   return (
     <div lang={locale} className="ra-grain relative flex flex-1 flex-col overflow-hidden">
       <HtmlLang locale={locale} />
+      <SiteJsonLd dict={dict} locale={locale} />
       {/* Слайдер в правом верхнем углу, в коробке 9:16, чтобы не растягивался; над заголовком, не под текстом. */}
       <div
         aria-hidden="true"
