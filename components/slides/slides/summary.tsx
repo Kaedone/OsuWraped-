@@ -2,7 +2,8 @@ import { capitalize } from "../format";
 import { initials, summaryStats } from "../summary-stats";
 import { ShareButtons } from "./share-button";
 import type { SlideProps } from "./types";
-import { Avatar, css, Mark, rise, Slide, Slider } from "./ui";
+import { fill } from "@/i18n";
+import { Avatar, css, Mark, PlayLinks, rise, Slide, Slider } from "./ui";
 
 /**
  * Итог: та же карточка, что уходит картинкой 1080×1920 (components/card), плюс кнопки.
@@ -64,6 +65,14 @@ export function SummarySlide({ data, dict, locale, ui, onRestart, cardUrl }: Sli
         />
       ) : (
         restart && <div className={`${css.btns} ${rise(2)}`}>{restart}</div>
+      )}
+      {data.topPlays && (
+        <PlayLinks
+          step={3}
+          compact
+          beatmapId={data.topPlays.best.map.beatmapId}
+          label={fill(ui.playTopAgain, { title: data.topPlays.best.map.title }, locale)}
+        />
       )}
     </Slide>
   );

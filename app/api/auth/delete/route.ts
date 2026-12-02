@@ -6,9 +6,10 @@ import { signOut } from "@/lib/auth/sign-out";
 import { LOCALE_PARAM, isLocale, withLocale } from "@/i18n/locales";
 
 /**
- * «Удалить мои данные»: POST из формы. Отзывает токен osu!, стирает всё про игрока
- * (lib/db/erase.ts: сессии, кэш, снимки, метрики, публикации) и ведёт на /?deleted=1.
+ * «Удалить мои данные»: POST из формы. Стирает всё про игрока одной транзакцией
+ * (lib/db/erase.ts), потом по возможности отзывает токен osu! и ведёт на /?deleted=1.
  * Без входа: /?auth=expired, удалять можно только свои данные.
+ * Сбой базы: ничего не удалено, cookie не трогаем, ведём на /?deleted=failed с объяснением.
  */
 export async function POST(request: NextRequest) {
   await connection();
@@ -16,14 +17,20 @@ export async function POST(request: NextRequest) {
   if (!isSameOrigin(request, appUrl)) return new NextResponse("Forbidden", { status: 403 });
   const lang = request.nextUrl.searchParams.get(LOCALE_PARAM); // ?lang из адреса главной
   const urlLocale = isLocale(lang) ? lang : null;
+  const to = (path: string) =>
+    NextResponse.redirect(new URL(withLocale(path, urlLocale), appUrl), 303);
 
-  const deps = authDeps();
-  const session = await loadSession(deps, request.cookies.get(SESSION_COOKIE)?.value);
-  if (!session)
-    return NextResponse.redirect(new URL(withLocale("/?auth=expired", urlLocale), appUrl), 303);
+  try {
+    const deps = authDeps();
+    const session = await loadSession(deps, request.cookies.get(SESSION_COOKIE)?.value);
+    if (!session) return to("/?auth=expired");
+    await signOut(deps, session, { eraseData: true });
+  } catch (err) {
+    console.error("[auth/delete] erase failed, nothing deleted", err);
+    return to("/?deleted=failed");
+  }
 
-  await signOut(deps, session, { eraseData: true });
-  const res = NextResponse.redirect(new URL(withLocale("/?deleted=1", urlLocale), appUrl), 303);
+  const res = to("/?deleted=1");
   res.cookies.delete({ name: SESSION_COOKIE, path: "/" });
   res.cookies.delete({ name: USERNAME_COOKIE, path: "/" });
   return res;

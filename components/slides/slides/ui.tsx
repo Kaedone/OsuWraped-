@@ -180,3 +180,39 @@ export function Avatar({
     </div>
   );
 }
+
+/** Ссылки на карту: страница на osu.ppy.sh и (только на ПК) сразу в клиенте osu!. */
+export function mapUrls(beatmapId: number) {
+  return { web: `https://osu.ppy.sh/b/${beatmapId}`, client: `osu://b/${beatmapId}` };
+}
+
+export function PlayLinks({
+  beatmapId,
+  label,
+  clientLabel,
+  step = 4,
+  compact = false,
+}: {
+  beatmapId: number;
+  label: string;
+  /** Без него ссылки «Открыть в osu!» нет (на итоге и так тесно). */
+  clientLabel?: string;
+  step?: 1 | 2 | 3 | 4;
+  /** Текстовая ссылка вместо кнопок: для итогового слайда, где мало места. */
+  compact?: boolean;
+}) {
+  const url = mapUrls(beatmapId);
+  return (
+    <div className={`${s.play} ${compact ? s.playText : ""} ${rise(step)}`}>
+      <a href={url.web} target="_blank" rel="noopener noreferrer" className={s.a}>
+        {compact ? "▶ " : ""}
+        {label} ↗
+      </a>
+      {clientLabel && (
+        <a href={url.client} className={`${s.b} ${s.desk}`}>
+          {clientLabel}
+        </a>
+      )}
+    </div>
+  );
+}

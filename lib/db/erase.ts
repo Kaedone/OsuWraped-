@@ -12,12 +12,16 @@ export const USER_TABLES = [
 
 /**
  * «Выйти и удалить мои данные»: стирает сессии, кэш, снимки, метрики и публикации игрока.
- * Повторный вызов безопасен.
+ * Всё или ничего (одна транзакция). Повторный вызов безопасен.
  */
 export async function deleteAllUserData(db: Db, userId: number): Promise<void> {
-  for (const table of USER_TABLES) {
-    await db.query(`DELETE FROM ${table} WHERE user_id = $1`, [userId]);
-  }
+  // Одной транзакцией: при сбое посередине не остаётся «полуудалённого» игрока.
+  await db.transaction(
+    USER_TABLES.map((table) => ({
+      text: `DELETE FROM ${table} WHERE user_id = $1`,
+      params: [userId],
+    })),
+  );
 }
 
 /**
