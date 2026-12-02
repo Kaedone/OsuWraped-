@@ -93,6 +93,22 @@ export const en = {
     retry: "Try again",
     dismiss: "Close",
   },
+  notFound: {
+    code: "404",
+    frame: "Miss",
+    title: "This page doesn't exist",
+    body: "Missed. Go train your aim.",
+    home: "Back home",
+  },
+  crash: {
+    frame: "Fail",
+    comboLabel: "combo",
+    soundHint: "Tap the combo to hear it break",
+    title: "Combo broken",
+    body: "Something went wrong on our side, not yours. Try again, it usually works on the second go.",
+    retry: "Try again",
+    home: "Back home",
+  },
   reliability: {
     estimate: "about",
     all_time: "all-time",
