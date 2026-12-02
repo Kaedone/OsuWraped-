@@ -10,6 +10,16 @@ export async function createTestDb(): Promise<Db> {
   const db: Db = {
     query: async <T>(text: string, params: unknown[] = []) =>
       (await pool.query(text, params)).rows as T[],
+    // pg-mem не держит транзакции через пул, поэтому откат делаем снимком всей базы.
+    transaction: async (statements) => {
+      const backup = mem.backup();
+      try {
+        for (const s of statements) await pool.query(s.text, s.params ?? []);
+      } catch (err) {
+        backup.restore();
+        throw err;
+      }
+    },
   };
   await runMigrations(db);
   return db;

@@ -60,7 +60,13 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
         {error ? (
           <AuthNotice error={error} dict={dict} />
         ) : (
-          <Hero dict={dict} locale={locale} user={user} deleted={!!deleted && !user} />
+          <Hero
+            dict={dict}
+            locale={locale}
+            user={user}
+            deleted={!!deleted && deleted !== "failed" && !user}
+            deleteFailed={deleted === "failed" && !!user}
+          />
         )}
       </main>
 
@@ -74,11 +80,14 @@ function Hero({
   locale,
   user,
   deleted,
+  deleteFailed,
 }: {
   dict: Dictionary;
   locale: Locale;
   user: CurrentUser | null;
   deleted: boolean;
+  /** «Удалить мои данные» не сработало: ничего не удалено, игрок всё ещё вошёл. */
+  deleteFailed: boolean;
 }) {
   return (
     <>
@@ -94,6 +103,11 @@ function Hero({
 
       {user ? (
         <div className="flex flex-col items-start gap-6">
+          {deleteFailed && (
+            <p role="alert" className="text-apricot max-w-md font-semibold">
+              {dict.home.deleteFailed}
+            </p>
+          )}
           <div className="flex flex-col gap-1">
             <p className="font-display text-2xl">
               {user.username
