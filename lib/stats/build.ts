@@ -26,7 +26,7 @@ import { CALC_VERSION, type WrappedInput } from "./input";
 export const SHORT_VERSION_PLAYS = 50;
 
 /** Слайды, которые остаются в короткой версии. */
-const SHORT_SLIDES: ReadonlySet<SlideId> = new Set(["intro", "plays", "summary"]);
+const SHORT_SLIDES: ReadonlySet<SlideId> = new Set(["intro", "plays", "capsule", "summary"]);
 
 /**
  * Главная функция T4: сырые ответы API → WrappedData.
@@ -79,6 +79,7 @@ export function buildWrapped(input: WrappedInput): WrappedData {
     rank: blocks.rank != null,
     medals: blocks.medals != null,
     archetype: blocks.archetype != null,
+    capsule: true,
     summary: true,
   };
   const slides = SLIDE_IDS.filter((s) => has[s] && (!isShortVersion || SHORT_SLIDES.has(s)));

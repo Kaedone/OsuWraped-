@@ -122,6 +122,11 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                   "твоё отдельное согласие на распространение: перед включением ссылки ты читаешь его текст и нажимаешь «Согласен, опубликовать» (ст. 10.1 152-ФЗ; ст. 6(1)(a) GDPR). Отозвать согласие можно, выключив ссылку",
                 ],
                 [
+                  "Капсула времени «Цели на 2027» (только если ты сам её запечатал)",
+                  "id, текст целей (до 3 по 80 знаков), дата запечатывания, язык",
+                  "твоё согласие на хранение текста: перед запечатыванием ты читаешь его и нажимаешь «Согласен, запечатать» (ст. 9 152-ФЗ; ст. 6(1)(a) GDPR). Отозвать можно кнопкой «Достать бутылку и удалить»",
+                ],
+                [
                   "Безопасность и работа сайта",
                   "технические данные",
                   "законный интерес; ст. 19 152-ФЗ",
@@ -130,7 +135,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             },
           },
           {
-            p: "Мы не продаём данные, не показываем рекламу, не используем аналитику и трекеры. Решений, которые юридически на тебя влияют, автоматически не принимаем. Чужие итоги сайт не показывает. Исключение одно: если ты сам включишь ссылку на свою итоговую карточку, её увидит любой, у кого есть ссылка. По ссылке видно только карточку: ник, аватар и итоговые цифры года (игры, часы, лучший скор в pp, ранг, любимые моды, медали, карта и маппер года, тип игрока). Помесячная статистика, история ранга и сравнения с другими игроками туда не попадают. Ссылка содержит случайный код, её нельзя угадать, и поисковики её не индексируют.",
+            p: "Мы не продаём данные, не показываем рекламу, не используем аналитику и трекеры. Решений, которые юридически на тебя влияют, автоматически не принимаем. Чужие итоги сайт не показывает. Исключение одно: если ты сам включишь ссылку на свою итоговую карточку, её увидит любой, у кого есть ссылка. По ссылке видно только карточку: ник, аватар и итоговые цифры года (игры, часы, лучший скор в pp, ранг, любимые моды, медали, карта и маппер года, тип игрока). Помесячная статистика, история ранга и сравнения с другими игроками туда не попадают. Ссылка содержит случайный код, её нельзя угадать, и поисковики её не индексируют. Цели из капсулы времени никто не видит, кроме тебя: ни на ссылке, ни на карточке их нет, а до вскрытия в итогах 2027 их не видишь и ты.",
           },
         ],
       },
@@ -143,6 +148,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
               "готовые итоги: 24 часа, потом пересчитываются;",
               "снимки статистики и показатели для сравнений: пока ты пользуешься сайтом; удаляются через {days} дней после последнего визита;",
               "публичная ссылка на карточку: пока ты её не выключишь или не удалишь свои данные; удаляется и через {days} дней после последнего визита вместе с остальными данными;",
+              "капсула времени: до вскрытия в итогах 2027 или пока ты её не достанешь и не удалишь; стирается и через {days} дней после последнего визита вместе с остальными данными, так что зайди на сайт в течение 2027 года, и она дождётся;",
               "технические журналы хостинга: по правилам хостинга, обычно не дольше 30 дней.",
             ],
           },
@@ -174,7 +180,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             p: "Ты можешь узнать, какие данные о тебе хранятся, исправить их, возразить против обработки или потребовать удаления (ст. 14, 20, 21 152-ФЗ; ст. 15–21 GDPR).",
           },
           {
-            p: "Быстрее всего удалить всё кнопкой «Удалить мои данные» на главной: она сразу стирает сессии, итоги, снимки, показатели и публичную ссылку. Также можно отозвать доступ приложения в настройках osu! (Settings → OAuth).",
+            p: "Быстрее всего удалить всё кнопкой «Удалить мои данные» на главной: она сразу стирает сессии, итоги, снимки, показатели, публичную ссылку и капсулу времени. Также можно отозвать доступ приложения в настройках osu! (Settings → OAuth).",
           },
           {
             p: "Выключить ссылку на карточку можно в любой момент кнопкой на странице итогов: после этого она перестаёт открываться сразу, а превью в мессенджерах пропадает в течение 5 минут. Копии, которые кто-то уже сохранил или переслал как картинку, мы удалить не можем.",
@@ -272,12 +278,17 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                   "username, avatar, the numbers on your summary card, card language, a random link code",
                   'your separate consent to make the data public: before the link is turned on you read its text and press "I agree, publish" (Art. 6(1)(a) GDPR; Art. 10.1 152-FZ). You withdraw it by turning the link off',
                 ],
+                [
+                  'Time capsule "Goals for 2027" (only if you seal it yourself)',
+                  "user id, the text of your goals (up to 3, 80 characters each), the sealing date, language",
+                  'your consent to store the text: before sealing you read it and press "I agree, seal" (Art. 6(1)(a) GDPR; Art. 9 152-FZ). You withdraw it with the "Take the bottle out and delete" button',
+                ],
                 ["Security and keeping the site running", "technical data", "legitimate interest"],
               ],
             },
           },
           {
-            p: "We do not sell data, show ads, or use analytics or trackers. We make no automated decisions with legal effect on you. The site never shows other players' results, with one exception: if you turn on a link to your own summary card, anyone with that link can see it. The link shows only the card: your username, avatar and the year's headline numbers (plays, hours, best play in pp, rank, favourite mods, medals, map and mapper of the year, player type). Monthly stats, rank history and comparisons with other players are not included. The link contains a random code, can't be guessed, and is not indexed by search engines.",
+            p: "We do not sell data, show ads, or use analytics or trackers. We make no automated decisions with legal effect on you. The site never shows other players' results, with one exception: if you turn on a link to your own summary card, anyone with that link can see it. The link shows only the card: your username, avatar and the year's headline numbers (plays, hours, best play in pp, rank, favourite mods, medals, map and mapper of the year, player type). Monthly stats, rank history and comparisons with other players are not included. The link contains a random code, can't be guessed, and is not indexed by search engines. Nobody but you can see the goals in your time capsule: they are not on the link or the card, and until it opens in the 2027 recap you can't see them either.",
           },
         ],
       },
@@ -290,6 +301,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
               "computed results: 24 hours, then recalculated;",
               "statistics snapshots and comparison figures: while you use the site; deleted {days} days after your last visit;",
               "public card link: until you turn it off or delete your data; it is also removed {days} days after your last visit together with everything else;",
+              "time capsule: until it opens in the 2027 recap or until you take it out and delete it; it is also erased {days} days after your last visit together with everything else, so visit the site during 2027 and it will wait for you;",
               "hosting logs: per the hosting provider's policy, usually no more than 30 days.",
             ],
           },
@@ -321,7 +333,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             p: "You can access, correct, erase or export your data and object to processing (Arts. 15–21 GDPR; Arts. 14, 20, 21 of 152-FZ).",
           },
           {
-            p: 'The fastest way to erase everything is the "Delete my data" button on the home page, which immediately removes sessions, results, snapshots, comparison figures and your public card link. You can also revoke the app in your osu! settings (Settings → OAuth).',
+            p: 'The fastest way to erase everything is the "Delete my data" button on the home page, which immediately removes sessions, results, snapshots, comparison figures, your public card link and your time capsule. You can also revoke the app in your osu! settings (Settings → OAuth).',
           },
           {
             p: "You can turn the card link off at any time with the button on your results page. It stops opening right away, and link previews in messengers disappear within 5 minutes. We can't remove copies that someone has already saved or forwarded as an image.",
@@ -651,6 +663,87 @@ export function getShareConsent(
   const f = (s: string) => fill(s, values, locale);
   return {
     version: SHARE_CONSENT_VERSION,
+    title: doc.title,
+    blocks: doc.blocks.map((b): LegalBlock => {
+      if ("p" in b) return { p: f(b.p) };
+      if ("list" in b) return { list: b.list.map(f) };
+      return b;
+    }),
+    accept: doc.accept,
+    cancel: doc.cancel,
+  };
+}
+
+/**
+ * Согласие на хранение текста капсулы времени («Цели на 2027»). Это не публикация: текст
+ * видит только игрок и только в итогах 2027. Показывается окном перед запечатыванием.
+ * Меняешь смысл текста, подними версию.
+ */
+export const CAPSULE_CONSENT_VERSION = "2026-12-02";
+
+const CAPSULE_CONSENT: Record<Locale, Omit<ShareConsentText, "version">> = {
+  ru: {
+    title: "Согласие на хранение капсулы времени",
+    blocks: [
+      {
+        p: "Я, владелец аккаунта osu! {username}, разрешаю {name} (оператор сайта {site}, {email}) хранить текст моих целей на 2027 год, который я написал в капсуле времени.",
+      },
+      {
+        p: "Цель: запечатать цели сейчас и показать их мне в итогах 2027 года, когда бутылка вскроется (запуск 20 декабря 2027).",
+      },
+      {
+        p: "Что хранится: id моего аккаунта osu!, текст целей (до 3 по 80 знаков), дата запечатывания и язык. Пишу только то, что готов доверить сайту: не надо вписывать пароли, контакты и чужие личные данные.",
+      },
+      {
+        p: "Кто видит: только я, и только после вскрытия. До этого текст не видит никто, в том числе я сам. Цели не попадают ни в публичную ссылку, ни в карточку для шеринга. Сайт не передаёт их никому, кроме хостинга (Vercel) и базы данных ({db}), и не использует для других целей.",
+      },
+      {
+        p: "Срок: до вскрытия в итогах 2027 или пока я не достану бутылку и не удалю её, но не дольше {days} дней после моего последнего визита на сайт. Чтобы капсула дождалась, мне нужно зайти на сайт в течение 2027 года.",
+      },
+      {
+        p: "Отозвать согласие можно в любой момент: кнопкой «Достать бутылку и удалить» на слайде капсулы, кнопкой «Удалить мои данные» на главной или письмом на {email}. Текст удаляется сразу и насовсем.",
+      },
+    ],
+    accept: "Согласен, запечатать",
+    cancel: "Отмена",
+  },
+  en: {
+    title: "Consent to store your time capsule",
+    blocks: [
+      {
+        p: "I, the owner of the osu! account {username}, allow {name} (operator of {site}, {email}) to store the text of my goals for 2027 that I wrote in the time capsule.",
+      },
+      {
+        p: "Purpose: to seal my goals now and show them to me in the 2027 recap when the bottle opens (launch on 20 December 2027).",
+      },
+      {
+        p: "What is stored: my osu! account id, the text of my goals (up to 3, 80 characters each), the sealing date and language. I will only write what I am happy to trust the site with: no passwords, contact details or other people's personal data.",
+      },
+      {
+        p: "Who sees it: only me, and only after it opens. Until then nobody can see the text, including me. The goals never appear on the public link or the share card. The site doesn't pass them to anyone except its hosting (Vercel) and database ({db}), and doesn't use them for anything else.",
+      },
+      {
+        p: "How long: until it opens in the 2027 recap or until I take the bottle out and delete it, and no longer than {days} days after my last visit to the site. For the capsule to wait for me, I need to visit the site during 2027.",
+      },
+      {
+        p: 'You can withdraw this consent at any time: with the "Take the bottle out and delete" button on the capsule slide, the "Delete my data" button on the home page, or by email to {email}. The text is erased immediately and for good.',
+      },
+    ],
+    accept: "I agree, seal it",
+    cancel: "Cancel",
+  },
+};
+
+/** Текст согласия на хранение капсулы с подставленными данными оператора и игрока. */
+export function getCapsuleConsent(
+  locale: Locale,
+  vars: LegalVars & { username: string; year: number },
+): ShareConsentText {
+  const doc = CAPSULE_CONSENT[locale];
+  const values = { ...vars, year: String(vars.year), days: String(INACTIVE_RETENTION_DAYS) };
+  const f = (s: string) => fill(s, values, locale);
+  return {
+    version: CAPSULE_CONSENT_VERSION,
     title: doc.title,
     blocks: doc.blocks.map((b): LegalBlock => {
       if ("p" in b) return { p: f(b.p) };

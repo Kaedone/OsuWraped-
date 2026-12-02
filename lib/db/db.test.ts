@@ -17,6 +17,7 @@ import { touchTrackedUser } from "./tracking";
 import { getSnapshots, insertSnapshot, listUsersDueForSnapshot } from "./snapshots";
 import { MIN_PERCENTILE_SAMPLE, getPercentile, upsertVisitorMetrics } from "./metrics";
 import { isPublished, listPublished, setPublished } from "./published";
+import { sealCapsule } from "./capsules";
 import { USER_TABLES, deleteAllUserData, purgeInactiveUsers } from "./erase";
 import { runSnapshotJob } from "./snapshot-job";
 
@@ -310,6 +311,12 @@ describe("deleteAllUserData", () => {
       { plays: 1, hours: 1, newTop200: 1, medals: 1 },
     );
     await setPublished(db, { userId, ruleset: "osu", year: 2026 }, true);
+    await sealCapsule(
+      db,
+      { userId, ruleset: "osu", year: 2026 },
+      { goals: ["Ранг выше #10 000"], locale: "ru", consentVersion: "test" },
+      NOW,
+    );
   }
 
   async function usersIn(table: string): Promise<number[]> {

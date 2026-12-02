@@ -67,6 +67,7 @@ async function Wrapped({ searchParams }: { searchParams: Promise<WrappedSearchPa
           data={result.data}
           locale={locale}
           cardUrl={`/api/card?ruleset=${result.data.ruleset}`}
+          capsuleUrl={`/api/capsule?ruleset=${result.data.ruleset}`}
         />
       )}
     </>

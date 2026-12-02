@@ -52,6 +52,7 @@ const ru = {
     rank: "Ранг",
     medals: "Медали",
     archetype: "Тип игрока",
+    capsule: "Капсула времени",
     summary: "Итог",
   } satisfies Record<SlideId, string>,
 };
@@ -103,6 +104,7 @@ const en: PlayerStrings = {
     rank: "Rank",
     medals: "Medals",
     archetype: "Player type",
+    capsule: "Time capsule",
     summary: "Summary",
   },
 };

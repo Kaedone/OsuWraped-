@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { SlideId } from "@/types";
 import { ArchetypeSlide } from "./slides/archetype";
+import { CapsuleSlide } from "./slides/capsule";
 import { IntroSlide } from "./slides/intro";
 import { FavouritesSlide, MostPlayedSlide } from "./slides/maps";
 import { MedalsSlide } from "./slides/medals";
@@ -17,9 +18,11 @@ export interface SlideDef {
   Component: ComponentType<SlideProps>;
   /** Сколько слайд висит до автоперехода, мс. */
   durationMs: number;
+  /** Слайд без таймера: листает сам игрок (поля ввода, анимация запечатывания). */
+  manual?: boolean;
 }
 
-/** Все 13 слайдов. Порядок показа задаёт `WrappedData.slides`, а не этот объект. */
+/** Все 14 слайдов. Порядок показа задаёт `WrappedData.slides`, а не этот объект. */
 export const SLIDES: Record<SlideId, SlideDef> = {
   intro: { Component: IntroSlide, durationMs: SLIDE_MS },
   plays: { Component: PlaysSlide, durationMs: SLIDE_MS },
@@ -33,5 +36,6 @@ export const SLIDES: Record<SlideId, SlideDef> = {
   rank: { Component: RankSlide, durationMs: SLIDE_MS },
   medals: { Component: MedalsSlide, durationMs: SLIDE_MS },
   archetype: { Component: ArchetypeSlide, durationMs: SLIDE_MS },
+  capsule: { Component: CapsuleSlide, durationMs: SLIDE_MS, manual: true },
   summary: { Component: SummarySlide, durationMs: SLIDE_MS },
 };

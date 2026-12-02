@@ -65,6 +65,7 @@ export const SLIDE_COLORS: Record<SlideId, SlideColors> = {
   rank: raspberry,
   medals: peach,
   archetype: { bg: "wine", ink: "cream", acc: "rose", acc2: "apricot" },
+  capsule: cream,
   summary: { bg: "wine", ink: "cream", acc: "rose", acc2: "apricot" },
 };
 

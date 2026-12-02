@@ -566,3 +566,217 @@
     transform: translateX(-110%) rotate(-4deg);
   }
 }
+
+/* Капсула времени «Цели на 2027» (slides/capsule.tsx) */
+.ra-s-capForm {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  margin-top: 3.4cqw;
+}
+.ra-s-capForm input,
+.ra-s-capForm select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0.6cqw solid color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 2cqw;
+  background: color-mix(in srgb, var(--bg) 82%, var(--ink));
+  color: var(--ink);
+  padding: 2.8cqw 3cqw;
+  font: 600 max(16px, 4.2cqw) / 1.2 var(--ra-font-text);
+}
+.ra-s-capForm input::placeholder {
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.ra-s-capForm input:focus,
+.ra-s-capForm select:focus {
+  outline: 0.7cqw solid var(--acc);
+  outline-offset: 0;
+}
+.ra-s-capForm select {
+  cursor: pointer;
+  font-weight: 500;
+}
+.ra-s-capForm .ra-s-btns {
+  margin-top: 1cqw;
+}
+
+/* Море: задняя волна за бутылкой, передняя перед ней */
+.ra-s-slide > .ra-s-capWaves {
+  position: absolute;
+  left: -10cqw;
+  bottom: 0;
+  width: 120cqw;
+  height: 22cqw;
+  pointer-events: none;
+}
+.ra-s-slide > .ra-s-capWaveBack {
+  z-index: 0;
+  bottom: 5cqw;
+  fill: color-mix(in srgb, var(--acc) 38%, transparent);
+}
+.ra-s-slide > .ra-s-capWaveFront {
+  z-index: 3;
+  height: 16cqw;
+  fill: var(--acc2);
+}
+
+/* Бутылка: внизу по центру; после запечатывания уплывает к горизонту вправо */
+.ra-s-slide > .ra-s-capBottle {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 9cqw;
+  width: 20cqw;
+  transform: translateX(-50%);
+  transform-origin: 50% 90%;
+  pointer-events: none;
+}
+.ra-s-capBottle svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ra-s-slide > .ra-s-capBottle[data-phase="sealed"] {
+  transform: translateX(calc(-50% + 27cqw)) translateY(-8cqw) scale(0.46) rotate(-14deg);
+}
+.ra-s-capGlass {
+  fill: color-mix(in srgb, var(--ink) 8%, transparent);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.ra-s-capShine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 35%, transparent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.ra-s-capScroll {
+  opacity: 0;
+}
+.ra-s-capScroll rect {
+  fill: var(--acc2);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.ra-s-capScroll path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.ra-s-capCork {
+  fill: var(--acc);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  opacity: 0;
+}
+.ra-s-capBottle[data-phase="sealed"] .ra-s-capCork,
+.ra-s-capBottle[data-phase="sealed"] .ra-s-capScroll {
+  opacity: 1;
+}
+
+/* Согласие поверх слайда */
+.ra-s-slide > .ra-s-capConsent {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow-y: auto;
+  padding: 15cqw 7cqw 8cqw;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 3.5cqw/1.4 var(--ra-font-text);
+}
+.ra-s-capConsent p {
+  margin: 0 0 2cqw;
+}
+.ra-s-capConsent ul {
+  margin: 0 0 2cqw;
+  padding-left: 5cqw;
+}
+.ra-s-capConsent .ra-s-capConsentTitle {
+  font: 400 6cqw/1.1 var(--ra-font-display);
+  margin-bottom: 3cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ra-s-slide > .ra-s-capWaveFront {
+    animation: ra-s-drift 7s ease-in-out infinite alternate;
+  }
+  .ra-s-slide > .ra-s-capWaveBack {
+    animation: ra-s-drift 9s ease-in-out infinite alternate-reverse;
+  }
+  .ra-s-slide > .ra-s-capBottle:not([data-phase="sealing"], [data-phase="sealed"]) {
+    animation: ra-s-bob 4s ease-in-out infinite;
+  }
+  .ra-s-slide > .ra-s-capBottle[data-phase="sealed"] {
+    animation: ra-s-bob-away 4.5s ease-in-out infinite;
+  }
+  .ra-s-slide > .ra-s-capBottle[data-phase="sealing"] {
+    animation: ra-s-sail 1.7s 1.7s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+  .ra-s-capBottle[data-phase="sealing"] .ra-s-capScroll {
+    animation: ra-s-scroll-in 1.2s 0.1s cubic-bezier(0.4, 0, 0.6, 1) both;
+  }
+  .ra-s-capBottle[data-phase="sealing"] .ra-s-capCork {
+    animation: ra-s-cork 0.5s 1.2s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+}
+@keyframes ra-s-drift {
+  from {
+    transform: translateX(-4cqw);
+  }
+  to {
+    transform: translateX(4cqw);
+  }
+}
+@keyframes ra-s-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-1.6cqw) rotate(3deg);
+  }
+}
+@keyframes ra-s-bob-away {
+  0%,
+  100% {
+    transform: translateX(calc(-50% + 27cqw)) translateY(-8cqw) scale(0.46) rotate(-14deg);
+  }
+  50% {
+    transform: translateX(calc(-50% + 27cqw)) translateY(-9.4cqw) scale(0.46) rotate(-8deg);
+  }
+}
+@keyframes ra-s-scroll-in {
+  from {
+    opacity: 1;
+    transform: translateY(-90px) rotate(-12deg);
+  }
+  70% {
+    transform: translateY(-4px) rotate(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ra-s-cork {
+  from {
+    opacity: 1;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ra-s-sail {
+  from {
+    transform: translateX(-50%) rotate(0);
+  }
+  to {
+    transform: translateX(calc(-50% + 27cqw)) translateY(-8cqw) scale(0.46) rotate(-14deg);
+  }
+}

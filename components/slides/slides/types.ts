@@ -9,6 +9,8 @@ export interface SlideProps {
   ui: PlayerStrings;
   /** Адрес картинки для шеринга (/api/card…). Без него кнопки «Поделиться» нет. */
   cardUrl?: string;
+  /** Адрес API капсулы времени (/api/capsule?ruleset=…). Без него слайд только картинка. */
+  capsuleUrl?: string;
   /** Начать историю сначала (кнопка на последнем слайде). */
   onRestart?: () => void;
 }

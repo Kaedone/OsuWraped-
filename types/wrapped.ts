@@ -40,7 +40,8 @@ export const SLIDE_IDS = [
   "rank", // 10
   "medals", // 11
   "archetype", // 12
-  "summary", // 13
+  "capsule", // 13: капсула времени (цели на 2027), только в плеере со входом
+  "summary", // 14
 ] as const;
 export type SlideId = (typeof SLIDE_IDS)[number];
 
