@@ -1,13 +1,19 @@
-import type { Dictionary } from "@/i18n";
+import { withLocale, type Dictionary, type Locale } from "@/i18n";
 
 /**
  * «Выйти» и «Удалить мои данные»: обычные POST-формы на роуты входа, работают без JS.
  * Удаление прячем за раскрывашкой с пояснением, чтобы его нельзя было нажать случайно.
  */
-export function AccountActions({ dict }: { dict: Dictionary }) {
+export function AccountActions({
+  dict,
+  urlLocale,
+}: {
+  dict: Dictionary;
+  urlLocale?: Locale | null;
+}) {
   return (
     <div className="flex flex-col items-start gap-4 text-sm">
-      <form action="/api/auth/logout" method="post">
+      <form action={withLocale("/api/auth/logout", urlLocale)} method="post">
         <button
           type="submit"
           className="bg-cream/10 text-cream hover:bg-cream/20 min-h-11 rounded-2xl px-5 font-semibold transition-colors"
@@ -21,7 +27,7 @@ export function AccountActions({ dict }: { dict: Dictionary }) {
         </summary>
         <div className="bg-card mt-3 flex flex-col items-start gap-3 rounded-2xl px-4 py-4">
           <p className="text-cream/80">{dict.home.deleteExplain}</p>
-          <form action="/api/auth/delete" method="post">
+          <form action={withLocale("/api/auth/delete", urlLocale)} method="post">
             <button
               type="submit"
               className="bg-raspberry text-cream min-h-11 rounded-2xl px-5 font-extrabold transition-colors hover:bg-[#d23c5a]"

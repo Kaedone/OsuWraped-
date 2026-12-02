@@ -6,8 +6,9 @@
  */
 export const en = {
   meta: {
-    title: "Reverse Arrow: your osu! year 2026",
-    description: "Play back your year. Your 2026 in osu! as a story you can share.",
+    title: "Reverse Arrow: your osu! 2026 year in review",
+    description:
+      "Play back your year. Your osu! 2026 recap: maps played, hours, top play, mods, mapper of the year and rank. Sign in with osu! and share the story.",
   },
   brand: {
     name: "Reverse Arrow",
@@ -40,6 +41,8 @@ export const en = {
     consentTerms: "Terms of Use",
     consentPrivacy: "Privacy Policy",
     deleted: "Done. Your data has been deleted.",
+    deleteFailed:
+      "We couldn't delete your data: the server didn't respond. Nothing was erased and you are still signed in. Please try again in a minute.",
   },
   legal: {
     back: "Home",
