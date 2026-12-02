@@ -49,7 +49,7 @@ export function ErrorScreen({
 function MissedSlider() {
   return (
     <svg
-      className="ra-slider opacity-60"
+      className="ra-slider opacity-25"
       viewBox="0 0 100 177.8"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
