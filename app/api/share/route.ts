@@ -1,5 +1,5 @@
 import { NextResponse, connection, type NextRequest } from "next/server";
-import { isLocale } from "@/i18n";
+import { isLocale, withLocale } from "@/i18n";
 import { getRequestLocale } from "@/i18n/server";
 import { getCurrentSession, isSameOrigin } from "@/lib/auth/server";
 import { getDb } from "@/lib/db/client";
@@ -24,7 +24,11 @@ function json(body: unknown, status = 200) {
 
 function view(appUrl: string, share: SharedCard | null) {
   return share
-    ? { shared: true, url: `${appUrl}${sharePath(share.token)}`, publishedAt: share.publishedAt }
+    ? {
+        shared: true,
+        url: `${appUrl}${withLocale(sharePath(share.token), isLocale(share.locale) ? share.locale : null)}`,
+        publishedAt: share.publishedAt,
+      }
     : { shared: false, url: null, publishedAt: null };
 }
 

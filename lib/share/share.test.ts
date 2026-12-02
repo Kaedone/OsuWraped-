@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { summaryStats } from "@/components/slides/summary-stats";
 import { putCachedWrapped } from "@/lib/db/cache";
 import type { Db } from "@/lib/db/client";
-import { deleteAllUserData } from "@/lib/db/erase";
+import { deleteAllUserData, purgeInactiveUsers } from "@/lib/db/erase";
+import { touchTrackedUser } from "@/lib/db/tracking";
 import { createTestDb } from "@/lib/db/test-db";
 import { CALC_VERSION } from "@/lib/stats";
 import { allMocks } from "@/mocks/wrapped";
@@ -110,6 +111,17 @@ describe("публикация", () => {
     const share = await shareMyYear(db, KEY, { locale: "ru", now: NOW });
     await deleteAllUserData(db, KEY.userId);
     expect(await loadShared(db, share!.token)).toBeNull();
+    // Строки нет вовсе: ни токена, ни снимка карточки, ни языка.
+    expect(await db.query(`SELECT * FROM published WHERE user_id = $1`, [KEY.userId])).toEqual([]);
+  });
+
+  it("ссылка стирается и при чистке неактивных игроков", async () => {
+    await cache(allMocks.mockTopPlayer);
+    const share = await shareMyYear(db, KEY, { locale: "ru", now: NOW });
+    await touchTrackedUser(db, KEY.userId, KEY.ruleset, new Date("2025-01-01T00:00:00Z"));
+    expect(await purgeInactiveUsers(db, NOW, 365)).toBe(1);
+    expect(await loadShared(db, share!.token)).toBeNull();
+    expect(await db.query(`SELECT * FROM published WHERE user_id = $1`, [KEY.userId])).toEqual([]);
   });
 
   it("мусорный токен не идёт в базу", async () => {
