@@ -3,6 +3,7 @@ import { requireEnv } from "@/lib/env";
 import { SESSION_COOKIE, loadSession } from "@/lib/auth/session";
 import { USERNAME_COOKIE, authDeps, isSameOrigin } from "@/lib/auth/server";
 import { signOut } from "@/lib/auth/sign-out";
+import { LOCALE_PARAM, isLocale, withLocale } from "@/i18n/locales";
 
 /**
  * «Удалить мои данные»: POST из формы. Стирает всё про игрока одной транзакцией
@@ -14,7 +15,10 @@ export async function POST(request: NextRequest) {
   await connection();
   const { appUrl } = requireEnv(["appUrl"]);
   if (!isSameOrigin(request, appUrl)) return new NextResponse("Forbidden", { status: 403 });
-  const to = (path: string) => NextResponse.redirect(new URL(path, appUrl), 303);
+  const lang = request.nextUrl.searchParams.get(LOCALE_PARAM); // ?lang из адреса главной
+  const urlLocale = isLocale(lang) ? lang : null;
+  const to = (path: string) =>
+    NextResponse.redirect(new URL(withLocale(path, urlLocale), appUrl), 303);
 
   try {
     const deps = authDeps();

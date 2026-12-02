@@ -9,6 +9,7 @@ import {
   getDictionary,
   localeFromAcceptLanguage,
   pickLocale,
+  withLocale,
 } from "./index";
 
 /** Все пути к строкам словаря: "home.login", "months.0"… */
@@ -105,5 +106,19 @@ describe("строка сравнения", () => {
     expect(line(87)).toBe("Ты в топ-13% игроков Reverse Arrow.");
     expect(line(97, "en")).toBe("You're in the top 3% of Reverse Arrow players.");
     expect(line(99.9)).toBe("Ты в топ-1% игроков Reverse Arrow.");
+  });
+});
+
+describe("язык в адресе", () => {
+  it("?lang главнее cookie и браузера", () => {
+    expect(pickLocale({ query: "ru", cookie: "en", acceptLanguage: "en" })).toBe("ru");
+    expect(pickLocale({ query: "fr", cookie: "ru" })).toBe("ru");
+  });
+
+  it("withLocale добавляет или заменяет lang, сохраняя остальное", () => {
+    expect(withLocale("/", "ru")).toBe("/?lang=ru");
+    expect(withLocale("/?auth=expired", "en")).toBe("/?auth=expired&lang=en");
+    expect(withLocale("/year?lang=en&ruleset=osu#end", "ru")).toBe("/year?lang=ru&ruleset=osu#end");
+    expect(withLocale("/terms", null)).toBe("/terms");
   });
 });
