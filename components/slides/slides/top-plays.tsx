@@ -2,9 +2,9 @@ import { fill, formatDate, formatNumber } from "@/i18n";
 import type { CSSProperties } from "react";
 import { accuracyValue, splitMods, splitTemplate } from "../format";
 import type { SlideProps } from "./types";
-import { ComparisonLine, Cover, css, rise, Slide, Slider } from "./ui";
+import { ComparisonLine, Cover, css, PlayLinks, rise, Slide, Slider } from "./ui";
 
-export function TopPlaySlide({ data, dict, locale }: SlideProps) {
+export function TopPlaySlide({ data, dict, locale, ui }: SlideProps) {
   const t = data.topPlays;
   if (!t) return null;
   const b = t.best;
@@ -30,6 +30,7 @@ export function TopPlaySlide({ data, dict, locale }: SlideProps) {
           {b.isPerfectCombo ? " FC" : ""}
         </em>
       </div>
+      <PlayLinks beatmapId={b.map.beatmapId} label={ui.playAgain} clientLabel={ui.openInOsu} />
     </Slide>
   );
 }

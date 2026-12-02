@@ -282,45 +282,77 @@ describe("published", () => {
 });
 
 describe("deleteAllUserData", () => {
+  async function seedUser(userId: number) {
+    await putCachedWrapped(db, { userId, ruleset: "osu", year: 2026, data: wrapped(), now: NOW });
+    await createSession(db, {
+      id: `s${userId}`,
+      userId,
+      accessTokenEnc: "a",
+      refreshTokenEnc: "r",
+      accessExpiresAt: NOW,
+      expiresAt: NOW,
+    });
+    await touchTrackedUser(db, userId, "osu", NOW);
+    await insertSnapshot(db, {
+      userId,
+      ruleset: "osu",
+      date: "2026-12-10",
+      pp: 1,
+      globalRank: null,
+      countryRank: null,
+      playCount: 1,
+      accuracy: 1,
+      playTime: 1,
+    });
+    await upsertVisitorMetrics(
+      db,
+      { userId, ruleset: "osu", year: 2026 },
+      { plays: 1, hours: 1, newTop200: 1, medals: 1 },
+    );
+    await setPublished(db, { userId, ruleset: "osu", year: 2026 }, true);
+  }
+
+  async function usersIn(table: string): Promise<number[]> {
+    const rows = await db.query<{ user_id: number }>(`SELECT user_id FROM ${table}`);
+    return rows.map((r) => Number(r.user_id)).sort();
+  }
+
   it("стирает игрока из всех таблиц и не трогает других", async () => {
-    for (const userId of [1, 2]) {
-      await putCachedWrapped(db, { userId, ruleset: "osu", year: 2026, data: wrapped(), now: NOW });
-      await createSession(db, {
-        id: `s${userId}`,
-        userId,
-        accessTokenEnc: "a",
-        refreshTokenEnc: "r",
-        accessExpiresAt: NOW,
-        expiresAt: NOW,
-      });
-      await touchTrackedUser(db, userId, "osu", NOW);
-      await insertSnapshot(db, {
-        userId,
-        ruleset: "osu",
-        date: "2026-12-10",
-        pp: 1,
-        globalRank: null,
-        countryRank: null,
-        playCount: 1,
-        accuracy: 1,
-        playTime: 1,
-      });
-      await upsertVisitorMetrics(
-        db,
-        { userId, ruleset: "osu", year: 2026 },
-        { plays: 1, hours: 1, newTop200: 1, medals: 1 },
-      );
-      await setPublished(db, { userId, ruleset: "osu", year: 2026 }, true);
-    }
+    await seedUser(1);
+    await seedUser(2);
     await deleteAllUserData(db, 1);
     await deleteAllUserData(db, 1);
-    for (const table of USER_TABLES) {
-      const rows = await db.query<{ user_id: number }>(`SELECT user_id FROM ${table}`);
-      expect(
-        rows.map((r) => Number(r.user_id)),
-        table,
-      ).toEqual([2]);
-    }
+    for (const table of USER_TABLES) expect(await usersIn(table), table).toEqual([2]);
+  });
+
+  it("сбой на третьей таблице: не удаляется ничего (одна транзакция)", async () => {
+    await seedUser(1);
+    // Та же база, но третий DELETE транзакции падает.
+    const broken: Db = {
+      query: (text, params) => db.query(text, params),
+      transaction: (statements) =>
+        db.transaction(
+          statements.map((st, i) => (i === 2 ? { text: "DELETE FROM no_such_table" } : st)),
+        ),
+    };
+    await expect(deleteAllUserData(broken, 1)).rejects.toThrow();
+    for (const table of USER_TABLES) expect(await usersIn(table), table).toEqual([1]);
+  });
+});
+
+describe("Db.transaction (pg-mem)", () => {
+  it("выполняет всё или откатывает всё", async () => {
+    await touchTrackedUser(db, 5, "osu", NOW);
+    await db.transaction([{ text: "DELETE FROM tracked_users WHERE user_id = $1", params: [5] }]);
+    expect(await db.query("SELECT * FROM tracked_users")).toEqual([]);
+    await touchTrackedUser(db, 6, "osu", NOW);
+    await expect(
+      db.transaction([
+        { text: "DELETE FROM tracked_users WHERE user_id = $1", params: [6] },
+        { text: "SELECT broken syntax here" },
+      ]),
+    ).rejects.toThrow();
+    expect(await db.query("SELECT user_id FROM tracked_users")).toHaveLength(1);
   });
 });
 

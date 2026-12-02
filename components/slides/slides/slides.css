@@ -365,8 +365,13 @@
   flex: none;
 }
 .ra-s-hd b {
-  font: 400 5.4cqw/1 var(--ra-font-display);
+  font: 400 5.4cqw/1.1 var(--ra-font-display);
   display: block;
+  /* Длинный ник не залезает на слайдер, как и на карточке-картинке. */
+  max-width: 40cqw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .ra-s-hd small {
   font: 600 3.2cqw/1.4 var(--ra-font-text);
@@ -459,6 +464,55 @@
 .ra-s-btns .ra-s-b {
   background: color-mix(in srgb, var(--ink) 14%, transparent);
   color: var(--ink);
+}
+
+/* Ссылки «сыграть карту» */
+.ra-s-play {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2cqw;
+  margin-top: 4cqw;
+}
+.ra-s-play a {
+  border-radius: 99px;
+  padding: 2.4cqw 4cqw;
+  font: 800 3.4cqw/1.1 var(--ra-font-text);
+  text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ra-s-play .ra-s-a {
+  background: var(--acc);
+  color: var(--bg);
+}
+.ra-s-play .ra-s-b {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+}
+.ra-s-play a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ra-s-playText {
+  margin-top: 2.6cqw;
+  justify-content: center;
+}
+.ra-s-playText a.ra-s-a {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.6cqw;
+  text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+/* osu:// открывает клиент, а он есть только на компьютере. */
+@media (hover: none), (pointer: coarse) {
+  .ra-s-desk {
+    display: none;
+  }
 }
 
 /* Движение: только без prefers-reduced-motion */

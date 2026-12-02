@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { StoryPlayer } from "@/components/slides";
-import { getDictionary, type Locale } from "@/i18n";
-import { getRequestLocale } from "@/i18n/server";
+import { getDictionary, withLocale, type Locale } from "@/i18n";
+import { getRequestLocale, getUrlLocale } from "@/i18n/server";
 import { AuthNotice } from "@/app/_components/AuthNotice";
 import { HtmlLang } from "@/app/_components/HtmlLang";
 import { LoadingScreen } from "@/app/_components/LoadingScreen";
@@ -50,14 +50,18 @@ async function Loading() {
 }
 
 async function Wrapped({ searchParams }: { searchParams: Promise<WrappedSearchParams> }) {
-  const [locale, { ruleset }] = await Promise.all([getRequestLocale(), searchParams]);
+  const [locale, urlLocale, { ruleset }] = await Promise.all([
+    getRequestLocale(),
+    getUrlLocale(),
+    searchParams,
+  ]);
   const result = await load(parseRuleset(ruleset));
-  if (result.kind === "expired") redirect("/?auth=expired");
+  if (result.kind === "expired") redirect(withLocale("/?auth=expired", urlLocale));
   return (
     <>
       <HtmlLang locale={locale} />
       {result.kind === "unavailable" ? (
-        <Unavailable locale={locale} />
+        <Unavailable locale={locale} urlLocale={urlLocale} />
       ) : (
         <StoryPlayer
           data={result.data}
@@ -82,10 +86,10 @@ async function load(ruleset: ReturnType<typeof parseRuleset>): Promise<LoadResul
   }
 }
 
-function Unavailable({ locale }: { locale: Locale }) {
+function Unavailable({ locale, urlLocale }: { locale: Locale; urlLocale: Locale | null }) {
   return (
     <div className="px-4">
-      <AuthNotice error="unavailable" dict={getDictionary(locale)} />
+      <AuthNotice error="unavailable" dict={getDictionary(locale)} urlLocale={urlLocale} />
     </div>
   );
 }

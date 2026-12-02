@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getDictionary } from "@/i18n";
+import { getDictionary, withLocale } from "@/i18n";
 import { getLegalDoc, type LegalBlock, type LegalKind } from "@/i18n/legal";
-import { getRequestLocale } from "@/i18n/server";
+import { getRequestLocale, getUrlLocale } from "@/i18n/server";
 import { legalEnv } from "@/lib/env";
 import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
 import { Logo } from "@/app/_components/Motif";
@@ -27,7 +27,7 @@ function siteHost(): string {
 }
 
 async function LegalContent({ kind }: { kind: LegalKind }) {
-  const locale = await getRequestLocale();
+  const [locale, urlLocale] = await Promise.all([getRequestLocale(), getUrlLocale()]);
   const dict = getDictionary(locale);
   const env = legalEnv();
   const doc = getLegalDoc(kind, locale, {
@@ -41,7 +41,7 @@ async function LegalContent({ kind }: { kind: LegalKind }) {
     <div lang={locale} className="relative flex flex-1 flex-col">
       <HtmlLang locale={locale} />
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 pt-5 sm:px-8">
-        <Link href="/" aria-label={dict.legal.back}>
+        <Link href={withLocale("/", urlLocale)} aria-label={dict.legal.back}>
           <Logo name={dict.brand.name} />
         </Link>
         <LanguageSwitch current={locale} label={dict.home.languageLabel} />
@@ -62,12 +62,15 @@ async function LegalContent({ kind }: { kind: LegalKind }) {
             ))}
           </section>
         ))}
-        <Link href="/" className="text-rose font-semibold underline-offset-4 hover:underline">
+        <Link
+          href={withLocale("/", urlLocale)}
+          className="text-rose font-semibold underline-offset-4 hover:underline"
+        >
           ← {dict.legal.back}
         </Link>
       </main>
 
-      <SiteFooter dict={dict} />
+      <SiteFooter dict={dict} urlLocale={urlLocale} />
     </div>
   );
 }

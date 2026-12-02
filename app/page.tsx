@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { fill, getDictionary, type Dictionary, type Locale } from "@/i18n";
-import { getRequestLocale } from "@/i18n/server";
+import { fill, getDictionary, withLocale, type Dictionary, type Locale } from "@/i18n";
+import { getRequestLocale, getUrlLocale } from "@/i18n/server";
 import { parseAuthError } from "@/app/_lib/auth-notice";
 import { AuthNotice } from "@/app/_components/AuthNotice";
 import { LanguageSwitch } from "@/app/_components/LanguageSwitch";
@@ -10,14 +10,17 @@ import { AccountActions } from "@/app/_components/AccountActions";
 import { Logo, SliderMotif } from "@/app/_components/Motif";
 import { HtmlLang } from "@/app/_components/HtmlLang";
 import { localizedMetadata } from "@/app/_lib/metadata";
+import { seoMetadata } from "@/app/_lib/seo";
+import { SiteJsonLd } from "@/app/_components/SiteJsonLd";
 import { currentUserOrNull, type CurrentUser } from "@/app/_lib/current-user";
 import { ConsentLine, SiteFooter } from "@/app/_components/SiteFooter";
 
 /** Страница итогов (T9). */
 const YEAR_PATH = "/year";
 
-export function generateMetadata(): Promise<Metadata> {
-  return localizedMetadata();
+export async function generateMetadata({ searchParams }: PageProps<"/">): Promise<Metadata> {
+  const [base, seo] = await Promise.all([localizedMetadata(), seoMetadata("/", searchParams)]);
+  return { ...base, ...seo };
 }
 
 type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] };
@@ -32,8 +35,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
 }
 
 async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParams> }) {
-  const [locale, { auth, deleted }, user] = await Promise.all([
+  const [locale, urlLocale, { auth, deleted }, user] = await Promise.all([
     getRequestLocale(),
+    getUrlLocale(),
     searchParams,
     currentUserOrNull(),
   ]);
@@ -43,12 +47,13 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
   return (
     <div lang={locale} className="ra-grain relative flex flex-1 flex-col overflow-hidden">
       <HtmlLang locale={locale} />
+      <SiteJsonLd dict={dict} locale={locale} />
       {/* Слайдер в правом верхнем углу, в коробке 9:16, чтобы не растягивался; над заголовком, не под текстом. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 aspect-[9/16] h-full"
+        className="pointer-events-none absolute top-0 right-0 aspect-[9/16] h-svh"
       >
-        <SliderMotif d="M108 12 C88 20 98 36 80 41 C64 45 68 30 52 34" head={[52, 34]} />
+        <SliderMotif d="M108 5 C92 11 100 27 84 31 C70 34 74 21 60 25" head={[60, 25]} />
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-4 pt-5 sm:px-8">
@@ -56,15 +61,22 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
         <LanguageSwitch current={locale} label={dict.home.languageLabel} />
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 sm:px-8">
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 max-sm:pt-24 sm:px-8">
         {error ? (
-          <AuthNotice error={error} dict={dict} />
+          <AuthNotice error={error} dict={dict} urlLocale={urlLocale} />
         ) : (
-          <Hero dict={dict} locale={locale} user={user} deleted={!!deleted && !user} />
+          <Hero
+            dict={dict}
+            locale={locale}
+            urlLocale={urlLocale}
+            user={user}
+            deleted={!!deleted && deleted !== "failed" && !user}
+            deleteFailed={deleted === "failed" && !!user}
+          />
         )}
       </main>
 
-      <SiteFooter dict={dict} />
+      <SiteFooter dict={dict} urlLocale={urlLocale} />
     </div>
   );
 }
@@ -72,13 +84,18 @@ async function Landing({ searchParams }: { searchParams: Promise<HomeSearchParam
 function Hero({
   dict,
   locale,
+  urlLocale,
   user,
   deleted,
+  deleteFailed,
 }: {
   dict: Dictionary;
   locale: Locale;
+  urlLocale: Locale | null;
   user: CurrentUser | null;
   deleted: boolean;
+  /** «Удалить мои данные» не сработало: ничего не удалено, игрок всё ещё вошёл. */
+  deleteFailed: boolean;
 }) {
   return (
     <>
@@ -94,6 +111,11 @@ function Hero({
 
       {user ? (
         <div className="flex flex-col items-start gap-6">
+          {deleteFailed && (
+            <p role="alert" className="text-apricot max-w-md font-semibold">
+              {dict.home.deleteFailed}
+            </p>
+          )}
           <div className="flex flex-col gap-1">
             <p className="font-display text-2xl">
               {user.username
@@ -103,10 +125,10 @@ function Hero({
             <p className="text-cream/80">{dict.home.signedInBody}</p>
           </div>
           {/* Обычная ссылка: страница итогов сама уводит на /?auth=expired, если сессия кончилась. */}
-          <a href={YEAR_PATH} className={PRIMARY_BUTTON}>
+          <a href={withLocale(YEAR_PATH, urlLocale)} className={PRIMARY_BUTTON}>
             {dict.home.openYear}
           </a>
-          <AccountActions dict={dict} />
+          <AccountActions dict={dict} urlLocale={urlLocale} />
         </div>
       ) : (
         <>
@@ -117,9 +139,9 @@ function Hero({
           )}
           <p className="text-cream/85 max-w-md text-lg">{dict.home.lead}</p>
           <div className="flex flex-col items-start gap-3">
-            <LoginButton>{dict.home.login}</LoginButton>
+            <LoginButton urlLocale={urlLocale}>{dict.home.login}</LoginButton>
             <p className="text-cream/60 text-sm font-semibold">{dict.home.loginHint}</p>
-            <ConsentLine dict={dict} />
+            <ConsentLine dict={dict} urlLocale={urlLocale} />
           </div>
           <p className="text-cream/60 max-w-sm text-xs">{dict.home.privacy}</p>
         </>

@@ -1,10 +1,18 @@
 import Link from "next/link";
-import type { Dictionary } from "@/i18n";
+import { withLocale, type Dictionary, type Locale } from "@/i18n";
 import type { AuthError } from "@/app/_lib/auth-notice";
 import { LoginButton } from "./LoginButton";
 
 /** Экран ошибки входа: что случилось, без технических подробностей, и кнопка «Попробовать снова». */
-export function AuthNotice({ error, dict }: { error: AuthError; dict: Dictionary }) {
+export function AuthNotice({
+  error,
+  dict,
+  urlLocale,
+}: {
+  error: AuthError;
+  dict: Dictionary;
+  urlLocale?: Locale | null;
+}) {
   const text = dict.errors[error];
   return (
     <section
@@ -14,9 +22,9 @@ export function AuthNotice({ error, dict }: { error: AuthError; dict: Dictionary
       <h2 className="font-display text-3xl leading-tight">{text.title}</h2>
       <p className="text-cream/80">{text.body}</p>
       <div className="mt-2 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-        <LoginButton>{dict.errors.retry}</LoginButton>
+        <LoginButton urlLocale={urlLocale}>{dict.errors.retry}</LoginButton>
         <Link
-          href="/"
+          href={withLocale("/", urlLocale)}
           className="text-cream/70 hover:text-cream px-4 py-3 text-center font-semibold underline-offset-4 hover:underline"
         >
           {dict.errors.dismiss}
