@@ -94,6 +94,16 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
       `CREATE UNIQUE INDEX published_token_idx ON published (token)`,
     ],
   },
+  {
+    // Отдельное согласие на распространение (152-ФЗ ст. 10.1) для ссылки /s/<токен>:
+    // когда игрок нажал «Согласен, опубликовать» и какую редакцию текста он видел.
+    // Строки без согласия публично не показываются. Стираются вместе со строкой published.
+    id: "003_share_consent",
+    statements: [
+      `ALTER TABLE published ADD COLUMN consent_at timestamptz`,
+      `ALTER TABLE published ADD COLUMN consent_version text`,
+    ],
+  },
 ];
 
 /** Применяет недостающие миграции по порядку. Возвращает id применённых. */

@@ -9,6 +9,7 @@ import {
   type SharedCard,
 } from "@/lib/db/published";
 import { CALC_VERSION } from "@/lib/stats";
+import { SHARE_CONSENT_VERSION } from "@/i18n/legal";
 import type { Ruleset } from "@/types/osu-api";
 import { cardSnapshot } from "./card-snapshot";
 
@@ -19,6 +20,10 @@ export type { SharedCard } from "@/lib/db/published";
  * Ссылка «А какой год был у тебя?» (T9): игрок сам публикует итоговую карточку и получает
  * /s/<токен>. Токен случайный (128 бит), по нему нельзя узнать игрока или перебрать ссылки.
  * Выключение стирает публикацию, «удалить мои данные» тоже (таблица published в lib/db/erase).
+ *
+ * Показ данных любому по ссылке по 152-ФЗ это распространение: нужно отдельное согласие
+ * (ст. 10.1). Перед включением игрок видит текст согласия (getShareConsent в i18n/legal.ts)
+ * и жмёт «Согласен, опубликовать»; дату и редакцию текста храним в published.
  */
 
 export const SHARE_PATH = "/s";
@@ -41,25 +46,47 @@ export function sharePath(token: string): string {
 
 export type ShareKey = { userId: number; ruleset: Ruleset; year: number };
 
+/** Нужно ли показать игроку текст согласия перед публикацией. */
+export function needsConsent(share: SharedCard | null): boolean {
+  return share?.consentVersion !== SHARE_CONSENT_VERSION;
+}
+
+export type ShareResult =
+  | { kind: "ok"; share: SharedCard }
+  /** Итог ещё не собран: сначала открыть /year. */
+  | { kind: "not_ready" }
+  /** Нет согласия на текущую редакцию текста: показать его и прислать consent. */
+  | { kind: "consent_required" };
+
 /**
- * Публикует карточку своего итога. Берёт итог из кэша (его собирает /year); если итога нет,
- * возвращает null: сначала нужно открыть свои итоги.
+ * Публикует карточку своего итога. Берёт итог из кэша (его собирает /year).
+ * consent: игрок только что нажал «Согласен, опубликовать» под текущей редакцией текста.
+ * Без него можно только обновить снимок уже включённой ссылки, на которую согласие есть.
  */
 export async function shareMyYear(
   db: Db,
   key: ShareKey,
-  opts: { locale: string; now?: Date; token?: string },
-): Promise<SharedCard | null> {
+  opts: { locale: string; consent?: boolean; now?: Date; token?: string },
+): Promise<ShareResult> {
   const now = opts.now ?? new Date();
+  if (!opts.consent && needsConsent(await getSharedByKey(db, key))) {
+    return { kind: "consent_required" };
+  }
   const data = await getCachedWrapped(db, { ...key, calcVersion: CALC_VERSION, now });
-  if (!data) return null;
+  if (!data) return { kind: "not_ready" };
   await publishCard(
     db,
     key,
-    { token: opts.token ?? newShareToken(), card: cardSnapshot(data), locale: opts.locale },
+    {
+      token: opts.token ?? newShareToken(),
+      card: cardSnapshot(data),
+      locale: opts.locale,
+      consent: opts.consent ? { at: now, version: SHARE_CONSENT_VERSION } : undefined,
+    },
     now,
   );
-  return getSharedByKey(db, key);
+  const share = await getSharedByKey(db, key);
+  return share ? { kind: "ok", share } : { kind: "consent_required" };
 }
 
 /** Выключает ссылку: публикация удаляется целиком, старый токен перестаёт работать. */
