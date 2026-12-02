@@ -11,7 +11,7 @@ import { fill, formatDate } from "./format";
  */
 
 /** Дата редакции документов. Меняй при каждом существенном изменении текста. */
-export const LEGAL_EFFECTIVE_DATE = "2026-12-01";
+export const LEGAL_EFFECTIVE_DATE = "2026-12-02";
 
 export type LegalBlock =
   { p: string } | { list: string[] } | { table: { head: string[]; rows: string[][] } };
@@ -117,6 +117,11 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                   "то же",
                 ],
                 [
+                  "Публичная ссылка на итоговую карточку (только если ты сам её включил)",
+                  "ник, аватар, цифры итоговой карточки, язык карточки, случайный код ссылки",
+                  "твоё согласие: ты сам нажимаешь «Поделиться ссылкой» (п. 1 ч. 1 ст. 6 152-ФЗ; ст. 6(1)(a) GDPR). Отозвать согласие можно, выключив ссылку",
+                ],
+                [
                   "Безопасность и работа сайта",
                   "технические данные",
                   "законный интерес; ст. 19 152-ФЗ",
@@ -125,7 +130,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             },
           },
           {
-            p: "Мы не продаём данные, не показываем рекламу, не используем аналитику и трекеры. Решений, которые юридически на тебя влияют, автоматически не принимаем. Чужие итоги сайт не показывает.",
+            p: "Мы не продаём данные, не показываем рекламу, не используем аналитику и трекеры. Решений, которые юридически на тебя влияют, автоматически не принимаем. Чужие итоги сайт не показывает. Исключение одно: если ты сам включишь ссылку на свою итоговую карточку, её увидит любой, у кого есть ссылка. По ссылке видно только карточку: ник, аватар и итоговые цифры года (игры, часы, лучший скор в pp, ранг, любимые моды, медали, карта и маппер года, тип игрока). Помесячная статистика, история ранга и сравнения с другими игроками туда не попадают. Ссылка содержит случайный код, её нельзя угадать, и поисковики её не индексируют.",
           },
         ],
       },
@@ -137,6 +142,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
               "сессия и токены: 30 дней или до выхода;",
               "готовые итоги: 24 часа, потом пересчитываются;",
               "снимки статистики и показатели для сравнений: пока ты пользуешься сайтом; удаляются через {days} дней после последнего визита;",
+              "публичная ссылка на карточку: пока ты её не выключишь или не удалишь свои данные; удаляется и через {days} дней после последнего визита вместе с остальными данными;",
               "технические журналы хостинга: по правилам хостинга, обычно не дольше 30 дней.",
             ],
           },
@@ -168,7 +174,10 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             p: "Ты можешь узнать, какие данные о тебе хранятся, исправить их, возразить против обработки или потребовать удаления (ст. 14, 20, 21 152-ФЗ; ст. 15–21 GDPR).",
           },
           {
-            p: "Быстрее всего удалить всё кнопкой «Удалить мои данные» на главной: она сразу стирает сессии, итоги, снимки и показатели. Также можно отозвать доступ приложения в настройках osu! (Settings → OAuth).",
+            p: "Быстрее всего удалить всё кнопкой «Удалить мои данные» на главной: она сразу стирает сессии, итоги, снимки, показатели и публичную ссылку. Также можно отозвать доступ приложения в настройках osu! (Settings → OAuth).",
+          },
+          {
+            p: "Выключить ссылку на карточку можно в любой момент кнопкой на странице итогов: после этого она перестаёт открываться сразу, а превью в мессенджерах пропадает в течение 5 минут. Копии, которые кто-то уже сохранил или переслал как картинку, мы удалить не можем.",
           },
           {
             p: "Запросы на {email} выполняем в течение 10 рабочих дней. Жалобу можно подать в Роскомнадзор, а жителям ЕС в надзорный орган своей страны.",
@@ -258,12 +267,17 @@ const PRIVACY: Record<Locale, LegalDoc> = {
                   "aggregated, de-identified figures",
                   "same",
                 ],
+                [
+                  "Public link to your summary card (only if you turn it on)",
+                  "username, avatar, the numbers on your summary card, card language, a random link code",
+                  'your consent: you press "Share link" yourself (Art. 6(1)(a) GDPR; Art. 6(1)(1) 152-FZ). You withdraw it by turning the link off',
+                ],
                 ["Security and keeping the site running", "technical data", "legitimate interest"],
               ],
             },
           },
           {
-            p: "We do not sell data, show ads, or use analytics or trackers. We make no automated decisions with legal effect on you. The site never shows other players' results.",
+            p: "We do not sell data, show ads, or use analytics or trackers. We make no automated decisions with legal effect on you. The site never shows other players' results, with one exception: if you turn on a link to your own summary card, anyone with that link can see it. The link shows only the card: your username, avatar and the year's headline numbers (plays, hours, best play in pp, rank, favourite mods, medals, map and mapper of the year, player type). Monthly stats, rank history and comparisons with other players are not included. The link contains a random code, can't be guessed, and is not indexed by search engines.",
           },
         ],
       },
@@ -275,6 +289,7 @@ const PRIVACY: Record<Locale, LegalDoc> = {
               "session and tokens: 30 days or until you sign out;",
               "computed results: 24 hours, then recalculated;",
               "statistics snapshots and comparison figures: while you use the site; deleted {days} days after your last visit;",
+              "public card link: until you turn it off or delete your data; it is also removed {days} days after your last visit together with everything else;",
               "hosting logs: per the hosting provider's policy, usually no more than 30 days.",
             ],
           },
@@ -306,7 +321,10 @@ const PRIVACY: Record<Locale, LegalDoc> = {
             p: "You can access, correct, erase or export your data and object to processing (Arts. 15–21 GDPR; Arts. 14, 20, 21 of 152-FZ).",
           },
           {
-            p: 'The fastest way to erase everything is the "Delete my data" button on the home page, which immediately removes sessions, results, snapshots and comparison figures. You can also revoke the app in your osu! settings (Settings → OAuth).',
+            p: 'The fastest way to erase everything is the "Delete my data" button on the home page, which immediately removes sessions, results, snapshots, comparison figures and your public card link. You can also revoke the app in your osu! settings (Settings → OAuth).',
+          },
+          {
+            p: "You can turn the card link off at any time with the button on your results page. It stops opening right away, and link previews in messengers disappear within 5 minutes. We can't remove copies that someone has already saved or forwarded as an image.",
           },
           {
             p: "We answer requests sent to {email} within 10 working days. You may complain to Roskomnadzor or, in the EU, to your local supervisory authority.",
@@ -390,7 +408,7 @@ const TERMS: Record<Locale, LegalDoc> = {
         title: "6. Контент",
         blocks: [
           {
-            p: "Статистика и обложки карт принадлежат ppy Pty Ltd, авторам карт и исполнителям. Мы показываем их только как часть твоей личной статистики. Картинку итогов можешь свободно публиковать в соцсетях. Дизайн и тексты сайта принадлежат нам.",
+            p: "Статистика и обложки карт принадлежат ppy Pty Ltd, авторам карт и исполнителям. Мы показываем их только как часть твоей личной статистики. Картинку итогов можешь свободно публиковать в соцсетях. Ссылкой на свою карточку тоже можно делиться свободно. Дизайн и тексты сайта принадлежат нам.",
           },
         ],
       },
@@ -485,7 +503,7 @@ const TERMS: Record<Locale, LegalDoc> = {
         title: "6. Content",
         blocks: [
           {
-            p: "Statistics and beatmap covers belong to ppy Pty Ltd, beatmap creators and artists; we show them only as part of your personal stats. You are free to post your summary image on social media. The site's design and text belong to us.",
+            p: "Statistics and beatmap covers belong to ppy Pty Ltd, beatmap creators and artists; we show them only as part of your personal stats. You are free to post your summary image on social media. You may also share the link to your card freely. The site's design and text belong to us.",
           },
         ],
       },

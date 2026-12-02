@@ -53,6 +53,16 @@ export const en = {
     privacy: "Privacy Policy",
     terms: "Terms of Use",
   },
+  share: {
+    pageTitle: "{name}'s osu! year {year}",
+    pageDescription: "What was your year like? Play back your 2026 in osu!",
+    heading: "What was your year like?",
+    lead: "{name} played back their 2026 in osu! Your turn.",
+    cta: "See mine",
+    cardAlt: "{name}'s osu! year {year} card",
+    notFoundTitle: "This link is switched off",
+    notFoundBody: "The player removed it or deleted their data. You can still see your own year.",
+  },
   loading: {
     title: "Building your year…",
     phrases: [

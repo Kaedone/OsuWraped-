@@ -50,6 +50,17 @@ export const ru: Dictionary = {
     privacy: "Политика конфиденциальности",
     terms: "Условия использования",
   },
+  share: {
+    pageTitle: "Год {name} в osu! {year}",
+    pageDescription: "А какой год был у тебя? Переиграй свой 2026 в osu!",
+    heading: "А какой год был у тебя?",
+    lead: "Это 2026 год игрока {name} в osu! Теперь твоя очередь.",
+    cta: "Узнать свой",
+    cardAlt: "Карточка: год {name} в osu! {year}",
+    notFoundTitle: "Ссылка выключена",
+    notFoundBody:
+      "Игрок убрал её или удалил свои данные. Свой год можно посмотреть в любой момент.",
+  },
   loading: {
     title: "Собираем твой год…",
     phrases: [
