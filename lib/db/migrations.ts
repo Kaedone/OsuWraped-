@@ -82,6 +82,18 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
       `CREATE INDEX published_feed_idx ON published (year, published_at)`,
     ],
   },
+  {
+    // Публичная ссылка /s/<токен> (T9): игрок сам публикует итоговую карточку.
+    // card: урезанный снимок WrappedData (только то, что рисует карточка), locale: язык картинки
+    // для превью ссылки. Старые строки ленты без токена остаются как есть.
+    id: "002_share_links",
+    statements: [
+      `ALTER TABLE published ADD COLUMN token text`,
+      `ALTER TABLE published ADD COLUMN card jsonb`,
+      `ALTER TABLE published ADD COLUMN locale text`,
+      `CREATE UNIQUE INDEX published_token_idx ON published (token)`,
+    ],
+  },
 ];
 
 /** Применяет недостающие миграции по порядку. Возвращает id применённых. */
