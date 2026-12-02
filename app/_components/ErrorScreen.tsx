@@ -49,27 +49,45 @@ export function ErrorScreen({
   );
 }
 
-/** Слайдер, который ушёл мимо круга: кривая обрывается, круг с крестиком в стороне. */
+/** Слайдер, который ушёл мимо круга: кривая обрывается, круг с крестиком в стороне. Два кадра: телефон и ПК. */
 function MissedSlider() {
   return (
-    <svg
-      className="ra-slider opacity-25"
-      viewBox="0 0 100 177.8"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      <path className="ra-slider-edge" d="M-5 150C20 170 40 120 62 132S84 118 82 104" />
-      <path className="ra-slider-body" d="M-5 150C20 170 40 120 62 132S84 118 82 104" />
-      <g transform="translate(90 70)">
-        <circle r="7.4" fill="none" stroke="var(--ra-cream)" strokeWidth="1.4" opacity=".7" />
-        <path
-          d="M-3 -3 3 3M3 -3-3 3"
-          stroke="var(--ra-raspberry)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </g>
-    </svg>
+    <>
+      <svg
+        className="ra-slider opacity-25 md:hidden"
+        viewBox="0 0 100 177.8"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path className="ra-slider-edge" d="M-5 150C20 170 40 120 62 132S84 118 82 104" />
+        <path className="ra-slider-body" d="M-5 150C20 170 40 120 62 132S84 118 82 104" />
+        <MissMark x={90} y={70} />
+      </svg>
+      <svg
+        className="ra-slider hidden opacity-25 md:block"
+        viewBox="0 0 160 90"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path className="ra-slider-edge" d="M-5 72C25 92 45 45 80 58S118 50 112 34" />
+        <path className="ra-slider-body" d="M-5 72C25 92 45 45 80 58S118 50 112 34" />
+        <MissMark x={138} y={24} />
+      </svg>
+    </>
+  );
+}
+
+function MissMark({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r="7.4" fill="none" stroke="var(--ra-cream)" strokeWidth="1.4" opacity=".7" />
+      <path
+        d="M-3 -3 3 3M3 -3-3 3"
+        stroke="var(--ra-raspberry)"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </g>
   );
 }
 
