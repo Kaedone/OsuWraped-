@@ -123,6 +123,24 @@ export const MIGRATIONS: { id: string; statements: string[] }[] = [
       )`,
     ],
   },
+  {
+    // Журнал ошибок сервера для мониторинга. Только технические данные: путь без параметров,
+    // тип, обезличенный текст, отпечаток. Без id игроков, IP, cookie и токенов. Хранится 30 дней.
+    id: "005_error_log",
+    statements: [
+      `CREATE TABLE error_log (
+        fingerprint text PRIMARY KEY,
+        kind text NOT NULL,
+        path text NOT NULL,
+        message text NOT NULL,
+        count integer NOT NULL DEFAULT 1,
+        first_seen timestamptz NOT NULL DEFAULT now(),
+        last_seen timestamptz NOT NULL DEFAULT now(),
+        alerted_at timestamptz
+      )`,
+      `CREATE INDEX error_log_last_seen_idx ON error_log (last_seen)`,
+    ],
+  },
 ];
 
 /** Применяет недостающие миграции по порядку. Возвращает id применённых. */

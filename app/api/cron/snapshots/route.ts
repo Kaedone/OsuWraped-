@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db/client";
 import { purgeExpiredWrapped } from "@/lib/db/cache";
 import { purgeExpiredSessions } from "@/lib/db/sessions";
 import { purgeInactiveUsers } from "@/lib/db/erase";
+import { purgeOldErrors, recordError, sendTelegram } from "@/lib/monitoring";
 import { runSnapshotJob } from "@/lib/db/snapshot-job";
 import { appClient, getUserStatistics } from "@/lib/osu";
 
@@ -29,6 +30,7 @@ export async function GET(request: NextRequest) {
     sessions: await purgeExpiredSessions(db),
     // Срок хранения из Политики конфиденциальности: 365 дней после последнего визита.
     inactiveUsers: await purgeInactiveUsers(db),
+    errorLog: await purgeOldErrors(db),
   };
   // Токен приложения и общий ограничитель запросов из lib/osu; 404 (игрок удалён) → null.
   const client = appClient();
@@ -37,5 +39,16 @@ export async function GET(request: NextRequest) {
     fetchStats: (userId, ruleset) => getUserStatistics(client, userId, ruleset),
     deadline: startedAt + BUDGET_MS,
   });
+  if (snapshots.stoppedBy === "errors") {
+    // osu! API подряд отвечает ошибками: снимки встали. В журнал и в Telegram.
+    await recordError(
+      { db, notify: sendTelegram },
+      {
+        kind: "cron",
+        path: "/api/cron/snapshots",
+        error: new Error(`snapshots stopped: ${snapshots.failed} failed in a row`),
+      },
+    );
+  }
   return Response.json({ purged, snapshots });
 }
