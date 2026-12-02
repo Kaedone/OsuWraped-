@@ -40,6 +40,8 @@ export const en = {
     consentTerms: "Terms of Use",
     consentPrivacy: "Privacy Policy",
     deleted: "Done. Your data has been deleted.",
+    deleteFailed:
+      "We couldn't delete your data: the server didn't respond. Nothing was erased and you are still signed in. Please try again in a minute.",
   },
   legal: {
     back: "Home",

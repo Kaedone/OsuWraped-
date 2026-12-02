@@ -107,7 +107,9 @@ export function refreshTokens(params: {
   );
 }
 
-/** Отзывает токен на стороне osu! (выход, удаление данных). Ошибки не бросает. */
+const REVOKE_TIMEOUT_MS = 3000;
+
+/** Отзывает токен на стороне osu! (выход, удаление данных). Ошибки не бросает, ждёт до 3 с. */
 export async function revokeToken(
   accessToken: string,
   fetchImpl: typeof fetch = fetch,
@@ -117,6 +119,8 @@ export async function revokeToken(
       method: "DELETE",
       headers: { Accept: "application/json", Authorization: `Bearer ${accessToken}` },
       cache: "no-store",
+      // Отзыв только по возможности: долго ждать osu! при выходе не будем.
+      signal: AbortSignal.timeout(REVOKE_TIMEOUT_MS),
     });
     return res.ok;
   } catch {
