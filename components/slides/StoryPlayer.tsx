@@ -267,7 +267,7 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
       {/* Подписи внизу: трек и подсказка */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-[7cqw] pb-[3.4cqw] text-[3cqw] text-[color-mix(in_srgb,var(--ink)_70%,transparent)]">
         <span className="truncate">
-          {track && audioStatus !== "error" ? `♪ ${track.artist} — ${track.title}` : ""}
+          {track && audioStatus !== "error" ? `♪ ${track.artist} - ${track.title}` : ""}
         </span>
         {state.paused && (
           <span className="shrink-0 font-semibold text-[var(--ink)]">{ui.paused}</span>

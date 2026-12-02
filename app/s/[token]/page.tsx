@@ -112,7 +112,7 @@ async function Shared({ params }: { params: Promise<Params> }) {
         width={width}
         height={height}
         alt={fill(t.cardAlt, vars, locale)}
-        className="h-auto w-full max-w-sm rounded-3xl shadow-2xl lg:max-w-md"
+        className="h-auto w-full max-w-sm rounded-3xl shadow-[0_0_0_2px_color-mix(in_srgb,var(--ra-cream)_18%,transparent)] lg:max-w-md"
       />
       <div className="flex max-w-sm flex-col items-center gap-5 lg:items-start">
         <h1 className="font-display text-3xl leading-tight sm:text-4xl">{t.heading}</h1>

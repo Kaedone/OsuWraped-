@@ -28,9 +28,21 @@ type HomeSearchParams = { auth?: string | string[]; deleted?: string | string[] 
 /** Главная Reverse Arrow в стиле «Пульс 2»: как интро-слайд, только на весь экран. */
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <Suspense fallback={<main className="flex-1" />}>
+    <Suspense fallback={<LandingSkeleton />}>
       <Landing searchParams={searchParams as Promise<HomeSearchParams>} />
     </Suspense>
+  );
+}
+
+/** Пока грузится главная: тот же тёмный фон и контуры заголовка и кнопки, без пустого экрана. */
+function LandingSkeleton() {
+  return (
+    <div aria-hidden="true" className="flex flex-1 flex-col">
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-8 px-4 py-12 max-sm:pt-24 sm:px-8">
+        <div className="bg-card h-24 w-4/5 animate-pulse rounded-3xl motion-reduce:animate-none" />
+        <div className="bg-card h-14 w-56 animate-pulse rounded-2xl motion-reduce:animate-none" />
+      </main>
+    </div>
   );
 }
 
