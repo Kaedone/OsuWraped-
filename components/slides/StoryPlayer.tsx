@@ -26,7 +26,7 @@ import {
 import { fill, getDictionary, type Locale } from "@/i18n";
 import type { SlideId, WrappedData } from "@/types";
 import { LoopPlayer, type AudioStatus } from "./audio/loop-player";
-import { trackForSlide } from "./audio/tracks";
+import { FANFARE, trackForSlide } from "./audio/tracks";
 import { cls } from "./cls";
 import "./player/player.css";
 import {
@@ -93,7 +93,12 @@ export function StoryPlayer({ data, locale, cardUrl, initiallyMuted = false }: S
   }, []);
 
   useEffect(() => audio.current?.setMuted(muted), [muted]);
-  useEffect(() => audio.current?.setTrack(track?.previewUrl ?? null), [track?.previewUrl]);
+  // Фанфары ранга входят сразу на полной громкости, остальные треки плавно.
+  const fadeIn = track?.previewUrl !== FANFARE.previewUrl;
+  useEffect(
+    () => audio.current?.setTrack(track?.previewUrl ?? null, fadeIn),
+    [track?.previewUrl, fadeIn],
+  );
   // Превью двух следующих слайдов грузим заранее: при перелистывании музыка меняется сразу.
   const upcoming = [1, 2]
     .map((d) => slides[state.index + d])

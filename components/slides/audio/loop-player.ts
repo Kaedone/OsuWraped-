@@ -44,6 +44,7 @@ export class LoopPlayer {
   private voices: Voice[];
   private current: Voice | null = null;
   private url: string | null = null;
+  private fadeIn = true;
   private playing = false;
   private muted = false;
   private unlocked = false;
@@ -68,10 +69,15 @@ export class LoopPlayer {
     });
   }
 
-  /** Трек для текущего слайда. Смена трека идёт с плавным переходом. */
-  setTrack(url: string | null): void {
+  /**
+   * Трек для текущего слайда. Смена трека идёт с плавным переходом. `fadeIn: false`:
+   * новый трек сразу на полной громкости (фанфары должны ударить, а не нарастать),
+   * старый всё равно плавно уходит.
+   */
+  setTrack(url: string | null, fadeIn = true): void {
     if (url === this.url) return;
     this.url = url;
+    this.fadeIn = fadeIn;
     if (this.status === "error") this.setStatus(this.playing ? "playing" : "idle");
     if (!this.playing) {
       // Начнём с нового трека при следующем play().
@@ -194,7 +200,7 @@ export class LoopPlayer {
         v.el = v.base;
         v.el.src = v.url;
         v.el.muted = this.muted;
-        v.el.volume = 0;
+        v.el.volume = v.direction === "in" ? 0 : MASTER_VOLUME;
         this.playEl(v.el);
       } else this.onPlayError(e);
     });
@@ -232,7 +238,7 @@ export class LoopPlayer {
       replaces = null;
     }
     v.url = url;
-    v.direction = "in";
+    v.direction = this.fadeIn ? "in" : "steady";
     v.fadeStart = performance.now();
     v.waiting = true;
     v.replaces = replaces;
@@ -248,7 +254,7 @@ export class LoopPlayer {
     }
     v.el.currentTime = 0;
     v.el.muted = this.muted;
-    v.el.volume = 0;
+    v.el.volume = this.fadeIn ? 0 : MASTER_VOLUME;
     this.playVoice(v);
     return v;
   }
