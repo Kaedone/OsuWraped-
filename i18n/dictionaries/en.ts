@@ -6,8 +6,9 @@
  */
 export const en = {
   meta: {
-    title: "Reverse Arrow: your osu! year 2026",
-    description: "Play back your year. Your 2026 in osu! as a story you can share.",
+    title: "Reverse Arrow: your osu! 2026 year in review",
+    description:
+      "Play back your year. Your osu! 2026 recap: maps played, hours, top play, mods, mapper of the year and rank. Sign in with osu! and share the story.",
   },
   brand: {
     name: "Reverse Arrow",

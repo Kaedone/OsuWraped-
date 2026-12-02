@@ -75,3 +75,17 @@ export function legalEnv(source: Source = process.env): LegalEnv {
 export function missingLegalEnv(source: Source = process.env): string[] {
   return Object.values(LEGAL_KEYS).filter((name) => !source[name]?.trim());
 }
+
+/**
+ * Коды подтверждения прав на сайт для Google Search Console и Яндекс.Вебмастера (мета-теги
+ * на главной). Не секрет, но зависят от аккаунта владельца, поэтому в окружении.
+ */
+export const SEO_KEYS = {
+  google: "GOOGLE_SITE_VERIFICATION",
+  yandex: "YANDEX_VERIFICATION",
+} as const;
+
+export function seoEnv(source: Source = process.env): Record<keyof typeof SEO_KEYS, string | null> {
+  const read = (name: string) => source[name]?.trim() || null;
+  return { google: read(SEO_KEYS.google), yandex: read(SEO_KEYS.yandex) };
+}
