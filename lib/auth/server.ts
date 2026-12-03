@@ -94,9 +94,4 @@ export async function getCurrentUserClient(): Promise<{
   return { session, client: userClient(authDeps(), session) };
 }
 
-/** Запрос пришёл с нашего сайта (защита POST-роутов от CSRF вдобавок к SameSite=Lax). */
-export function isSameOrigin(request: Request, appUrl: string): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true; // старые браузеры и прямые запросы без Origin: cookie Lax уже не уйдёт
-  return origin === new URL(appUrl).origin;
-}
+export { isSameOrigin } from "./origin";

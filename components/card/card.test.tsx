@@ -64,3 +64,29 @@ describe("картинки только с CDN osu!", () => {
     expect(isAllowedImageUrl("not a url")).toBe(false);
   });
 });
+
+describe("карточка: ник как текст, не разметка (У12)", () => {
+  const evil = `<img src=x onerror=alert(1)>"'&`;
+  const data = { ...mockTopPlayer, user: { ...mockTopPlayer.user, username: evil } };
+
+  it("в разметке ник экранирован", async () => {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { ShareCard } = await import("./ShareCard");
+    const html = renderToStaticMarkup(
+      <ShareCard data={data} locale="en" format="og" avatar={null} site="example.test" />,
+    );
+    expect(html).not.toContain("<img src=x");
+    expect(html).toContain("&lt;img src=x onerror=alert(1)&gt;");
+  });
+
+  it("PNG собирается без ошибок", async () => {
+    const res = await renderCard({
+      data,
+      locale: "en",
+      format: "og",
+      site: "example.test",
+      fetchImage: noImages,
+    });
+    expect(pngSize(Buffer.from(await res.arrayBuffer()))).toEqual(CARD_SIZES.og);
+  }, 20_000);
+});

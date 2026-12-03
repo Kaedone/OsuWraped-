@@ -209,6 +209,7 @@ function GoalsForm({
           maxLength={MAX_LENGTH}
           placeholder={t.placeholder}
           aria-label={fill(t.goalLabel, { i: String(i + 1) }, "en")}
+          aria-describedby="capsule-hint"
           autoComplete="off"
           enterKeyHint="done"
           onChange={(e) => onChange(i, e.target.value)}
@@ -233,6 +234,9 @@ function GoalsForm({
           {busy ? t.working : t.seal}
         </button>
       </div>
+      <p id="capsule-hint" className={css.capHint}>
+        {t.hint}
+      </p>
     </form>
   );
 }

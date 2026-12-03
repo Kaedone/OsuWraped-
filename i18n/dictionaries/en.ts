@@ -180,6 +180,7 @@ export const en = {
       body: "Write what you want to achieve. The bottle opens in your 2027 recap.",
       goalLabel: "Goal {i}",
       placeholder: "My goal",
+      hint: "Don't include your real name, contacts or other personal details.",
       pick: "Ideas from your stats",
       pickEmpty: "Pick an idea…",
       seal: "Seal it in the bottle",

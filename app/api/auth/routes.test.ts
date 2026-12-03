@@ -207,7 +207,7 @@ describe("POST /api/auth/logout", () => {
   const POST = async (r: NextRequest) => (await import("./logout/route")).POST(r);
 
   it("без сессии: 303 на главную и чистит cookie", async () => {
-    const res = await POST(req("/api/auth/logout", { method: "POST" }));
+    const res = await POST(req("/api/auth/logout", { method: "POST", origin: APP }));
     expect(res.status).toBe(303);
     expect(location(res)).toBe("/");
     expect(deletes(res, SESSION_COOKIE)).toBe(true);
@@ -241,7 +241,11 @@ describe("POST /api/auth/logout", () => {
 
   it("поддельная cookie сессии: просто выходит, ничего не ломается", async () => {
     const res = await POST(
-      req("/api/auth/logout", { method: "POST", cookies: { [SESSION_COOKIE]: "forged.sig" } }),
+      req("/api/auth/logout", {
+        method: "POST",
+        origin: APP,
+        cookies: { [SESSION_COOKIE]: "forged.sig" },
+      }),
     );
     expect(res.status).toBe(303);
   });
@@ -252,7 +256,7 @@ describe("POST /api/auth/delete", () => {
 
   it("без сессии: /?auth=expired, ничего не удаляет", async () => {
     await addUserRows(7);
-    const res = await POST(req("/api/auth/delete", { method: "POST" }));
+    const res = await POST(req("/api/auth/delete", { method: "POST", origin: APP }));
     expect(location(res)).toBe("/?auth=expired");
     expect(await cacheRows(7)).toBe(1);
   });
@@ -266,6 +270,16 @@ describe("POST /api/auth/delete", () => {
         origin: "https://evil.test",
         cookies: { [SESSION_COOKIE]: cookieValue },
       }),
+    );
+    expect(res.status).toBe(403);
+    expect(await cacheRows(7)).toBe(1);
+  });
+
+  it("без Origin и Referer: 403, данные на месте", async () => {
+    const { cookieValue } = await signedIn();
+    await addUserRows(7);
+    const res = await POST(
+      req("/api/auth/delete", { method: "POST", cookies: { [SESSION_COOKIE]: cookieValue } }),
     );
     expect(res.status).toBe(403);
     expect(await cacheRows(7)).toBe(1);
