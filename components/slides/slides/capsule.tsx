@@ -209,11 +209,15 @@ function GoalsForm({
           maxLength={MAX_LENGTH}
           placeholder={t.placeholder}
           aria-label={fill(t.goalLabel, { i: String(i + 1) }, "en")}
+          aria-describedby="capsule-hint"
           autoComplete="off"
           enterKeyHint="done"
           onChange={(e) => onChange(i, e.target.value)}
         />
       ))}
+      <p id="capsule-hint" className={css.capHint}>
+        {t.hint}
+      </p>
       <select
         aria-label={t.pick}
         value=""
