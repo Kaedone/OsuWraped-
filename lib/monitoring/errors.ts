@@ -27,11 +27,27 @@ export function scrubPath(raw: string): string {
     .slice(0, 120);
 }
 
-/** Первая строка сообщения без чисел-идентификаторов, почт, ссылок и длинных токенов. */
+const HEX = "[0-9a-f]{1,4}";
+const OCTET = "(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)";
+const IPV4 = `${OCTET}(?:\\.${OCTET}){3}`;
+/**
+ * IPv6: полная форма из 8 групп или сжатая с «::» (в т. ч. ::1 и ::ffff:1.2.3.4).
+ * Вокруг адреса не должно быть букв и цифр, чтобы не задевать «Foo::bar» и время «12:30:45».
+ */
+const IPV6_RE = new RegExp(
+  `(?<![\\w:])(?:(?:${HEX}:){7}${HEX}|(?=[0-9a-f:]*[0-9a-f])(?:${HEX}(?::${HEX})*)?::(?:${HEX}(?::${HEX})*)?(?::${IPV4})?)(?!\\w|:[0-9a-f]|\\.\\d)`,
+  "gi",
+);
+/** IPv4 вместе с портом, если он есть. */
+const IPV4_RE = new RegExp(`(?<![\\w.])${IPV4}(?::\\d{1,5})?(?!\\w|\\.\\d)`, "g");
+
+/** Первая строка сообщения без чисел-идентификаторов, IP, почт, ссылок и длинных токенов. */
 export function scrubMessage(raw: string): string {
   return (raw.split("\n")[0] ?? "")
     .replace(/https?:\/\/\S+/g, "<url>")
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "<email>")
+    .replace(IPV6_RE, "<ip>")
+    .replace(IPV4_RE, "<ip>")
     .replace(/\b[A-Za-z0-9_-]{24,}\b/g, "<token>")
     .replace(/\d{4,}/g, "#")
     .slice(0, MAX_MESSAGE);

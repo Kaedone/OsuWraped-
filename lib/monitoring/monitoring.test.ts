@@ -30,6 +30,28 @@ describe("scrubMessage", () => {
     expect(msg).toBe("session user # != token user # for <email> at <url>");
     expect(scrubMessage("bad abcdefghijklmnopqrstuvwxyz0123")).toBe("bad <token>");
   });
+  it("hides IPv4 addresses, with or without a port", () => {
+    expect(scrubMessage("connect ECONNREFUSED 10.0.0.1:5432")).toBe("connect ECONNREFUSED <ip>");
+    expect(scrubMessage("from 192.168.1.20 to 8.8.8.8: timeout")).toBe(
+      "from <ip> to <ip>: timeout",
+    );
+    expect(scrubMessage("fetch http://10.0.0.1:3000/x failed")).toBe("fetch <url> failed");
+  });
+  it("hides IPv6 addresses", () => {
+    // «::1:5432» сам по себе валидный IPv6, прячем целиком.
+    expect(scrubMessage("connect ECONNREFUSED ::1:5432")).toBe("connect ECONNREFUSED <ip>");
+    expect(scrubMessage("peer 2001:db8:85a3:0:0:8a2e:370:7334 reset")).toBe("peer <ip> reset");
+    expect(scrubMessage("peer [2001:db8::1]:443 reset")).toBe("peer [<ip>]:443 reset");
+    expect(scrubMessage("from fe80::1 and ::ffff:10.0.0.1")).toBe("from <ip> and <ip>");
+    expect(scrubMessage("ENETUNREACH 2a00:1450:4001:82a::200e")).toBe("ENETUNREACH <ip>");
+  });
+  it("does not mistake other numbers for IPs", () => {
+    expect(scrubMessage("Node v22.11.0 at 12:30:45, took 1.5s, 3 of 10")).toBe(
+      "Node v22.11.0 at 12:30:45, took 1.5s, 3 of 10",
+    );
+    expect(scrubMessage("Foo::bar is not a function")).toBe("Foo::bar is not a function");
+    expect(scrubMessage("bad value 999.1.1.1 or 1.2.3")).toBe("bad value 999.1.1.1 or 1.2.3");
+  });
   it("truncates long messages", () => {
     expect(scrubMessage("x ".repeat(300)).length).toBeLessThanOrEqual(200);
   });
