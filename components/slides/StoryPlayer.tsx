@@ -308,7 +308,7 @@ export function StoryPlayer({
 
       {/* Для клавиатуры и экранного диктора: скрыты, пока на них не встанет фокус (WCAG 2.4.7) */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-[12cqw] z-40 flex justify-center gap-[2cqw]"
+        className="pointer-events-none absolute inset-x-0 top-[8cqw] z-40 flex justify-start gap-[2cqw] px-[4cqw]"
         data-no-tap
       >
         {[
@@ -322,7 +322,7 @@ export function StoryPlayer({
               unlockAudio();
               dispatch({ type: b.type });
             }}
-            className="sr-only focus-visible:pointer-events-auto focus-visible:not-sr-only focus-visible:rounded-full focus-visible:bg-[var(--ink)] focus-visible:px-[4cqw] focus-visible:py-[2.4cqw] focus-visible:text-[max(14px,3.6cqw)] focus-visible:font-extrabold focus-visible:text-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+            className="sr-only focus-visible:pointer-events-auto focus-visible:not-sr-only focus-visible:rounded-full focus-visible:bg-[var(--ink)] focus-visible:px-[3.2cqw] focus-visible:py-[1.4cqw] focus-visible:text-[max(13px,3.2cqw)] focus-visible:font-extrabold focus-visible:text-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
           >
             {b.label}
           </button>
