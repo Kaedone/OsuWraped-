@@ -93,6 +93,6 @@ function MissMark({ x, y }: { x: number; y: number }) {
 
 /** Общий стиль кнопок на страницах ошибок. */
 export const ERROR_BUTTON_PRIMARY =
-  "bg-rose text-wine font-semibold rounded-full px-6 py-3 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
+  "bg-rose text-wine font-semibold rounded-full px-6 py-3 transition-[opacity,scale] duration-150 ease-out hover:opacity-90 active:not-disabled:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
 export const ERROR_BUTTON_SECONDARY =
-  "border-cream/40 text-cream font-semibold rounded-full border px-6 py-3 transition-colors hover:border-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";
+  "border-cream/40 text-cream font-semibold rounded-full border px-6 py-3 transition-[border-color,scale] duration-150 ease-out hover:border-cream active:not-disabled:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream";

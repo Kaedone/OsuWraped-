@@ -52,6 +52,18 @@ body {
   font-family: var(--ra-font-text);
 }
 
+/* Заголовки ровными строками, в абзацах без одинокого слова в конце. */
+@layer base {
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
 /* Зерно: добавь класс ra-grain к контейнеру с position: relative. */
 @utility ra-grain {
   &::after {
