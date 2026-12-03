@@ -81,7 +81,14 @@ export function CrashScreen({ error, retry }: { error: unknown; retry: () => voi
             title={t.soundHint}
             className="font-display cursor-pointer text-left"
           >
-            {combo}
+            {/* У Dela Gothic One нет tabular-nums: даём каждой цифре одну ширину, чтобы счётчик не дёргался. */}
+            {String(combo)
+              .split("")
+              .map((d, i) => (
+                <span key={i} className="inline-block w-[0.93em] text-center">
+                  {d}
+                </span>
+              ))}
             <span className="text-rose text-[0.3em]">x</span>
             <span className="sr-only"> {t.comboLabel}</span>
           </button>

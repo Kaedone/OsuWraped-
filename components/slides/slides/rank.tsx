@@ -45,7 +45,7 @@ export function RankSlide({ data, dict, locale, ui }: SlideProps) {
       )}
       <p className={`${css.t} ${rise(3)}`}>{lines.join(" ")}</p>
       {graph && (
-        <p className={`${css.k} ${rise(4)}`} style={{ marginTop: "auto", opacity: 0.75 }}>
+        <p className={`${css.k} ${rise(4)}`} style={{ marginTop: "auto", opacity: "var(--soft)" }}>
           {ui.rankLine}
         </p>
       )}

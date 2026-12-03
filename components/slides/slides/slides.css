@@ -47,6 +47,7 @@
 }
 .ra-s-bigWrap {
   white-space: normal;
+  text-wrap: balance;
   line-height: 1.02;
   overflow-wrap: anywhere;
 }
@@ -54,10 +55,12 @@
   font: 400 7.4cqw/1.05 var(--ra-font-display);
   margin: 0;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .ra-s-t {
-  font: 400 4.5cqw/1.35 var(--ra-font-text);
+  font: 400 4.5cqw/1.4 var(--ra-font-text);
   margin: 2cqw 0 0;
+  text-wrap: pretty;
 }
 .ra-s-note2 {
   font: 600 3.8cqw/1.3 var(--ra-font-text);
@@ -83,7 +86,7 @@
 }
 .ra-s-tag {
   align-self: flex-start;
-  font: 600 3cqw/1 var(--ra-font-text);
+  font: 600 max(12px, 3cqw) / 1 var(--ra-font-text);
   padding: 1.2cqw 2cqw;
   border-radius: 99px;
   border: 0.3cqw solid color-mix(in srgb, var(--ink) 45%, transparent);
@@ -138,7 +141,7 @@
   position: absolute;
   top: 0;
   translate: -50% 0;
-  font: 800 3.4cqw/1 var(--ra-font-text);
+  font: 800 max(12px, 3.4cqw) / 1 var(--ra-font-text);
   background: var(--ink);
   color: var(--bg);
   padding: 1.4cqw 2.4cqw;
@@ -157,9 +160,9 @@
 .ra-s-ax {
   display: flex;
   justify-content: space-between;
-  font: 600 3.1cqw/1 var(--ra-font-text);
+  font: 600 max(12px, 3.1cqw) / 1 var(--ra-font-text);
   margin-top: 2cqw;
-  opacity: 0.7;
+  opacity: var(--soft);
 }
 
 /* Обложка, наклейки модов */
@@ -298,8 +301,8 @@
   box-shadow: 0 0 0 0.6cqw var(--ink);
 }
 .ra-s-months span {
-  font: 600 2.6cqw/1 var(--ra-font-text);
-  opacity: 0.75;
+  font: 600 max(12px, 2.6cqw) / 1 var(--ra-font-text);
+  opacity: var(--soft);
 }
 
 /* Аватар, логотип */
@@ -390,7 +393,7 @@
 }
 .ra-s-grid > div {
   min-width: 0;
-  font: 600 3.1cqw/1.2 var(--ra-font-text);
+  font: 600 max(12px, 3.1cqw) / 1.2 var(--ra-font-text);
 }
 .ra-s-grid > div span {
   opacity: 0.65;
@@ -452,6 +455,11 @@
   padding: 3.4cqw;
   font: 800 3.8cqw/1 var(--ra-font-text);
   cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+.ra-s-btns button:not(:disabled):active,
+.ra-s-play a:active {
+  scale: 0.98;
 }
 .ra-s-btns button:disabled {
   opacity: 0.6;
@@ -478,6 +486,7 @@
   padding: 2.4cqw 4cqw;
   font: 800 3.4cqw/1.1 var(--ra-font-text);
   text-decoration: none;
+  transition: scale 150ms ease-out;
   max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
@@ -558,7 +567,10 @@
 }
 @keyframes ra-s-grow {
   from {
-    width: 0;
+    clip-path: inset(0 100% 0 0 round 99px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 99px);
   }
 }
 @keyframes ra-s-slidein {
@@ -597,11 +609,11 @@
   margin: -0.6cqw 0 0;
   text-align: center;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
-  font: 500 max(13px, 3.3cqw) / 1.3 var(--ra-font-text);
+  font: 400 max(13px, 3.3cqw) / 1.3 var(--ra-font-text);
 }
 .ra-s-capForm select {
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 400;
 }
 .ra-s-capForm .ra-s-btns {
   margin-top: 1cqw;

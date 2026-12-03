@@ -149,7 +149,7 @@ export function StoryPlayer({
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const target = e.target as HTMLElement | null;
-    if (target?.closest("input, textarea, select")) return;
+    if (target?.closest("input, textarea, select, [role=dialog]")) return;
     if (e.key === "ArrowRight") {
       unlockAudio();
       dispatch({ type: "next" });
@@ -195,6 +195,16 @@ export function StoryPlayer({
     dispatch(action);
   };
 
+  // Фокус был внутри плеера, а слайд сменился (сам по таймеру или стрелкой): кнопка, на которой
+  // стоял фокус, исчезла, и браузер бросил фокус на <body>. Возвращаем его в плеер (WCAG 2.4.3).
+  const focusInside = useRef(false);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !focusInside.current) return;
+    if (!document.activeElement || document.activeElement === document.body)
+      el.focus({ preventScroll: true });
+  }, [state.index, state.epoch]);
+
   const Slide = def.Component;
   const slideProps = {
     data,
@@ -209,11 +219,18 @@ export function StoryPlayer({
   const player = (
     <div
       ref={root}
+      tabIndex={-1}
+      onFocus={() => (focusInside.current = true)}
+      onBlur={(e) => {
+        // Ушли кликом или Tab наружу. Если элемент просто удалили, blur не приходит.
+        if (!e.currentTarget.contains(e.relatedTarget) && e.target.isConnected)
+          focusInside.current = false;
+      }}
       role="region"
       aria-roledescription="stories"
       aria-label={fill(ui.region, { year: String(data.year) }, locale)}
       style={slideVars(slideId) as CSSProperties}
-      className={`${styles.player} relative isolate flex h-dvh w-full shrink-0 flex-col overflow-hidden bg-[var(--bg)] font-sans text-[var(--ink)] transition-colors duration-300 sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-[22px] sm:shadow-2xl lg:h-[var(--ra-h,min(calc(100dvh-3rem),56rem))]`}
+      className={`${styles.player} relative isolate flex h-dvh w-full shrink-0 flex-col overflow-hidden bg-[var(--bg)] font-sans text-[var(--ink)] transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ink)] sm:aspect-[9/16] sm:h-[min(calc(100dvh-3rem),56rem)] sm:w-auto sm:rounded-[22px] sm:shadow-2xl lg:h-[var(--ra-h,min(calc(100dvh-3rem),56rem))]`}
       onPointerDown={onPointerDown}
       onPointerUp={(e) => endPress(e, false)}
       onPointerCancel={(e) => endPress(e, true)}
@@ -280,23 +297,36 @@ export function StoryPlayer({
       </div>
 
       {/* Подписи внизу: трек и подсказка */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-[7cqw] pb-[3.4cqw] text-[3cqw] text-[color-mix(in_srgb,var(--ink)_70%,transparent)]">
-        <span className="truncate">
-          {track && audioStatus !== "error" ? `♪ ${track.artist} - ${track.title}` : ""}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 px-[7cqw] pb-[3.4cqw] text-[max(12px,3cqw)]">
+        <span className="truncate opacity-[var(--soft)]">
+          {track && audioStatus !== "error" ? `♪ ${track.artist} – ${track.title}` : ""}
         </span>
         {state.paused && (
           <span className="shrink-0 font-semibold text-[var(--ink)]">{ui.paused}</span>
         )}
       </div>
 
-      {/* Для клавиатуры и экранного диктора */}
-      <div className="sr-only" data-no-tap>
-        <button type="button" onClick={() => dispatch({ type: "prev" })}>
-          {ui.prev}
-        </button>
-        <button type="button" onClick={() => dispatch({ type: "next" })}>
-          {ui.next}
-        </button>
+      {/* Для клавиатуры и экранного диктора: скрыты, пока на них не встанет фокус (WCAG 2.4.7) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-[8cqw] z-40 flex justify-start gap-[2cqw] px-[4cqw]"
+        data-no-tap
+      >
+        {[
+          { label: ui.prev, type: "prev" as const },
+          { label: ui.next, type: "next" as const },
+        ].map((b) => (
+          <button
+            key={b.type}
+            type="button"
+            onClick={() => {
+              unlockAudio();
+              dispatch({ type: b.type });
+            }}
+            className="sr-only focus-visible:pointer-events-auto focus-visible:not-sr-only focus-visible:rounded-full focus-visible:bg-[var(--ink)] focus-visible:px-[3.2cqw] focus-visible:py-[1.4cqw] focus-visible:text-[max(13px,3.2cqw)] focus-visible:font-extrabold focus-visible:text-[var(--bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+          >
+            {b.label}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -369,7 +399,7 @@ function IconButton({
       title={label}
       aria-pressed={pressed}
       onClick={onClick}
-      className="grid size-[max(10cqw,36px)] place-items-center rounded-full bg-[color-mix(in_srgb,var(--ink)_14%,transparent)] text-[var(--ink)] transition-colors hover:bg-[color-mix(in_srgb,var(--ink)_24%,transparent)] focus-visible:outline-2 focus-visible:outline-[var(--ink)]"
+      className="grid size-[max(10cqw,36px)] place-items-center rounded-full bg-[color-mix(in_srgb,var(--ink)_14%,transparent)] text-[var(--ink)] transition-[background-color,scale] duration-150 ease-out hover:bg-[color-mix(in_srgb,var(--ink)_24%,transparent)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] active:scale-[0.98]"
     >
       {children}
     </button>

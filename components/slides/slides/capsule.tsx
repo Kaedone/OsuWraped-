@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { fill, formatDate, type Dictionary } from "@/i18n";
 import type { ShareConsentText } from "@/i18n/legal";
 import { capsuleIdeas } from "../capsule-ideas";
@@ -250,12 +250,44 @@ function Consent({
   onAccept: () => void;
   onCancel: () => void;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  // Фокус вернётся туда, откуда открыли окно (кнопка «Запечатать»), если она ещё доступна.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const player = box.current?.closest<HTMLElement>("[tabindex]");
+    return () => {
+      const back = opener?.isConnected && !(opener as HTMLButtonElement).disabled ? opener : player;
+      back?.focus({ preventScroll: true });
+    };
+  }, []);
+  // Esc закрывает, Tab не выходит за окно (WCAG 2.1.2, APG: modal dialog).
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      onCancel();
+      return;
+    }
+    if (e.key !== "Tab" || !box.current) return;
+    const items = box.current.querySelectorAll<HTMLElement>("button:not(:disabled)");
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
   return (
     <div
+      ref={box}
       className={css.capConsent}
       role="dialog"
       aria-modal="true"
       aria-label={consent.title}
+      onKeyDown={onKeyDown}
       data-no-tap
     >
       <p className={css.capConsentTitle}>{consent.title}</p>

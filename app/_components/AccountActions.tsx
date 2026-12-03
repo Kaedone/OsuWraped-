@@ -16,7 +16,7 @@ export function AccountActions({
       <form action={withLocale("/api/auth/logout", urlLocale)} method="post">
         <button
           type="submit"
-          className="bg-cream/10 text-cream hover:bg-cream/20 min-h-11 rounded-2xl px-5 font-semibold transition-colors"
+          className="bg-cream/10 text-cream hover:bg-cream/20 min-h-11 rounded-2xl px-5 font-semibold transition-[background-color,scale] duration-150 ease-out active:not-disabled:scale-[0.98]"
         >
           {dict.home.logout}
         </button>
@@ -30,7 +30,7 @@ export function AccountActions({
           <form action={withLocale("/api/auth/delete", urlLocale)} method="post">
             <button
               type="submit"
-              className="bg-raspberry text-cream min-h-11 rounded-2xl px-5 font-extrabold transition-colors hover:bg-[#d23c5a]"
+              className="bg-raspberry text-cream min-h-11 rounded-2xl px-5 font-extrabold transition-[background-color,scale] duration-150 ease-out hover:bg-[#d23c5a] active:not-disabled:scale-[0.98]"
             >
               {dict.home.deleteConfirm}
             </button>
