@@ -75,7 +75,7 @@ GitHub Actions (`.github/workflows/snapshots-cron.yml`) вызывает тот 
 Чтобы ежечасный запуск заработал, добавь два секрета в репозиторий:
 
 1. Открой GitHub → репозиторий → Settings → Secrets and variables → Actions → New repository secret.
-2. `APP_URL`: адрес сайта, например `https://<проект>.vercel.app`.
+2. `APP_URL`: адрес сайта, `https://reverse-arrow.fyi` (тот же, что `APP_URL` в Vercel).
 3. `CRON_SECRET`: точно то же значение, что в переменных окружения Vercel.
 4. Проверить: вкладка Actions → Snapshots cron → Run workflow. В логе будет JSON с числом снимков.
 
