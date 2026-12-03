@@ -571,7 +571,7 @@
 .ra-s-capForm {
   display: flex;
   flex-direction: column;
-  gap: 2.4cqw;
+  gap: 2cqw;
   margin-top: 3.4cqw;
 }
 .ra-s-capForm input,
@@ -594,7 +594,8 @@
   outline-offset: 0;
 }
 .ra-s-capForm .ra-s-capHint {
-  margin: -0.8cqw 0 0;
+  margin: -0.6cqw 0 0;
+  text-align: center;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
   font: 500 max(13px, 3.3cqw) / 1.3 var(--ra-font-text);
 }
@@ -631,7 +632,7 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: 9cqw;
+  bottom: 6cqw;
   width: 20cqw;
   transform: translateX(-50%);
   transform-origin: 50% 90%;

@@ -215,9 +215,6 @@ function GoalsForm({
           onChange={(e) => onChange(i, e.target.value)}
         />
       ))}
-      <p id="capsule-hint" className={css.capHint}>
-        {t.hint}
-      </p>
       <select
         aria-label={t.pick}
         value=""
@@ -237,6 +234,9 @@ function GoalsForm({
           {busy ? t.working : t.seal}
         </button>
       </div>
+      <p id="capsule-hint" className={css.capHint}>
+        {t.hint}
+      </p>
     </form>
   );
 }
