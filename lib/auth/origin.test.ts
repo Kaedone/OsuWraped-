@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isSameOrigin } from "./origin";
 
-const APP = "https://reverse-arrow.vercel.app";
+const APP = "https://reverse-arrow.fyi";
 const post = (headers: Record<string, string>) =>
   new Request(`${APP}/api/share`, { method: "POST", headers });
 
@@ -21,7 +21,7 @@ describe("isSameOrigin", () => {
   });
 
   it("поддомен и другой порт не считаются своими", () => {
-    expect(isSameOrigin(post({ origin: "https://x.reverse-arrow.vercel.app" }), APP)).toBe(false);
+    expect(isSameOrigin(post({ origin: "https://x.reverse-arrow.fyi" }), APP)).toBe(false);
     expect(isSameOrigin(post({ origin: `${APP}:8443` }), APP)).toBe(false);
   });
 

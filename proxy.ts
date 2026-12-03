@@ -6,6 +6,9 @@ import { LOCALE_PARAM, URL_LOCALE_HEADER, isLocale } from "@/i18n/locales";
  * серверные компоненты, и generateMetadata. Чужой заголовок с тем же именем затираем.
  */
 export function proxy(request: NextRequest) {
+  const canonical = canonicalRedirect(request.nextUrl, request.headers.get("host"));
+  if (canonical) return NextResponse.redirect(canonical, 308);
+
   const lang = request.nextUrl.searchParams.get(LOCALE_PARAM);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete(URL_LOCALE_HEADER);
@@ -19,3 +22,28 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|ico|mp3|ogg|woff2?)$).*)",
   ],
 };
+
+/**
+ * Старый адрес *.vercel.app в продакшене ведёт на свой домен из APP_URL (308, путь и
+ * параметры сохраняются). API не трогаем: его вызывают cron Vercel и мониторинг, а
+ * POST после редиректа не повторяется. Превью-деплои и локальная разработка не затронуты.
+ */
+export function canonicalRedirect(
+  url: URL,
+  host: string | null,
+  env: Record<string, string | undefined> = process.env,
+): string | null {
+  if (env.VERCEL_ENV !== "production" || !host) return null;
+  const requestHost = host.toLowerCase().split(":")[0];
+  if (!requestHost.endsWith(".vercel.app")) return null;
+  if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return null;
+
+  let target: URL;
+  try {
+    target = new URL(env.APP_URL?.trim() ?? "");
+  } catch {
+    return null;
+  }
+  if (target.protocol !== "https:" || target.hostname.endsWith(".vercel.app")) return null;
+  return `${target.origin}${url.pathname}${url.search}`;
+}
