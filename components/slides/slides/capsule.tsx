@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { fill, formatDate, type Dictionary } from "@/i18n";
 import type { ShareConsentText } from "@/i18n/legal";
 import { capsuleIdeas } from "../capsule-ideas";
+import { slideVars } from "../palette";
 import type { SlideProps } from "./types";
 import { css, rise, Slide } from "./ui";
 
@@ -20,6 +22,37 @@ interface Status {
   consent: ShareConsentText | null;
 }
 
+/**
+ * Черновик целей живёт в sessionStorage вкладки: случайный тап мимо поля, жест «назад» или
+ * перезагрузка не стирают введённое. Только на этом устройстве и до закрытия вкладки;
+ * после запечатывания или удаления капсулы черновик стирается.
+ */
+function draftKey(data: SlideProps["data"]): string {
+  return `ra-capsule-draft:${data.user.id}:${data.year}:${data.ruleset}`;
+}
+
+function readDraft(key: string): string[] | null {
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    const v: unknown = raw ? JSON.parse(raw) : null;
+    if (!Array.isArray(v)) return null;
+    return Array.from({ length: GOALS }, (_, i) =>
+      typeof v[i] === "string" ? (v[i] as string).slice(0, MAX_LENGTH) : "",
+    );
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(key: string, goals: string[] | null) {
+  try {
+    if (!goals || goals.every((g) => !g.trim())) window.sessionStorage.removeItem(key);
+    else window.sessionStorage.setItem(key, JSON.stringify(goals));
+  } catch {
+    // Приватный режим или переполнено: просто без черновика.
+  }
+}
+
 function withLocale(url: string, locale: string): string {
   return `${url}${url.includes("?") ? "&" : "?"}locale=${locale}`;
 }
@@ -33,10 +66,21 @@ export function CapsuleSlide({ data, dict, locale, ui, capsuleUrl }: SlideProps)
   const t = dict.slides.capsule;
   const [phase, setPhase] = useState<Phase>(capsuleUrl ? "loading" : "compose");
   const [status, setStatus] = useState<Status | null>(null);
-  const [goals, setGoals] = useState<string[]>(() => Array.from({ length: GOALS }, () => ""));
+  // Слайд капсулы появляется только после действий игрока (история стартует с первого слайда),
+  // поэтому на сервере и при гидратации его нет и черновик можно читать прямо при создании.
+  const [goals, setGoals] = useState<string[]>(
+    () =>
+      (capsuleUrl && typeof window !== "undefined" && readDraft(draftKey(data))) ||
+      Array.from({ length: GOALS }, () => ""),
+  );
   const [reload, setReload] = useState(0);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const ideas = capsuleIdeas(data, locale, dict);
+  const key = draftKey(data);
+
+  useEffect(() => {
+    if (capsuleUrl) writeDraft(key, goals);
+  }, [capsuleUrl, key, goals]);
 
   useEffect(() => {
     if (!capsuleUrl) return;
@@ -89,6 +133,7 @@ export function CapsuleSlide({ data, dict, locale, ui, capsuleUrl }: SlideProps)
       if (!res.ok) throw new Error(String(res.status));
       const s = (await res.json()) as Status;
       setStatus(s);
+      writeDraft(key, null);
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setPhase(still ? "sealed" : "sealing");
       if (!still) setTimeout(() => setPhase("sealed"), SEAL_MS);
@@ -111,6 +156,7 @@ export function CapsuleSlide({ data, dict, locale, ui, capsuleUrl }: SlideProps)
       const res = await fetch(capsuleUrl, { method: "DELETE", credentials: "same-origin" });
       if (!res.ok) throw new Error(String(res.status));
       setGoals(Array.from({ length: GOALS }, () => ""));
+      writeDraft(key, null);
       setPhase("loading");
       setReload((n) => n + 1);
     } catch (e) {
@@ -280,37 +326,55 @@ function Consent({
       first.focus();
     }
   };
-  return (
-    <div
-      ref={box}
-      className={css.capConsent}
-      role="dialog"
-      aria-modal="true"
-      aria-label={consent.title}
-      onKeyDown={onKeyDown}
-      data-no-tap
-    >
-      <p className={css.capConsentTitle}>{consent.title}</p>
-      {consent.blocks.map((b, i) =>
-        "p" in b ? (
-          <p key={i}>{b.p}</p>
-        ) : "list" in b ? (
-          <ul key={i}>
-            {b.list.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
-        ) : null,
-      )}
-      <div className={css.btns}>
-        <button type="button" className={css.a} onClick={onAccept} autoFocus>
-          {consent.accept}
-        </button>
-        <button type="button" className={css.b} onClick={onCancel}>
-          {consent.cancel}
-        </button>
+  // Окно поверх всего экрана (на телефоне во весь экран, на ПК по центру): вне плеера,
+  // поэтому цвета слайда передаём сами. Пока открыто, страница под ним не прокручивается.
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+  const accept = useRef<HTMLButtonElement>(null);
+  // Фокус на «Согласен» без прокрутки: иначе текст уезжал вверх и начало было не видно.
+  useEffect(() => accept.current?.focus({ preventScroll: true }), []);
+  return createPortal(
+    <div className={css.capOverlay} style={slideVars("capsule")} data-no-tap>
+      <div
+        ref={box}
+        className={css.capConsent}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="capsule-consent-title"
+        onKeyDown={onKeyDown}
+      >
+        <div className={css.capConsentBody}>
+          <p id="capsule-consent-title" className={css.capConsentTitle}>
+            {consent.title}
+          </p>
+          {consent.blocks.map((b, i) =>
+            "p" in b ? (
+              <p key={i}>{b.p}</p>
+            ) : "list" in b ? (
+              <ul key={i}>
+                {b.list.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            ) : null,
+          )}
+        </div>
+        <div className={`${css.btns} ${css.capConsentBtns}`}>
+          <button ref={accept} type="button" className={css.a} onClick={onAccept}>
+            {consent.accept}
+          </button>
+          <button type="button" className={css.b} onClick={onCancel}>
+            {consent.cancel}
+          </button>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

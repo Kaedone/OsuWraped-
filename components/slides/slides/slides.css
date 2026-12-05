@@ -786,26 +786,64 @@ button.ra-s-tagStrong i {
 }
 
 /* Согласие поверх слайда */
-.ra-s-slide > .ra-s-capConsent {
-  position: absolute;
+/* Согласие: во весь экран телефона, на широком экране окно по центру. Текст прокручивается,
+   кнопки всегда видны внизу. Окно вне плеера (портал), поэтому cqw тут нет: размеры в px/vw. */
+.ra-s-capOverlay {
+  position: fixed;
   inset: 0;
-  z-index: 6;
-  overflow-y: auto;
-  padding: 15cqw 7cqw 8cqw;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, black 55%, transparent);
+}
+.ra-s-capConsent {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font: 400 3.5cqw/1.4 var(--ra-font-text);
+  font: 400 max(15px, min(4vw, 17px)) / 1.45 var(--ra-font-text);
+}
+@media (min-width: 640px) {
+  .ra-s-capConsent {
+    width: min(560px, 92vw);
+    height: auto;
+    max-height: min(88dvh, 820px);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
+  }
+}
+.ra-s-capConsentBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(24px, env(safe-area-inset-top)) 24px 12px;
+}
+.ra-s-capConsent .ra-s-capConsentBtns {
+  flex: none;
+  margin: 0;
+  padding: 14px 24px max(18px, env(safe-area-inset-bottom));
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.ra-s-capConsent .ra-s-capConsentBtns button {
+  padding: 14px;
+  border-radius: 12px;
+  font: 800 16px/1.15 var(--ra-font-text);
 }
 .ra-s-capConsent p {
-  margin: 0 0 2cqw;
+  margin: 0 0 10px;
 }
 .ra-s-capConsent ul {
-  margin: 0 0 2cqw;
-  padding-left: 5cqw;
+  margin: 0 0 10px;
+  padding-left: 22px;
 }
 .ra-s-capConsent .ra-s-capConsentTitle {
-  font: 400 6cqw/1.1 var(--ra-font-display);
-  margin-bottom: 3cqw;
+  font: 400 24px/1.15 var(--ra-font-display);
+  margin-bottom: 14px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

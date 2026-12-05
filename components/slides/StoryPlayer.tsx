@@ -176,6 +176,10 @@ export function StoryPlayer({
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (isControl(e) || e.button !== 0) return;
+    // Открыта клавиатура (фокус в поле ввода): тап мимо поля только закрывает её, а не листает.
+    // Иначе игрок, набирая цели капсулы, случайно уходил со слайда (отзыв тестера 5 дек).
+    const active = document.activeElement;
+    if (active?.matches("input, textarea, select") && root.current?.contains(active)) return;
     const timer = setTimeout(() => dispatch({ type: "holdStart" }), HOLD_MS);
     press.current = { t: performance.now(), timer };
   };
