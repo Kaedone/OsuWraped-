@@ -22,7 +22,7 @@ export interface Stat {
     | "archetype";
   label: string;
   value: string;
-  /** Длинное значение (название карты, ник): мелким шрифтом в одну строку. */
+  /** Длинное значение (название карты, ник): мельче и до двух строк. */
   small?: boolean;
   /** Во всю ширину и акцентом (тип игрока). */
   wide?: boolean;
@@ -85,4 +85,48 @@ export function initials(username: string): string {
   const parts = username.split(/[\s_\-.]+/).filter(Boolean);
   const s = parts.length > 1 ? parts[0][0] + parts[1][0] : username.slice(0, 2);
   return s.toUpperCase();
+}
+
+/**
+ * Примерная ширина строки Dela Gothic One в em. Шрифт широкий, но цифра 1, точки,
+ * запятые и строчные уже заглавных: без этого «top-1.1%» считался бы длиннее, чем есть.
+ */
+export function displayEms(text: string): number {
+  let ems = 0;
+  for (const ch of text) {
+    if (/[.,:;'!|]/.test(ch)) ems += 0.3;
+    else if (/[-~\s]/.test(ch)) ems += 0.5;
+    else if (ch === "1") ems += 0.6;
+    else if (/[0-9]/.test(ch)) ems += 0.8;
+    else if (ch === "%" || ch === "#") ems += 0.9;
+    else if (ch === ch.toLowerCase()) ems += 0.68;
+    else ems += 0.85;
+  }
+  return ems;
+}
+
+/**
+ * Размер шрифта, чтобы строка влезла в ширину: не крупнее base и не мельче min.
+ * Единицы любые, но одни для всех трёх чисел (cqw слайда или u карточки).
+ */
+export function fitFont(text: string, base: number, width: number, min = base * 0.6): number {
+  const size = width / Math.max(1, displayEms(text));
+  return Math.round(Math.max(min, Math.min(base, size)) * 10) / 10;
+}
+
+/** Ширина ячейки в сетке итога и шапки с ником, в % ширины карточки. */
+export const STAT_WIDTH = 34;
+export const NAME_WIDTH = 60;
+
+/**
+ * Размер значения в ячейке итога (cqw слайда = u карточки). Число ужимаем, чтобы влезло
+ * в строку. Название карты и ник маппера идут в две строки: ужимаем так, чтобы в строку
+ * влезло самое длинное слово, тогда перенос будет между словами, а не посреди слова.
+ */
+export function statFont(st: Stat): number {
+  if (!st.small) return fitFont(st.value, 6, STAT_WIDTH);
+  const longest = st.value
+    .split(/\s+/)
+    .reduce((a, b) => (displayEms(b) > displayEms(a) ? b : a), "");
+  return fitFont(longest, 4.4, STAT_WIDTH, 3.2);
 }

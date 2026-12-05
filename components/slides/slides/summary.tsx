@@ -1,5 +1,5 @@
 import { capitalize } from "../format";
-import { initials, summaryStats } from "../summary-stats";
+import { fitFont, initials, NAME_WIDTH, statFont, summaryStats } from "../summary-stats";
 import { ShareButtons } from "./share-button";
 import type { SlideProps } from "./types";
 import { fill } from "@/i18n";
@@ -20,14 +20,11 @@ export function SummarySlide({ data, dict, locale, ui, onRestart, cardUrl }: Sli
     <Slide>
       <div className={`${css.card} ${rise()}`}>
         <div className={css.hd}>
-          <Slider
-            viewBox={{ w: 100, h: 34 }}
-            r={6}
-            shape={{ d: "M64 24 C72 24 72 9 80 9 C86 9 88 14 90 18", head: [90, 18] }}
-          />
           <Avatar url={user.avatarUrl} fallback={initials(user.username)} />
           <div>
-            <b>{user.username}</b>
+            <b style={{ fontSize: `${fitFont(user.username, 5.4, NAME_WIDTH, 3.6)}cqw` }}>
+              {user.username}
+            </b>
             <small>{dict.brand.tagline}</small>
           </div>
         </div>
@@ -36,13 +33,21 @@ export function SummarySlide({ data, dict, locale, ui, onRestart, cardUrl }: Sli
             <div key={st.id} className={st.wide ? css.wide : undefined}>
               <span>{st.label}</span>
               <b
-                className={st.small ? css.sm : !st.wide && st.value.length > 7 ? css.md : undefined}
-                title={st.small ? st.value : undefined}
+                className={st.small ? css.sm : undefined}
+                style={st.wide ? undefined : { fontSize: `${statFont(st)}cqw` }}
               >
                 {st.id === "archetype" ? capitalize(st.value) : st.value}
               </b>
             </div>
           ))}
+        </div>
+        {/* Слайдер в свободном месте между цифрами и подвалом, как на карточке-картинке. */}
+        <div className={css.tail} aria-hidden>
+          <Slider
+            viewBox={{ w: 100, h: 34 }}
+            r={7.4}
+            shape={{ d: "M8 25 C24 9 46 31 64 15 C74 7 82 9 90 13", head: [90, 13] }}
+          />
         </div>
         {data.isShortVersion && (
           <p className={css.t} style={{ padding: "0 5cqw" }}>

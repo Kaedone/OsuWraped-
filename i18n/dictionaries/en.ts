@@ -115,6 +115,19 @@ export const en = {
     last_90_days: "last 90 days",
     allModes: "across all osu! modes",
   },
+  /** Пояснение по нажатию на метку точности: откуда цифра и почему она не точная. */
+  reliabilityHint: {
+    open: "How is this counted?",
+    close: "Close",
+    archetype:
+      "We look at your 2026 plays from your top 200: mods, map length, BPM, accuracy and mappers. Your type is the one you match most closely.",
+    favourites: "Counted from your 2026 plays in your top 200, not from every map you played.",
+    all_time:
+      "osu! counts plays on a map for all time, not by year. So this number covers every year you've played, not just 2026.",
+    last_90_days: "osu! keeps rank history for the last 90 days only.",
+    allModes:
+      "osu! counts monthly plays across all modes together, so taiko, catch and mania are included.",
+  },
   comparison: {
     moreThan: "More than {x}% of Reverse Arrow players.",
     top: "You're in the top {y}% of Reverse Arrow players.",
@@ -156,7 +169,10 @@ export const en = {
       body: "A growth year, no doubt.",
     },
     mods: { title: "{mods} in {p}% of your top plays.", body: "You know what you like." },
-    mostPlayed: { title: "You played it {times}.", body: "You know this one by heart." },
+    mostPlayed: {
+      title: "All-time, you've played it {times}.",
+      body: "Not just in 2026: osu! only counts map plays for all time.",
+    },
     favourites: {
       title: "Your mapper of the year: {mapper}.",
       body: "And {artist} owned your headphones.",

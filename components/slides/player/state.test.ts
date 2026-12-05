@@ -76,6 +76,16 @@ describe("плеер: пауза", () => {
   });
 });
 
+describe("плеер: пауза для пояснения", () => {
+  it("ставит на паузу и не снимает уже стоящую", () => {
+    expect(isRunning(run(3, { type: "pause" }))).toBe(false);
+    expect(run(3, { type: "togglePause" }, { type: "pause" }).paused).toBe(true);
+  });
+  it("до старта ничего не делает", () => {
+    expect(playerReducer(initialPlayerState(3), { type: "pause" }).paused).toBe(false);
+  });
+});
+
 describe("тап", () => {
   it("левая треть назад, остальное вперёд, удержание ничего", () => {
     const s = run(3);

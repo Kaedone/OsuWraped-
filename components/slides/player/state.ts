@@ -33,6 +33,8 @@ export type PlayerAction =
   | { type: "prev" }
   | { type: "goto"; index: number }
   | { type: "togglePause" }
+  /** Пауза без переключения: игрок открыл пояснение и читает. */
+  | { type: "pause" }
   | { type: "holdStart" }
   | { type: "holdEnd" }
   | { type: "visibility"; hidden: boolean }
@@ -76,6 +78,8 @@ export function playerReducer(s: PlayerState, a: PlayerAction): PlayerState {
       return show(s, Math.min(Math.max(Math.trunc(a.index), 0), s.count - 1));
     case "togglePause":
       return { ...s, paused: !s.paused };
+    case "pause":
+      return !s.started || s.paused ? s : { ...s, paused: true };
     case "holdStart":
       return s.holding ? s : { ...s, holding: true };
     case "holdEnd":

@@ -10,7 +10,14 @@ import { getDictionary, type Locale } from "@/i18n";
 import type { WrappedData } from "@/types";
 import { capitalize } from "@/components/slides/format";
 import { arrowPath, type SliderShape } from "@/components/slides/slider";
-import { initials, summaryStats, type Stat } from "@/components/slides/summary-stats";
+import {
+  fitFont,
+  initials,
+  NAME_WIDTH,
+  statFont,
+  summaryStats,
+  type Stat,
+} from "@/components/slides/summary-stats";
 import { CARD_SIZES, CARD_THEME as T, type CardFormat } from "./theme";
 
 export interface ShareCardProps {
@@ -171,17 +178,28 @@ function StatCell({ st, u, og }: { st: Stat; u: (n: number) => number; og?: bool
         {label}
       </div>
       <div
-        style={{
-          fontFamily: T.display,
-          fontSize: u(
-            (og ? 4.4 : st.small ? 4 : 6) * (st.value.length > 7 ? (og ? 0.66 : 0.78) : 1),
-          ),
-          lineHeight: 1.05,
-          marginTop: u(og ? 0.4 : 1),
-          whiteSpace: "nowrap",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-        }}
+        style={
+          og
+            ? {
+                fontFamily: T.display,
+                fontSize: u(4.4 * (st.value.length > 7 ? 0.66 : 1)),
+                lineHeight: 1.05,
+                marginTop: u(0.4),
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }
+            : {
+                fontFamily: T.display,
+                fontSize: u(statFont(st)),
+                lineHeight: st.small ? 1.12 : 1.05,
+                marginTop: u(1),
+                // Название карты и маппер до двух строк, как на слайде «Итог».
+                ...(st.small
+                  ? { display: "block", lineClamp: 2, overflow: "hidden" }
+                  : { whiteSpace: "nowrap" }),
+              }
+        }
       >
         {value(st)}
       </div>
@@ -193,16 +211,25 @@ function StatCell({ st, u, og }: { st: Stat; u: (n: number) => number; og?: bool
  * Слайдер между цифрами и слоганом. Высоту свободного места Satori заранее не скажет,
  * поэтому оцениваем её по числу строк (в u, 1% ширины): мало места — слайдера нет.
  */
-function tailSlider(stats: Stat[]): { shape: SliderShape; h: number } | null {
+function tailSlider(stats: Stat[]): { shape: SliderShape; h: number; height: number } | null {
   const cells = stats.filter((s) => !s.wide);
   const rows = Math.ceil(cells.length / 2);
   const wide = stats.find((s) => s.wide);
   const wideH = !wide ? 0 : wide.value.length > 14 ? 26 : 18;
-  const free = 98 - rows * 14.5 - wideH;
+  // Шапка без слайдера (ник во всю ширину), поэтому места под цифрами больше, чем раньше.
+  const free = 121 - rows * 14.5 - wideH;
   if (free >= 60)
-    return { shape: { d: "M10 48 C26 18 48 58 66 28 C74 14 82 16 88 22", head: [88, 22] }, h: 60 };
-  if (free >= 32)
-    return { shape: { d: "M8 21 C24 7 46 27 64 13 C74 5 82 7 90 11", head: [90, 11] }, h: 30 };
+    return {
+      shape: { d: "M10 48 C26 18 48 58 66 28 C74 14 82 16 88 22", head: [88, 22] },
+      h: 60,
+      height: 48,
+    };
+  if (free >= 20)
+    return {
+      shape: { d: "M8 21 C24 7 46 27 64 13 C74 5 82 7 90 11", head: [90, 11] },
+      h: 30,
+      height: Math.min(24, free - 4),
+    };
   return null;
 }
 
@@ -237,28 +264,18 @@ function StoryCard({ data, locale, avatar, site }: Omit<ShareCardProps, "format"
         <div
           style={flex({
             position: "relative",
-            height: u(30),
-            padding: `${u(4.6)}px ${u(5)}px`,
-            alignItems: "flex-start",
+            padding: `${u(4.6)}px ${u(5)}px ${u(5)}px`,
+            alignItems: "center",
           })}
         >
-          <Slider
-            shape={{ d: "M64 24 C72 24 72 9 80 9 C86 9 88 14 90 18", head: [90, 18] }}
-            w={100}
-            h={34}
-            r={6}
-            edge={13}
-            body={10.4}
-            style={{ left: 0, top: 0, width: u(86), height: u(30) }}
-          />
           <Avatar src={avatar} name={data.user.username} size={u(12)} />
           <div style={flex({ flexDirection: "column", marginLeft: u(3) })}>
             <div
               style={{
                 fontFamily: T.display,
-                fontSize: u(5.4),
+                fontSize: u(fitFont(data.user.username, 5.4, NAME_WIDTH, 3.6)),
                 lineHeight: 1.1,
-                maxWidth: u(46),
+                maxWidth: u(66),
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -291,7 +308,12 @@ function StoryCard({ data, locale, avatar, site }: Omit<ShareCardProps, "format"
               r={7.4}
               edge={13}
               body={10.4}
-              style={{ left: u(3), bottom: 0, width: u(80), height: u(0.8 * tail.h) }}
+              style={{
+                left: u(3),
+                bottom: 0,
+                width: u((80 * tail.height) / (0.8 * tail.h)),
+                height: u(tail.height),
+              }}
             />
           )}
         </div>

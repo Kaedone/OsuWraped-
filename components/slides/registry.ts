@@ -11,8 +11,8 @@ import { SummarySlide } from "./slides/summary";
 import { ModsSlide, NewTopPlaysSlide, TopPlaySlide } from "./slides/top-plays";
 import type { SlideProps } from "./slides/types";
 
-/** 7 секунд на слайд (design/STYLE.md). */
-const SLIDE_MS = 7000;
+/** 11 секунд на слайд: по отзывам тестеров 7 секунд пролетали слишком быстро. */
+const SLIDE_MS = 11000;
 
 export interface SlideDef {
   Component: ComponentType<SlideProps>;

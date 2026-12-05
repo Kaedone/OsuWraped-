@@ -3,7 +3,7 @@ import { fitSize, splitTemplate } from "../format";
 import type { SlideProps } from "./types";
 import { Cover, css, ReliabilityNote, rise, Slide, Slider } from "./ui";
 
-export function MostPlayedSlide({ data, dict, locale, ui }: SlideProps) {
+export function MostPlayedSlide({ data, dict, locale, ui, onPause }: SlideProps) {
   const m = data.mostPlayed;
   if (!m) return null;
   const t = dict.slides.mostPlayed;
@@ -20,20 +20,31 @@ export function MostPlayedSlide({ data, dict, locale, ui }: SlideProps) {
         {m.map.artist} · [{m.map.version}]
       </p>
       <div className={css.bottom}>
-        <p className={`${css.k} ${rise(3)}`}>{before}</p>
+        <div className={rise(3)}>
+          <ReliabilityNote
+            reliability={m.reliability}
+            dict={dict}
+            hint="all_time"
+            onOpen={onPause}
+            strong
+            below
+          />
+        </div>
+        <p className={`${css.k} ${rise(3)}`} style={{ marginTop: "3cqw" }}>
+          {before}
+        </p>
         <p className={`${css.big} ${rise(3)}`}>{formatNumber(m.count, locale)}</p>
         <p className={`${css.mid} ${rise(3)}`}>
           {word}
           {after}
         </p>
         <p className={`${css.t} ${rise(4)}`}>{t.body}</p>
-        <ReliabilityNote reliability={m.reliability} dict={dict} />
       </div>
     </Slide>
   );
 }
 
-export function FavouritesSlide({ data, dict, locale, ui }: SlideProps) {
+export function FavouritesSlide({ data, dict, locale, ui, onPause }: SlideProps) {
   const f = data.favourites;
   if (!f) return null;
   const t = dict.slides.favourites;
@@ -63,7 +74,12 @@ export function FavouritesSlide({ data, dict, locale, ui }: SlideProps) {
         </p>
       )}
       <div className={css.bottom}>
-        <ReliabilityNote reliability={f.reliability} dict={dict} />
+        <ReliabilityNote
+          reliability={f.reliability}
+          dict={dict}
+          hint="favourites"
+          onOpen={onPause}
+        />
       </div>
     </Slide>
   );

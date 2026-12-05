@@ -13,4 +13,6 @@ export interface SlideProps {
   capsuleUrl?: string;
   /** Начать историю сначала (кнопка на последнем слайде). */
   onRestart?: () => void;
+  /** Поставить историю на паузу (игрок открыл пояснение и читает). */
+  onPause?: () => void;
 }
