@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { createPortal } from "react-dom";
 import { fill, formatDate, type Dictionary } from "@/i18n";
 import type { ShareConsentText } from "@/i18n/legal";
@@ -306,13 +313,17 @@ function Consent({
       back?.focus({ preventScroll: true });
     };
   }, []);
-  // Esc закрывает, Tab не выходит за окно (WCAG 2.1.2, APG: modal dialog).
+  // Esc закрывает окно, даже если фокус ушёл из него (клик мимо на ПК).
+  const onEsc = useEffectEvent((e: globalThis.KeyboardEvent) => {
+    if (e.key === "Escape") onCancel();
+  });
+  useEffect(() => {
+    const listener = (e: globalThis.KeyboardEvent) => onEsc(e);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
+  // Tab не выходит за окно (WCAG 2.1.2, APG: modal dialog).
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      onCancel();
-      return;
-    }
     if (e.key !== "Tab" || !box.current) return;
     const items = box.current.querySelectorAll<HTMLElement>("button:not(:disabled)");
     const first = items[0];
@@ -339,7 +350,15 @@ function Consent({
   // Фокус на «Согласен» без прокрутки: иначе текст уезжал вверх и начало было не видно.
   useEffect(() => accept.current?.focus({ preventScroll: true }), []);
   return createPortal(
-    <div className={css.capOverlay} style={slideVars("capsule")} data-no-tap>
+    <div
+      className={css.capOverlay}
+      style={slideVars("capsule")}
+      data-no-tap
+      // Клик по затемнению вокруг окна (ПК) — как «Отмена»: цели остаются в полях.
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onCancel();
+      }}
+    >
       <div
         ref={box}
         className={css.capConsent}
