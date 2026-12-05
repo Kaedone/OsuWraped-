@@ -367,4 +367,28 @@ export const mockNewbie: WrappedData = {
   },
 };
 
-export const allMocks = { mockTopPlayer, mockAveragePlayer, mockNewbie };
+/**
+ * Длинные ник, карта и маппер (отзыв тестеров 5 дек): проверка вёрстки итоговой карточки.
+ * Ник в 15 знаков — максимум osu!.
+ */
+export const mockLongNames: WrappedData = {
+  ...mockTopPlayer,
+  user: { ...mockTopPlayer.user, username: "Maximilian_Wolf" },
+  mostPlayed: {
+    ...mockTopPlayer.mostPlayed!,
+    map: map(900002, "Another Band", "Extraordinarily Moskovskie Nights", "Hard", 4.1),
+    count: 531,
+  },
+  favourites: {
+    ...mockTopPlayer.favourites!,
+    mapper: { userId: 1002, name: "Wonderful_Mappr", count: 9 },
+  },
+  rank: { ...mockTopPlayer.rank!, current: 21842, topPercent: 1.1 },
+  archetype: {
+    id: "hiddenEnjoyer",
+    traits: [{ key: "hdShare", value: 0.86 }],
+    reliability: "estimate",
+  },
+};
+
+export const allMocks = { mockTopPlayer, mockAveragePlayer, mockNewbie, mockLongNames };

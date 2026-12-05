@@ -214,6 +214,7 @@ export function StoryPlayer({
     cardUrl,
     capsuleUrl,
     onRestart: () => dispatch({ type: "restart" }),
+    onPause: () => dispatch({ type: "pause" }),
   };
 
   const player = (

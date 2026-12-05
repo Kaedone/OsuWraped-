@@ -30,7 +30,7 @@
 }
 /* Слайдер (app/_components/Motif.tsx, стили .ra-slider в globals.css) лежит под текстом. */
 .ra-s-slide > .ra-slider,
-.ra-s-hd > .ra-slider {
+.ra-s-tail > .ra-slider {
   position: absolute;
   z-index: 0;
 }
@@ -91,6 +91,80 @@
   border-radius: 99px;
   border: 0.3cqw solid color-mix(in srgb, var(--ink) 45%, transparent);
   margin-top: 3cqw;
+}
+/* Метка-кнопка с пояснением (reliability-note.tsx). */
+.ra-s-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+button.ra-s-tagBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  min-height: 24px;
+  transition: background-color 0.15s ease;
+}
+button.ra-s-tagBtn:hover {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+button.ra-s-tagBtn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+button.ra-s-tagBtn i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  font-size: 0.85em;
+}
+/* Залитая крупная метка: без неё цифру легко понять неверно («за всё время»). */
+.ra-s-tag.ra-s-tagStrong {
+  font-size: max(14px, 4cqw);
+  padding: 1.8cqw 3cqw;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+button.ra-s-tagBtn.ra-s-tagStrong:hover {
+  background: color-mix(in srgb, var(--ink) 85%, var(--bg));
+}
+button.ra-s-tagStrong i {
+  background: color-mix(in srgb, var(--bg) 22%, transparent);
+}
+/* Пояснение всплывает поверх слайда и ничего не сдвигает: над меткой или под ней. */
+.ra-s-note {
+  position: relative;
+}
+.ra-s-hint {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 2cqw);
+  z-index: 5;
+  width: min(78cqw, 340px);
+  margin: 0;
+  padding: 2.8cqw 3.6cqw;
+  border-radius: 3cqw;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 1.5cqw 5cqw rgb(0 0 0 / 0.3);
+  font: 500 max(13px, 3.4cqw) / 1.35 var(--ra-font-text);
+}
+.ra-s-note.ra-s-below .ra-s-hint {
+  bottom: auto;
+  top: calc(100% + 2cqw);
+}
+.ra-s-hint[hidden] {
+  display: none;
 }
 .ra-s-bottom {
   margin-top: auto;
@@ -352,11 +426,10 @@
 }
 .ra-s-hd {
   position: relative;
-  height: 30cqw;
   flex: none;
-  padding: 4.6cqw 5cqw;
+  padding: 4.6cqw 5cqw 5cqw;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 3cqw;
 }
 .ra-s-hd .ra-s-av {
@@ -367,11 +440,10 @@
   z-index: 1;
   flex: none;
 }
+/* Размер ника подбирает summary.tsx под длину; многоточие только на крайний случай. */
 .ra-s-hd b {
   font: 400 5.4cqw/1.1 var(--ra-font-display);
   display: block;
-  /* Длинный ник не залезает на слайдер, как и на карточке-картинке. */
-  max-width: 40cqw;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -383,6 +455,25 @@
 .ra-s-hd > div {
   position: relative;
   z-index: 1;
+  min-width: 0;
+}
+/* Свободное место под цифрами: слайдер ужимается под высоту, на тесной карточке пропадает. */
+.ra-s-tail {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+}
+.ra-s-tail > .ra-slider {
+  inset: auto auto 1cqw 3cqw;
+  height: min(100% - 1cqw, 26cqw);
+  width: auto;
+  aspect-ratio: 100 / 34;
+}
+@container (max-height: 30px) {
+  .ra-s-tail > .ra-slider {
+    display: none;
+  }
 }
 .ra-s-grid {
   display: grid;
@@ -403,16 +494,15 @@
   font: 400 6cqw/1.05 var(--ra-font-display);
   margin-top: 1cqw;
 }
-/* Длинное число («топ-0,06%», «#1 234 567»): мельче и без переноса, как на карточке. */
-.ra-s-grid b.ra-s-md {
-  font-size: 4.4cqw;
-  white-space: nowrap;
-}
+/* Название карты и ник маппера: мельче, до двух строк, дальше многоточие. */
 .ra-s-grid b.ra-s-sm {
-  font-size: 4cqw;
-  white-space: nowrap;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .ra-s-grid .ra-s-wide {
   grid-column: 1/-1;

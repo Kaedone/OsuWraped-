@@ -16,7 +16,7 @@ import {
 /** Плейкаунт по месяцам osu! общий для всех режимов: при доле режима < 90% подписываем. */
 const mixedModes = (share: number) => share < 0.9;
 
-export function PlaysSlide({ data, dict, locale }: SlideProps) {
+export function PlaysSlide({ data, dict, locale, onPause }: SlideProps) {
   const p = data.plays;
   if (!p) return null;
   const t = dict.slides.plays;
@@ -44,14 +44,16 @@ export function PlaysSlide({ data, dict, locale }: SlideProps) {
       <p className={`${css.note2} ${rise(3)}`}>
         {up ? fill(t.body, { delta: p.changePercent! }, locale) : t.bodyDown}
       </p>
-      {mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
+      {mixedModes(p.rulesetShare) && (
+        <ReliabilityNote reliability="allModes" dict={dict} hint="allModes" onOpen={onPause} />
+      )}
       {cmp ? <Dots percentile={cmp.percentile} /> : <div className={css.bottom} />}
       <ComparisonLine comparison={p.comparison} dict={dict} locale={locale} />
     </Slide>
   );
 }
 
-export function PeakMonthSlide({ data, dict, locale, ui }: SlideProps) {
+export function PeakMonthSlide({ data, dict, locale, ui, onPause }: SlideProps) {
   const p = data.plays;
   if (!p) return null;
   const t = dict.slides.peakMonth;
@@ -70,7 +72,9 @@ export function PeakMonthSlide({ data, dict, locale, ui }: SlideProps) {
         {fill(t.body, { maps: count(peak, locale, dict.units.maps) }, locale)}
         {p.currentMonthPartial && p.peakMonth === 11 ? ` ${ui.decemberPartial}` : ""}
       </p>
-      {mixedModes(p.rulesetShare) && <ReliabilityNote reliability="allModes" dict={dict} />}
+      {mixedModes(p.rulesetShare) && (
+        <ReliabilityNote reliability="allModes" dict={dict} hint="allModes" onOpen={onPause} />
+      )}
       <div className={`${css.months} ${rise(3)}`} role="img" aria-label={ui.labels.peakMonth}>
         {p.byMonth.map((v, m) => (
           <div key={m}>

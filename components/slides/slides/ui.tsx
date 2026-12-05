@@ -5,7 +5,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { comparisonLine, type Dictionary, type Locale } from "@/i18n";
-import type { Comparison, Reliability } from "@/types";
+import type { Comparison } from "@/types";
 import { percentParts } from "../format";
 import { Mark as MotifMark, SliderMotif } from "@/app/_components/Motif";
 import { cls } from "../cls";
@@ -130,20 +130,7 @@ export function Scale({ percentile, label }: { percentile: number; label: string
   );
 }
 
-const RELIABILITY_KEYS = ["estimate", "all_time", "last_90_days"] as const;
-
-/** Подпись о точности данных. Для точных данных ничего не рисует. */
-export function ReliabilityNote({
-  reliability,
-  dict,
-}: {
-  reliability: Reliability | "allModes";
-  dict: Dictionary;
-}) {
-  if (reliability === "exact") return null;
-  if (reliability !== "allModes" && !RELIABILITY_KEYS.includes(reliability)) return null;
-  return <span className={s.tag}>{dict.reliability[reliability]}</span>;
-}
+export { ReliabilityNote } from "./reliability-note";
 
 /** Обложка карты; без картинки остаются полосы акцентов. */
 export function Cover({ url }: { url: string }) {

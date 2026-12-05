@@ -12,6 +12,7 @@ const LABELS: Record<MockName, string> = {
   mockTopPlayer: "Топ-игрок",
   mockAveragePlayer: "Средний",
   mockNewbie: "Новичок",
+  mockLongNames: "Длинные имена",
 };
 
 /**

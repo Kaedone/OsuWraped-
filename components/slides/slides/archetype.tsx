@@ -4,7 +4,7 @@ import { capitalize } from "../format";
 import type { SlideProps } from "./types";
 import { css, ReliabilityNote, rise, Slide, Slider } from "./ui";
 
-export function ArchetypeSlide({ data, dict, locale, ui }: SlideProps) {
+export function ArchetypeSlide({ data, dict, locale, ui, onPause }: SlideProps) {
   const a = data.archetype;
   if (!a) return null;
   const known = archetypeEntry(a.id, dict);
@@ -27,7 +27,12 @@ export function ArchetypeSlide({ data, dict, locale, ui }: SlideProps) {
         </p>
       )}
       <div className={css.bottom}>
-        <ReliabilityNote reliability={a.reliability} dict={dict} />
+        <ReliabilityNote
+          reliability={a.reliability}
+          dict={dict}
+          hint="archetype"
+          onOpen={onPause}
+        />
       </div>
     </Slide>
   );
