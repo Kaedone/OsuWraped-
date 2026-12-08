@@ -1,6 +1,7 @@
 import { fill, formatDate, formatNumber } from "@/i18n";
 import type { CSSProperties } from "react";
 import { accuracyValue, splitMods, splitTemplate } from "../format";
+import { ModBadge } from "./mod-badge";
 import type { SlideProps } from "./types";
 import { ComparisonLine, Cover, css, PlayLinks, rise, Slide, Slider } from "./ui";
 
@@ -66,11 +67,13 @@ export function ModsSlide({ data, dict, locale }: SlideProps) {
   const topMods = splitMods(top.combo);
   return (
     <Slide>
-      <div className={`${css.stk} ${rise()}`} style={{ marginTop: "2cqw" }}>
-        {(topMods.length ? topMods : [dict.slides.noMods]).map((m) => (
-          <span key={m} style={{ fontSize: "12cqw", padding: "3cqw 4.4cqw" }}>
-            {m}
-          </span>
+      <div
+        className={`${css.mods} ${rise()}`}
+        data-n={Math.min(topMods.length, 4)}
+        style={{ marginTop: "2cqw" }}
+      >
+        {(topMods.length ? topMods : ["NM"]).map((m) => (
+          <ModBadge key={m} mod={m} label={m === "NM" ? dict.slides.noMods : undefined} />
         ))}
       </div>
       <p className={`${css.mid} ${rise(2)}`} style={{ marginTop: "6cqw" }}>
@@ -84,7 +87,16 @@ export function ModsSlide({ data, dict, locale }: SlideProps) {
       <div className={css.stats}>
         {mods.map((m, k) => (
           <div key={m.combo} style={{ "--k": k } as CSSProperties}>
-            <span>{name(m.combo)}</span>
+            <span className={css.modRow} aria-label={name(m.combo)}>
+              {(splitMods(m.combo).length ? splitMods(m.combo) : ["NM"]).map((x) => (
+                <ModBadge
+                  key={x}
+                  mod={x}
+                  size="sm"
+                  label={x === "NM" ? dict.slides.noMods : undefined}
+                />
+              ))}
+            </span>
             <i>
               <b style={{ width: `${m.share * 100}%` }} />
             </i>
