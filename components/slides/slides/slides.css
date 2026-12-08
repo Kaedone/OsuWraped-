@@ -284,6 +284,51 @@ button.ra-s-tagStrong i {
   margin-left: 1cqw;
 }
 
+/* Значки модов (mod-badge.tsx): шестиугольные наклейки с наклоном −5° / +4° */
+.ra-s-mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqw;
+  align-items: center;
+}
+.ra-s-mod {
+  display: inline-block;
+  width: 24cqw;
+  aspect-ratio: 1;
+  flex: none;
+}
+.ra-s-mod svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ra-s-mods .ra-s-mod:nth-child(odd) {
+  transform: rotate(-5deg);
+}
+.ra-s-mods .ra-s-mod:nth-child(even) {
+  transform: rotate(4deg);
+}
+.ra-s-mods[data-n="3"] .ra-s-mod {
+  width: 21cqw;
+}
+.ra-s-mods[data-n="4"] .ra-s-mod {
+  width: 17cqw;
+}
+/* Мелкий значок 10cqw: подпись ≈ 3,2cqw, на телефоне 390 px это ~12,5 px */
+.ra-s-mod.ra-s-modSm {
+  width: 10cqw;
+}
+.ra-s-modRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6cqw;
+  align-items: center;
+}
+.ra-s-stats > div:has(.ra-s-modRow) {
+  grid-template-columns: 32cqw 1fr 12cqw;
+}
+
 /* Строки-таблица (медали, моды) */
 .ra-s-lb {
   margin-top: auto;
