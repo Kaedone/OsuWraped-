@@ -73,7 +73,7 @@ export function ModsSlide({ data, dict, locale }: SlideProps) {
         style={{ marginTop: "2cqw" }}
       >
         {(topMods.length ? topMods : ["NM"]).map((m) => (
-          <ModBadge key={m} mod={m} label={m === "NM" ? dict.slides.noMods : undefined} />
+          <ModBadge key={m} mod={m} decorative />
         ))}
       </div>
       <p className={`${css.mid} ${rise(2)}`} style={{ marginTop: "6cqw" }}>
@@ -87,14 +87,9 @@ export function ModsSlide({ data, dict, locale }: SlideProps) {
       <div className={css.stats}>
         {mods.map((m, k) => (
           <div key={m.combo} style={{ "--k": k } as CSSProperties}>
-            <span className={css.modRow} aria-label={name(m.combo)}>
+            <span className={css.modRow} role="img" aria-label={name(m.combo)}>
               {(splitMods(m.combo).length ? splitMods(m.combo) : ["NM"]).map((x) => (
-                <ModBadge
-                  key={x}
-                  mod={x}
-                  size="sm"
-                  label={x === "NM" ? dict.slides.noMods : undefined}
-                />
+                <ModBadge key={x} mod={x} size="sm" decorative />
               ))}
             </span>
             <i>

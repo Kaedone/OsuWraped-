@@ -28,7 +28,8 @@ const GROUP: Record<string, Group> = {
 const FILL: Record<Group, { bg: string; fg: string }> = {
   easy: { bg: RA_HEX.apricot, fg: RA_HEX.wine },
   hard: { bg: RA_HEX.rose, fg: RA_HEX.wine },
-  speed: { bg: RA_HEX.raspberry, fg: RA_HEX.cream },
+  // Малиновый чуть темнее токена: крем на #c2324f даёт 4,49:1, а нужно ≥ 4,5:1 (WCAG AA).
+  speed: { bg: "#c0304d", fg: RA_HEX.cream },
   other: { bg: RA_HEX.peach, fg: RA_HEX.wine },
   none: { bg: RA_HEX.wine, fg: RA_HEX.cream },
 };
@@ -162,23 +163,32 @@ const HEX = "50 6 88.1 28 88.1 72 50 94 11.9 72 11.9 28";
 /**
  * Значок мода. size="lg": пиктограмма и подпись, size="sm": только подпись (мелко
  * пиктограмма не читается). mod="NM" — без модов; label — подпись для NM на языке слайда.
+ * decorative: значок скрыт от скринридера, когда то же сказано текстом рядом.
  */
 export function ModBadge({
   mod,
   size = "lg",
   label,
+  decorative = false,
 }: {
   mod: string;
   size?: "lg" | "sm";
   label?: string;
+  decorative?: boolean;
 }) {
   const g = mod === "NM" ? "none" : (GROUP[mod] ?? "other");
   const { bg, fg } = FILL[g];
   const pic = size === "lg" ? glyph(mod, fg) : null;
   const text = mod === "NM" ? "NM" : mod;
   return (
-    <span className={`${css.mod} ${size === "sm" ? css.modSm : ""}`} title={label ?? text}>
-      <svg viewBox="0 0 100 100" role="img" aria-label={label ?? text}>
+    <span
+      className={`${css.mod} ${size === "sm" ? css.modSm : ""}`}
+      title={decorative ? undefined : (label ?? text)}
+    >
+      <svg
+        viewBox="0 0 100 100"
+        {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": label ?? text })}
+      >
         <polygon
           points={HEX}
           fill={bg}
@@ -192,8 +202,8 @@ export function ModBadge({
           y={pic ? 79 : 61}
           textAnchor="middle"
           fill={fg}
-          fontSize={pic ? 21 : 30}
-          style={{ font: `400 ${pic ? 21 : 30}px var(--ra-font-display)` }}
+          fontSize={pic ? 21 : 32}
+          style={{ font: `400 ${pic ? 21 : 32}px var(--ra-font-display)` }}
         >
           {text}
         </text>

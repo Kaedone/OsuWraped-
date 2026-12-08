@@ -315,8 +315,9 @@ button.ra-s-tagStrong i {
 .ra-s-mods[data-n="4"] .ra-s-mod {
   width: 17cqw;
 }
+/* Мелкий значок 10cqw: подпись ≈ 3,2cqw, на телефоне 390 px это ~12,5 px */
 .ra-s-mod.ra-s-modSm {
-  width: 8.4cqw;
+  width: 10cqw;
 }
 .ra-s-modRow {
   display: flex;
@@ -325,7 +326,7 @@ button.ra-s-tagStrong i {
   align-items: center;
 }
 .ra-s-stats > div:has(.ra-s-modRow) {
-  grid-template-columns: 27cqw 1fr 12cqw;
+  grid-template-columns: 32cqw 1fr 12cqw;
 }
 
 /* Строки-таблица (медали, моды) */
